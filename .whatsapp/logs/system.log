@@ -1,0 +1,243 @@
+[2026-11-19T00:56:24.502Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T00:59:06.504Z] connection closed (status 408), retry #1 in 2s
+[2026-11-19T00:59:08.519Z] lock owned by our own PID 21432, reclaiming
+[2026-11-19T00:59:08.643Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:01:50.108Z] connection closed (status 408), retry #2 in 5s
+[2026-11-19T01:01:54.727Z] lock owned by our own PID 21432, reclaiming
+[2026-11-19T01:01:54.838Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:04:36.175Z] connection closed (status 408), retry #3 in 8s
+[2026-11-19T01:04:44.465Z] lock owned by our own PID 21432, reclaiming
+[2026-11-19T01:04:44.576Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:07:26.100Z] connection closed (status 408), retry #4 in 21s
+[2026-11-19T01:07:46.670Z] lock owned by our own PID 21432, reclaiming
+[2026-11-19T01:07:46.777Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:10:28.044Z] connection closed (status 408), retry #5 in 28s
+[2026-11-19T01:10:56.102Z] lock owned by our own PID 21432, reclaiming
+[2026-11-19T01:10:56.226Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:13:38.044Z] connection closed (status 408), retry #6 in 80s
+[2026-11-19T01:14:58.048Z] lock owned by our own PID 21432, reclaiming
+[2026-11-19T01:14:58.173Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:17:39.762Z] connection closed (status 408), retry #7 in 105s
+[2026-11-19T01:19:24.742Z] lock owned by our own PID 21432, reclaiming
+[2026-11-19T01:19:25.006Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:22:06.636Z] connection closed (status 408), retry #8 in 221s
+[2026-11-19T01:25:47.463Z] lock owned by our own PID 21432, reclaiming
+[2026-11-19T01:25:47.637Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:28:24.244Z] connection closed (status undefined), retry #9 in 300s
+[2026-11-19T01:28:36.789Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:31:18.198Z] connection closed (status 408), retry #1 in 2s
+[2026-11-19T01:31:20.408Z] lock owned by our own PID 19008, reclaiming
+[2026-11-19T01:31:20.548Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:34:01.736Z] connection closed (status 408), retry #2 in 4s
+[2026-11-19T01:34:05.777Z] lock owned by our own PID 19008, reclaiming
+[2026-11-19T01:34:05.923Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:36:47.810Z] connection closed (status 408), retry #3 in 9s
+[2026-11-19T01:36:57.111Z] lock owned by our own PID 19008, reclaiming
+[2026-11-19T01:36:57.230Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:39:38.593Z] connection closed (status 408), retry #4 in 13s
+[2026-11-19T01:39:51.980Z] lock owned by our own PID 19008, reclaiming
+[2026-11-19T01:39:52.293Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:42:34.961Z] connection closed (status 408), retry #5 in 27s
+[2026-11-19T01:43:02.259Z] lock owned by our own PID 19008, reclaiming
+[2026-11-19T01:43:03.474Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:45:45.600Z] connection closed (status 408), retry #6 in 71s
+[2026-11-19T01:46:56.260Z] lock owned by our own PID 19008, reclaiming
+[2026-11-19T01:46:56.376Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:49:37.710Z] connection closed (status 408), retry #7 in 127s
+[2026-11-19T01:51:44.268Z] lock owned by our own PID 19008, reclaiming
+[2026-11-19T01:51:44.378Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T01:54:25.624Z] connection closed (status 408), retry #8 in 218s
+[2026-11-19T01:58:03.617Z] lock owned by our own PID 19008, reclaiming
+[2026-11-19T01:58:03.734Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:00:45.024Z] connection closed (status 408), retry #9 in 300s
+[2026-11-19T02:05:45.035Z] lock owned by our own PID 19008, reclaiming
+[2026-11-19T02:05:45.180Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:08:26.585Z] connection closed (status 408), retry #10 in 300s
+[2026-11-19T02:13:26.602Z] lock owned by our own PID 19008, reclaiming
+[2026-11-19T02:13:26.861Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:16:08.571Z] connection closed (status 408), retry #11 in 300s
+[2026-11-19T02:21:08.574Z] lock owned by our own PID 19008, reclaiming
+[2026-11-19T02:21:08.696Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:22:31.532Z] connection closed (status undefined), retry #12 in 300s
+[2026-11-19T02:26:10.247Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:28:51.690Z] connection closed (status 408), retry #1 in 2s
+[2026-11-19T02:28:53.698Z] lock owned by our own PID 19216, reclaiming
+[2026-11-19T02:28:54.027Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:29:37.359Z] connection closed (status undefined), retry #2 in 4s
+[2026-11-19T02:31:39.229Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:34:20.886Z] connection closed (status 408), retry #1 in 2s
+[2026-11-19T02:34:22.894Z] lock owned by our own PID 13532, reclaiming
+[2026-11-19T02:34:23.008Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:37:04.340Z] connection closed (status 408), retry #2 in 5s
+[2026-11-19T02:37:08.971Z] lock owned by our own PID 13532, reclaiming
+[2026-11-19T02:37:09.076Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:37:13.111Z] connection closed (status undefined), retry #3 in 8s
+[2026-11-19T02:37:33.924Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:40:15.228Z] connection closed (status 408), retry #1 in 2s
+[2026-11-19T02:40:17.243Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T02:40:17.358Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:42:59.174Z] connection closed (status 408), retry #2 in 3s
+[2026-11-19T02:43:02.174Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T02:43:02.284Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:45:43.607Z] connection closed (status 408), retry #3 in 7s
+[2026-11-19T02:45:50.447Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T02:45:50.768Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:48:32.251Z] connection closed (status 408), retry #4 in 19s
+[2026-11-19T02:48:51.649Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T02:48:51.913Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:51:33.397Z] connection closed (status 408), retry #5 in 32s
+[2026-11-19T02:52:05.012Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T02:52:05.357Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:54:46.720Z] connection closed (status 408), retry #6 in 49s
+[2026-11-19T02:55:35.408Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T02:55:35.677Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T02:58:17.615Z] connection closed (status 408), retry #7 in 164s
+[2026-11-19T03:01:01.364Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T03:01:01.481Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T03:03:42.896Z] connection closed (status 408), retry #8 in 227s
+[2026-11-19T03:07:30.013Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T03:07:30.119Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T03:10:11.434Z] connection closed (status 408), retry #9 in 300s
+[2026-11-19T03:15:11.449Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T03:15:11.563Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T03:17:52.883Z] connection closed (status 408), retry #10 in 300s
+[2026-11-19T03:22:52.891Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T03:22:53.265Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T03:25:34.720Z] connection closed (status 408), retry #11 in 300s
+[2026-11-19T03:30:34.730Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T03:30:34.899Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T03:33:16.231Z] connection closed (status 408), retry #12 in 300s
+[2026-11-19T03:38:16.245Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T03:38:16.492Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T03:40:57.991Z] connection closed (status 408), retry #13 in 300s
+[2026-11-19T03:45:58.008Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T03:45:58.250Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T03:46:18.198Z] connection closed (status 428), retry #14 in 300s
+[2026-11-19T03:51:18.213Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T03:51:18.509Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T03:52:08.310Z] connection closed (status 428), retry #15 in 300s
+[2026-11-19T03:57:08.323Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T03:57:08.900Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T03:59:50.592Z] connection closed (status 408), retry #16 in 300s
+[2026-11-19T04:04:50.594Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T04:04:51.273Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T04:07:32.851Z] connection closed (status 408), retry #17 in 300s
+[2026-11-19T04:12:32.860Z] lock owned by our own PID 28844, reclaiming
+[2026-11-19T04:12:33.152Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T04:15:14.901Z] connection closed (status 408), retry #18 in 300s
+[2026-11-19T04:15:57.929Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T04:18:39.354Z] connection closed (status 408), retry #1 in 2s
+[2026-11-19T04:18:41.363Z] lock owned by our own PID 38424, reclaiming
+[2026-11-19T04:18:41.645Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T04:21:23.439Z] connection closed (status 408), retry #2 in 4s
+[2026-11-19T04:21:27.690Z] lock owned by our own PID 38424, reclaiming
+[2026-11-19T04:21:27.857Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T04:24:09.741Z] connection closed (status 408), retry #3 in 8s
+[2026-11-19T04:24:17.846Z] lock owned by our own PID 38424, reclaiming
+[2026-11-19T04:24:18.144Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T04:26:59.930Z] connection closed (status 408), retry #4 in 12s
+[2026-11-19T04:27:12.164Z] lock owned by our own PID 38424, reclaiming
+[2026-11-19T04:27:12.456Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T04:29:54.014Z] connection closed (status 408), retry #5 in 31s
+[2026-11-19T04:30:24.955Z] lock owned by our own PID 38424, reclaiming
+[2026-11-19T04:30:25.064Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T04:33:06.427Z] connection closed (status 408), retry #6 in 75s
+[2026-11-19T04:34:21.427Z] lock owned by our own PID 38424, reclaiming
+[2026-11-19T04:34:21.627Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T04:37:03.185Z] connection closed (status 408), retry #7 in 120s
+[2026-11-19T04:39:03.159Z] lock owned by our own PID 38424, reclaiming
+[2026-11-19T04:39:03.315Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T04:41:44.889Z] connection closed (status 408), retry #8 in 296s
+[2026-11-19T04:46:40.745Z] lock owned by our own PID 38424, reclaiming
+[2026-11-19T04:46:40.980Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T04:49:22.420Z] connection closed (status 408), retry #9 in 300s
+[2026-11-19T04:54:22.431Z] lock owned by our own PID 38424, reclaiming
+[2026-11-19T04:54:22.870Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T04:55:26.437Z] connection closed (status undefined), retry #10 in 300s
+[2026-11-19T04:55:38.175Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T04:58:19.828Z] connection closed (status 408), retry #1 in 2s
+[2026-11-19T04:58:21.836Z] lock owned by our own PID 20756, reclaiming
+[2026-11-19T04:58:22.085Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T04:59:55.675Z] connection closed (status undefined), retry #2 in 3s
+[2026-11-19T05:00:02.977Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T05:01:16.134Z] connection closed (status undefined), retry #1 in 2s
+[2026-11-19T05:01:26.980Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T05:03:39.159Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T05:06:20.605Z] connection closed (status 408), retry #1 in 3s
+[2026-11-19T05:06:23.131Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T05:06:23.370Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T05:09:05.046Z] connection closed (status 408), retry #2 in 4s
+[2026-11-19T05:09:08.777Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T05:09:09.059Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T05:11:50.849Z] connection closed (status 408), retry #3 in 9s
+[2026-11-19T05:12:00.064Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T05:12:00.253Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T05:14:41.654Z] connection closed (status 408), retry #4 in 11s
+[2026-11-19T05:14:53.117Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T05:14:53.431Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T05:17:34.918Z] connection closed (status 408), retry #5 in 37s
+[2026-11-19T05:18:11.795Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T05:18:12.295Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T05:20:53.988Z] connection closed (status 408), retry #6 in 59s
+[2026-11-19T05:21:53.387Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T05:21:53.689Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T05:24:35.283Z] connection closed (status 408), retry #7 in 92s
+[2026-11-19T05:26:07.153Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T05:26:07.641Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T05:28:49.252Z] connection closed (status 408), retry #8 in 207s
+[2026-11-19T05:32:16.241Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T05:32:16.341Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T05:34:57.672Z] connection closed (status 408), retry #9 in 300s
+[2026-11-19T05:39:57.680Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T05:39:57.807Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T05:42:39.091Z] connection closed (status 408), retry #10 in 300s
+[2026-11-19T05:47:39.107Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T05:47:39.231Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T05:50:20.703Z] connection closed (status 408), retry #11 in 300s
+[2026-11-19T05:55:20.707Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T05:55:20.826Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T05:58:02.144Z] connection closed (status 408), retry #12 in 300s
+[2026-11-19T06:03:02.150Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T06:03:02.489Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T06:05:44.234Z] connection closed (status 408), retry #13 in 300s
+[2026-11-19T06:10:44.244Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T06:10:44.486Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T06:13:26.038Z] connection closed (status 408), retry #14 in 300s
+[2026-11-19T06:18:26.054Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T06:18:26.169Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T06:21:07.734Z] connection closed (status 408), retry #15 in 300s
+[2026-11-19T06:26:07.742Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T06:26:07.908Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T06:28:49.437Z] connection closed (status 408), retry #16 in 300s
+[2026-11-19T06:33:49.449Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T06:33:49.562Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T06:36:30.882Z] connection closed (status 408), retry #17 in 300s
+[2026-11-19T06:41:30.890Z] lock owned by our own PID 35252, reclaiming
+[2026-11-19T06:41:31.227Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T06:42:52.739Z] connection closed (status undefined), retry #18 in 300s
+[2026-11-19T14:52:00.390Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T14:54:54.095Z] connection closed (status 408), retry #1 in 3s
+[2026-11-19T14:54:56.628Z] lock owned by our own PID 17316, reclaiming
+[2026-11-19T14:55:07.310Z] whatsapp client version 2.3000.1043857760 (isLatest=false)
+[2026-11-19T14:57:59.286Z] connection closed (status 408), retry #2 in 4s
+[2026-11-19T14:58:03.082Z] lock owned by our own PID 17316, reclaiming
+[2026-11-19T14:58:03.383Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T15:00:48.995Z] connection closed (status 408), retry #3 in 9s
+[2026-11-19T15:00:58.014Z] lock owned by our own PID 17316, reclaiming
+[2026-11-19T15:00:58.227Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T15:03:41.064Z] connection closed (status 408), retry #4 in 17s
+[2026-11-19T15:03:58.082Z] lock owned by our own PID 17316, reclaiming
+[2026-11-19T15:04:08.818Z] whatsapp client version 2.3000.1043857760 (isLatest=false)
+[2026-11-19T15:04:20.673Z] connection closed (status 408), retry #5 in 33s
+[2026-11-19T15:04:54.022Z] lock owned by our own PID 17316, reclaiming
+[2026-11-19T15:05:04.760Z] whatsapp client version 2.3000.1043857760 (isLatest=false)
+[2026-11-19T15:05:16.610Z] connection closed (status 408), retry #6 in 77s
+[2026-11-19T15:06:33.150Z] lock owned by our own PID 17316, reclaiming
+[2026-11-19T15:06:37.972Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T15:09:53.137Z] connection closed (status 408), retry #7 in 105s
+[2026-11-19T15:11:38.502Z] lock owned by our own PID 17316, reclaiming
+[2026-11-19T15:11:49.207Z] whatsapp client version 2.3000.1043857760 (isLatest=false)
+[2026-11-19T15:13:26.468Z] connection closed (status 428), retry #8 in 300s
+[2026-11-19T15:18:26.482Z] lock owned by our own PID 17316, reclaiming
+[2026-11-19T15:18:36.576Z] whatsapp client version 2.3000.1043857760 (isLatest=true)
+[2026-11-19T15:19:13.263Z] connection closed (status 428), retry #9 in 300s

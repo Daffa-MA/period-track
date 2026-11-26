@@ -23,6 +23,8 @@ import androidx.navigation.compose.rememberNavController
 import com.athaura.app.core.animation.Motion
 import com.athaura.app.core.ui.AppSnackbar
 import com.athaura.app.feature.calendar.CalendarScreen
+import com.athaura.app.feature.education.ArticleScreen
+import com.athaura.app.feature.education.EducationScreen
 import com.athaura.app.feature.home.HomeScreen
 import com.athaura.app.feature.insights.InsightsScreen
 import com.athaura.app.feature.profile.ProfileScreen
@@ -115,12 +117,36 @@ fun AthauraNavigation() {
 
             composable(Screen.Insights.route) {
                 InsightsScreen(
-                    onOpenLog = { navController.navigate(Screen.DailyTracking.baseRoute) }
+                    onOpenLog = { navController.navigate(Screen.DailyTracking.baseRoute) },
+                    onOpenEducation = { navController.navigate(Screen.Education.route) }
                 )
             }
 
             composable(Screen.Profile.route) {
-                ProfileScreen()
+                ProfileScreen(
+                    onOpenEducation = { navController.navigate(Screen.Education.route) }
+                )
+            }
+
+            composable(Screen.Education.route) {
+                EducationScreen(
+                    onBack = { navController.popBackStack() },
+                    onOpenArticle = { id -> navController.navigate(Screen.Article.route(id)) }
+                )
+            }
+
+            composable(
+                route = Screen.Article.route,
+                arguments = listOf(navArgument("articleId") { type = NavType.StringType })
+            ) { entry ->
+                val articleId = entry.arguments?.getString("articleId").orEmpty()
+                val article = com.athaura.app.data.education.Articles.byId(articleId)
+                if (article == null) {
+                    // A stale link should never leave a blank screen behind.
+                    navController.popBackStack()
+                } else {
+                    ArticleScreen(article = article, onBack = { navController.popBackStack() })
+                }
             }
         }
     }

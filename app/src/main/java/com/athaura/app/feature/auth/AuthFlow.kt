@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -30,14 +31,18 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
@@ -53,6 +58,8 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.athaura.app.R
 import com.athaura.app.core.animation.Motion
 import com.athaura.app.core.components.PrimaryButton
+import com.athaura.app.data.cloud.GoogleSignIn
+import com.athaura.app.core.components.SecondaryButton
 import com.athaura.app.ui.theme.Palette
 import com.athaura.app.ui.theme.Radius
 import com.athaura.app.ui.theme.Spacing
@@ -64,6 +71,18 @@ import com.athaura.app.ui.theme.Spacing
 @Composable
 fun AuthFlow(viewModel: AuthViewModel = viewModel()) {
     val uiState by viewModel.uiState.collectAsState()
+    // Read once here: the sign-in call needs an Activity context, not the merged `when` scope.
+    val activityContext = LocalContext.current
+    val googleAvailable = GoogleSignIn.isAvailable(activityContext)
+
+    LaunchedEffect(Unit) { viewModel.clearForm() }
+
+    // Without this, system back on Register/Login drops the user out of the app entirely.
+    BackHandler(enabled = uiState.mode != AuthMode.Welcome) {
+        viewModel.goTo(
+            if (uiState.mode == AuthMode.ForgotPassword) AuthMode.Login else AuthMode.Welcome
+        )
+    }
 
     AnimatedContent(
         targetState = uiState.mode,
@@ -104,7 +123,10 @@ fun AuthFlow(viewModel: AuthViewModel = viewModel()) {
                 onSubmit = viewModel::submit,
                 onBack = { viewModel.goTo(AuthMode.Welcome) },
                 onGoRegister = { viewModel.goTo(AuthMode.Register) },
-                onForgot = { viewModel.goTo(AuthMode.ForgotPassword) }
+                onForgot = { viewModel.goTo(AuthMode.ForgotPassword) },
+                onSwitchAccount = viewModel::switchAccount,
+                googleAvailable = googleAvailable,
+                onGoogleSignIn = { viewModel.signInWithGoogle(activityContext) }
             )
 
             AuthMode.ForgotPassword -> ForgotPasswordScreen(
@@ -203,7 +225,7 @@ internal fun AuthField(
             singleLine = true,
             placeholder = {
                 if (placeholder.isNotEmpty()) {
-                    Text(placeholder, color = Palette.inkSoft())
+                    Text(placeholder, color = Palette.inkMuted())
                 }
             },
             isError = error != null,
@@ -299,6 +321,59 @@ internal fun AuthSubmitButton(
     }
 }
 
+/** Thin rule with a word in the middle, so the two sign-in paths read as alternatives. */
+@Composable
+internal fun AuthOrDivider() {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+        HorizontalDivider(modifier = Modifier.weight(1f), color = Palette.cardBorder())
+        Text(
+            text = "or",
+            style = MaterialTheme.typography.bodySmall,
+            color = Palette.inkMuted()
+        )
+        HorizontalDivider(modifier = Modifier.weight(1f), color = Palette.cardBorder())
+    }
+}
+
+/**
+ * Google sign-in. The mark is drawn from the four brand colours instead of shipping a logo
+ * asset, and the label says what it does: this is the cloud identity, not a local unlock.
+ */
+@Composable
+internal fun AuthGoogleButton(loading: Boolean, onClick: () -> Unit) {
+    SecondaryButton(
+        text = if (loading) "Signing in…" else "Continue with Google",
+        onClick = onClick,
+        enabled = !loading,
+        leading = { GoogleMark() }
+    )
+}
+
+/** Four brand-coloured squares: drawn, not a bundled logo asset. */
+@Composable
+private fun GoogleMark() {
+    Row(horizontalArrangement = Arrangement.spacedBy(1.5.dp)) {
+        val colours = listOf(
+            Color(0xFF4285F4),
+            Color(0xFFEA4335),
+            Color(0xFFFBBC05),
+            Color(0xFF34A853)
+        )
+        colours.forEach { tint ->
+            Box(
+                modifier = Modifier
+                    .size(6.dp)
+                    .clip(RoundedCornerShape(1.5.dp))
+                    .background(tint)
+            )
+        }
+    }
+}
+
 @Composable
 internal fun AuthSwitch(question: String, action: String, onClick: () -> Unit) {
     Row(
@@ -332,6 +407,6 @@ internal fun PrivacyNote(text: String) {
                 .padding(top = 2.dp)
                 .size(14.dp)
         )
-        Text(text = text, style = MaterialTheme.typography.bodySmall, color = Palette.inkSoft())
+        Text(text = text, style = MaterialTheme.typography.bodySmall, color = Palette.inkMuted())
     }
 }

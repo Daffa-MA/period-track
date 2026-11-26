@@ -15,7 +15,7 @@ import javax.crypto.spec.PBEKeySpec
 object PasswordHasher {
 
     private const val ALGORITHM = "PBKDF2WithHmacSHA256"
-    private const val ITERATIONS = 120_000
+    private const val ITERATIONS = 600_000
     private const val KEY_LENGTH_BITS = 256
     private const val SALT_BYTES = 16
     private const val PREFIX = "pbkdf2-sha256"
@@ -24,6 +24,17 @@ object PasswordHasher {
         val salt = ByteArray(SALT_BYTES).also(SecureRandom()::nextBytes)
         val derived = derive(password, salt, ITERATIONS)
         return "$PREFIX\$$ITERATIONS\$${encode(salt)}\$${encode(derived)}"
+    }
+
+    /**
+     * True when an old hash used a cheaper cost than we use today. The caller rehashes after a
+     * successful login, so raising the cost upgrades accounts without asking for the password.
+     */
+    fun needsRehash(stored: String): Boolean {
+        val parts = stored.split('$')
+        if (parts.size != 4 || parts[0] != PREFIX) return true
+        val iterations = parts[1].toIntOrNull() ?: return true
+        return iterations < ITERATIONS
     }
 
     fun verify(password: String, stored: String): Boolean {

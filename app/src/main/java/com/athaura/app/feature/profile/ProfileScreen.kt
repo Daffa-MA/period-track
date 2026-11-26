@@ -44,11 +44,15 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.athaura.app.ui.theme.Palette
 import com.athaura.app.R
 import com.athaura.app.core.components.AnimatedAthauraCard
+import com.athaura.app.core.components.AthauraCard
 import com.athaura.app.core.components.SectionHeader
 import com.athaura.app.core.ui.AppSnackbar
 import com.athaura.app.data.local.LocalTrackingStore
@@ -68,7 +72,8 @@ import java.time.format.DateTimeFormatter
 
 @Composable
 fun ProfileScreen(
-    viewModel: ProfileViewModel = viewModel()
+    viewModel: ProfileViewModel = viewModel(),
+    onOpenEducation: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
     val session by LocalAuthRepository.session.collectAsState()
@@ -78,6 +83,25 @@ fun ProfileScreen(
     var showDeleteDialog by remember { mutableStateOf(false) }
     var showCycleDialog by remember { mutableStateOf(false) }
     var showLastPeriodDialog by remember { mutableStateOf(false) }
+    var showPasswordDialog by remember { mutableStateOf(false) }
+    var showSwitchDialog by remember { mutableStateOf<String?>(null) }
+
+    // Switching rebuilds the whole screen tree, so no ViewModel keeps the previous account's data.
+    // The signal is consumed before recreating: the ViewModel survives the recreation, so a flag
+    // left set would fire recreate() again on every rebuild and cancel the cards' entrance
+    // animations, leaving blank sections where the animated cards should be.
+    val switchedTo = uiState.switchedTo
+    if (switchedTo != null) {
+        val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+        androidx.compose.runtime.LaunchedEffect(switchedTo) {
+            viewModel.onSwitchHandled()
+            activity?.recreate()
+        }
+    }
+
+    val photoPicker = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickVisualMedia()
+    ) { uri -> if (uri != null) viewModel.saveAvatar(uri) }
 
     if (showRenameDialog) {
         RenameDialog(
@@ -113,6 +137,47 @@ fun ProfileScreen(
                 showCycleDialog = false
             }
         )
+    }
+
+    showSwitchDialog?.let { email ->
+        AlertDialog(
+            onDismissRequest = { showSwitchDialog = null },
+            title = { Text("Switch account?") },
+            text = {
+                Text(
+                    "You will move to $email. Entries, bookmarks and cycle settings stay separate per account."
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val target = email
+                    showSwitchDialog = null
+                    viewModel.switchAccount(target)
+                }) { Text("Switch") }
+            },
+            dismissButton = {
+                TextButton(onClick = { showSwitchDialog = null }) { Text("Cancel") }
+            }
+        )
+    }
+
+    if (showPasswordDialog) {
+        ChangePasswordDialog(
+            error = uiState.passwordError,
+            onDismiss = {
+                showPasswordDialog = false
+                viewModel.consumePasswordResult()
+            },
+            onSubmit = { current, next -> viewModel.changePassword(current, next) }
+        )
+    }
+
+    uiState.passwordMessage?.let { message ->
+        androidx.compose.runtime.LaunchedEffect(message) {
+            AppSnackbar.hostState.showSnackbar(message)
+            viewModel.consumePasswordResult()
+            if (message == "Password changed.") showPasswordDialog = false
+        }
     }
 
     if (showDeleteDialog) {
@@ -163,7 +228,13 @@ fun ProfileScreen(
             ProfileHeader(
                 name = uiState.name,
                 daysLogged = uiState.daysLogged,
-                onEditName = { showRenameDialog = true }
+                avatarPath = uiState.avatarPath,
+                onEditName = { showRenameDialog = true },
+                onPickPhoto = {
+                    photoPicker.launch(
+                        PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+                    )
+                }
             )
         }
 
@@ -188,14 +259,32 @@ fun ProfileScreen(
             )
         }
 
+        item { SectionHeader("Accounts on this phone") }
+
+        item {
+            AccountsCard(
+                accounts = uiState.accounts,
+                activeEmail = session?.email,
+                onSwitch = { showSwitchDialog = it },
+                onAdd = { viewModel.logout() }
+            )
+        }
+
         item { SectionHeader("Account") }
 
         item {
             AccountCard(
                 email = session?.email ?: "",
+                hasPhoto = uiState.avatarPath != null,
+                onChangePassword = { showPasswordDialog = true },
+                onRemovePhoto = { viewModel.removeAvatar() },
                 onLogout = { viewModel.logout() }
             )
         }
+
+        item { SectionHeader("Reminders") }
+
+        item { ReminderSettingsCard(hasCycleSetup = uiState.lastPeriodStart != null) }
 
         item { SectionHeader("Preferences") }
 
@@ -205,6 +294,19 @@ fun ProfileScreen(
                 onToggleDark = { ThemeController.setDark(it) }
             )
         }
+
+        item { SectionHeader("Help") }
+
+        item { HelpCard(onOpenEducation = onOpenEducation) }
+
+        item { SectionHeader("Privacy") }
+
+        item { PrivacyCard() }
+
+
+        item { SectionHeader("About") }
+
+        item { AboutCard(version = appVersion()) }
 
         item { SectionHeader("Data") }
 
@@ -233,7 +335,9 @@ fun ProfileScreen(
 private fun ProfileHeader(
     name: String,
     daysLogged: Int,
-    onEditName: () -> Unit
+    avatarPath: String?,
+    onEditName: () -> Unit,
+    onPickPhoto: () -> Unit
 ) {
     AnimatedAthauraCard(delayMs = 0) {
         Row(
@@ -241,19 +345,12 @@ private fun ProfileHeader(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-            Box(
-                modifier = Modifier
-                    .size(56.dp)
-                    .clip(CircleShape)
-                    .background(Palette.lavenderLight()),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(
-                    text = name.take(1).uppercase(),
-                    style = MaterialTheme.typography.headlineSmall,
-                    color = Palette.lavenderInk()
-                )
-            }
+            Avatar(
+                name = name,
+                avatarPath = avatarPath,
+                size = 56.dp,
+                onClick = onPickPhoto
+            )
 
             Column(modifier = Modifier.weight(1f)) {
                 Text(
@@ -263,7 +360,7 @@ private fun ProfileHeader(
                 )
                 Text(
                     text = if (daysLogged == 0) {
-                        "Local profile · no account"
+                        "No entries yet"
                     } else {
                         "$daysLogged ${if (daysLogged == 1) "day" else "days"} logged on this device"
                     },
@@ -297,7 +394,14 @@ private fun ProfileInfoCard(daysLogged: Int, trackingSince: String?) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
             InfoItem("Days logged", daysLogged.toString())
             InfoItem("Tracking since", trackingSince ?: "Not started yet")
-            InfoItem("Storage", "On this device only")
+            InfoItem(
+                "Storage",
+                if (com.athaura.app.data.cloud.CloudSync.backupActive()) {
+                    "This device + your Google account"
+                } else {
+                    "On this device only"
+                }
+            )
         }
     }
 }
@@ -383,7 +487,64 @@ private fun CycleSettingsCard(
 }
 
 @Composable
-private fun AccountCard(email: String, onLogout: () -> Unit) {
+private fun HelpCard(onOpenEducation: () -> Unit) {
+    AthauraCard(onClick = onOpenEducation) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .background(Palette.surfacePink(), CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_notes),
+                    contentDescription = null,
+                    tint = Palette.roseInk(),
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+            Spacer(modifier = Modifier.width(Spacing.md))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "Learn about your cycle",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Palette.ink()
+                )
+                Text(
+                    text = "Phases, pain, PMS and when to see a clinician",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Palette.inkMuted()
+                )
+            }
+            Icon(
+                painter = painterResource(R.drawable.ic_nav_arrow_right),
+                contentDescription = "Open library",
+                tint = Palette.inkMuted(),
+                modifier = Modifier.size(16.dp)
+            )
+        }
+    }
+}
+
+/** Version straight from the installed package: no generated BuildConfig needed. */
+@Composable
+private fun appVersion(): String {
+    val context = androidx.compose.ui.platform.LocalContext.current
+    return remember(context) {
+        runCatching {
+            context.packageManager.getPackageInfo(context.packageName, 0).versionName
+        }.getOrNull() ?: "1.0"
+    }
+}
+
+@Composable
+private fun AccountCard(
+    email: String,
+    hasPhoto: Boolean,
+    onChangePassword: () -> Unit,
+    onRemovePhoto: () -> Unit,
+    onLogout: () -> Unit
+) {
     AnimatedAthauraCard(delayMs = 250) {
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Row(
@@ -416,6 +577,14 @@ private fun AccountCard(email: String, onLogout: () -> Unit) {
                         color = Palette.roseInk()
                     )
                 }
+            }
+
+            androidx.compose.material3.HorizontalDivider(color = Palette.hairline())
+
+            AccountActionRow(label = "Change password", onClick = onChangePassword)
+
+            if (hasPhoto) {
+                AccountActionRow(label = "Remove photo", onClick = onRemovePhoto)
             }
         }
     }

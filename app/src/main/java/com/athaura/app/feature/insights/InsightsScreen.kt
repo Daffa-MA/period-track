@@ -54,7 +54,8 @@ import com.athaura.app.ui.theme.SurfacePink
 @Composable
 fun InsightsScreen(
     viewModel: InsightsViewModel = viewModel(),
-    onOpenLog: () -> Unit = {}
+    onOpenLog: () -> Unit = {},
+    onOpenEducation: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
 
@@ -103,11 +104,55 @@ fun InsightsScreen(
             item { CycleSettingsCard(uiState = uiState) }
         }
 
+        item { SectionHeader("Learn") }
+
+        item { LearnCard(onOpenEducation = onOpenEducation) }
+
         item {
             Text(
                 text = "Insights are calculated only from days you logged on this device.",
                 style = MaterialTheme.typography.bodySmall,
                 color = Palette.inkMuted()
+            )
+        }
+    }
+}
+
+@Composable
+private fun LearnCard(onOpenEducation: () -> Unit) {
+    AthauraCard(onClick = onOpenEducation) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .size(40.dp)
+                    .background(Palette.surfaceLavender(), CircleShape),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_notes),
+                    contentDescription = null,
+                    tint = Palette.lavenderInk(),
+                    modifier = Modifier.size(18.dp)
+                )
+            }
+            Spacer(modifier = Modifier.width(Spacing.md))
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = "Read about your cycle",
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Palette.ink()
+                )
+                Text(
+                    text = "${com.athaura.app.data.education.Articles.all.size} short articles: phases, pain, PMS, iron, when to ask a clinician.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Palette.inkMuted()
+                )
+            }
+            Icon(
+                painter = painterResource(R.drawable.ic_nav_arrow_right),
+                contentDescription = "Open library",
+                tint = Palette.inkMuted(),
+                modifier = Modifier.size(16.dp)
             )
         }
     }

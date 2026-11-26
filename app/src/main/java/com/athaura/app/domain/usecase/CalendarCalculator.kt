@@ -17,7 +17,7 @@ data class CalendarDayState(
 class CalendarCalculator {
     fun generateMonth(
         yearMonth: YearMonth,
-        lastPeriodStart: LocalDate,
+        lastPeriodStart: LocalDate?,
         cycleLength: Int,
         periodDuration: Int,
         trackedDates: Set<LocalDate> = emptySet(),
@@ -41,21 +41,20 @@ class CalendarCalculator {
         // Add month days
         var currentDate = firstDay
         while (currentDate <= lastDay) {
-            val daysFromLastPeriod = java.time.temporal.ChronoUnit.DAYS.between(
-                lastPeriodStart,
-                currentDate
-            ).toInt()
-
-            val cycleDay = (daysFromLastPeriod % cycleLength) + 1
-            val inPeriodWindow = cycleDay in 1..periodDuration
+            // Without a start date there is no cycle day, so nothing is predicted.
+            val cycleDay = lastPeriodStart?.let {
+                val daysFromLastPeriod = java.time.temporal.ChronoUnit.DAYS.between(it, currentDate).toInt()
+                (daysFromLastPeriod % cycleLength) + 1
+            }
+            val inPeriodWindow = cycleDay != null && cycleDay in 1..periodDuration
             // Solid fill only when the user really logged a flow; the rest is an estimate
             // derived from the cycle baseline, so it must look predicted.
             val isPeriod = currentDate in loggedPeriodDates
             val isPredictedPeriod = inPeriodWindow && !isPeriod
 
             val ovulationDay = CyclePhaseCalculator.ovulationDay(cycleLength)
-            val isOvulation = cycleDay == ovulationDay
-            val isFertile = cycleDay in (ovulationDay - 5)..(ovulationDay + 1)
+            val isOvulation = cycleDay != null && cycleDay == ovulationDay
+            val isFertile = cycleDay != null && cycleDay in (ovulationDay - 5)..(ovulationDay + 1)
 
             days.add(CalendarDayState(
                 date = currentDate,

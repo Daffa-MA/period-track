@@ -13,3 +13,12 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# IDE state changes per machine
+/.idea/
+# Android build output (kept out of history)
+/app/build/
+# Local scratch from the adb audit scripts
+__pycache__/
+*.pyc
+docs/audit/*.bin

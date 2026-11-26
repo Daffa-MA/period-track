@@ -3,6 +3,12 @@ plugins {
     id("org.jetbrains.kotlin.plugin.compose")
 }
 
+// The Firebase plugin only runs when the config file is present, so a checkout without
+// google-services.json (or with the wrong package inside it) still builds.
+if (file("google-services.json").exists()) {
+    apply(plugin = "com.google.gms.google-services")
+}
+
 android {
     namespace = "com.athaura.app"
     compileSdk {
@@ -57,6 +63,17 @@ dependencies {
 
     // Coil
     implementation(libs.coil.compose)
+
+    // Reminders
+    implementation(libs.androidx.work.runtime.ktx)
+
+    // Optional cloud backup (Firebase)
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.firebase.firestore)
+    implementation(libs.androidx.credentials)
+    implementation(libs.androidx.credentials.play.services)
+    implementation(libs.googleid)
 
     // Coroutines
     implementation(libs.kotlinx.coroutines.android)

@@ -5,6 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.athaura.app.data.auth.LocalAuthRepository
 import com.athaura.app.data.local.LocalProfileStore
+import com.athaura.app.data.reminders.ReminderScheduler
 import com.athaura.app.data.local.LocalTrackingStore
 import com.athaura.app.domain.model.DailyTracking
 import kotlinx.coroutines.Dispatchers
@@ -25,7 +26,13 @@ data class ProfileUiState(
     val trackingSince: LocalDate? = null,
     val lastExportPath: String? = null,
     val isDarkMode: Boolean = false,
-    val notificationsEnabled: Boolean = false
+    val notificationsEnabled: Boolean = false,
+    val avatarPath: String? = null,
+    val accounts: List<com.athaura.app.data.auth.AuthUser> = emptyList(),
+    /** Set when another account became active, so the screen can rebuild around it. */
+    val switchedTo: String? = null,
+    val passwordMessage: String? = null,
+    val passwordError: String? = null
 )
 
 class ProfileViewModel(application: Application) : AndroidViewModel(application) {
@@ -33,10 +40,16 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
     val uiState: StateFlow<ProfileUiState> = _uiState
 
     fun logout() {
+        ReminderScheduler.cancelAll(getApplication())
         viewModelScope.launch { LocalAuthRepository.logout() }
     }
 
     init {
+        runCatching { File(getApplication<Application>().filesDir, "avatar.jpg") }
+            .getOrNull()
+            ?.takeIf { it.exists() }
+            ?.let { _uiState.value = _uiState.value.copy(avatarPath = it.absolutePath) }
+        refreshAccounts()
         viewModelScope.launch {
             LocalProfileStore.profile.collect { profile ->
                 _uiState.value = _uiState.value.copy(
@@ -54,6 +67,81 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
                     trackingSince = entries.keys.minOrNull()
                 )
             }
+        }
+    }
+
+    /** Copies the picked image into app storage; the gallery copy may disappear. */
+    fun saveAvatar(uri: android.net.Uri) {
+        val app = getApplication<Application>()
+        viewModelScope.launch(Dispatchers.IO) {
+            val target = File(app.filesDir, "avatar.jpg")
+            val copied = runCatching {
+                app.contentResolver.openInputStream(uri)?.use { input ->
+                    target.outputStream().use { output -> input.copyTo(output) }
+                }
+                target.exists() && target.length() > 0
+            }.getOrDefault(false)
+            if (copied) {
+                _uiState.value = _uiState.value.copy(avatarPath = target.absolutePath)
+            } else {
+                _uiState.value = _uiState.value.copy(
+                    passwordError = "Could not read that image."
+                )
+            }
+        }
+    }
+
+    fun removeAvatar() {
+        val app = getApplication<Application>()
+        runCatching { File(app.filesDir, "avatar.jpg").delete() }
+        _uiState.value = _uiState.value.copy(avatarPath = null)
+    }
+
+    fun changePassword(current: String, new: String) {
+        viewModelScope.launch {
+            val error = LocalAuthRepository.changePassword(current, new)
+            _uiState.value = _uiState.value.copy(
+                passwordError = error,
+                passwordMessage = if (error == null) "Password changed." else null
+            )
+        }
+    }
+
+    fun consumePasswordResult() {
+        _uiState.value = _uiState.value.copy(passwordMessage = null, passwordError = null)
+    }
+
+    /** Deletes the logged days but keeps the account, for a fresh start. */
+    fun deleteLogs() {
+        LocalTrackingStore.clear()
+    }
+
+    fun refreshAccounts() {
+        viewModelScope.launch {
+            // Read the accounts first: building the new state before the suspension finished
+            // would write back the pre-load snapshot and blank out name/log counts.
+            val accounts = LocalAuthRepository.accounts()
+            _uiState.value = _uiState.value.copy(accounts = accounts)
+        }
+    }
+
+    fun switchAccount(email: String) {
+        viewModelScope.launch {
+            when (LocalAuthRepository.switchTo(email)) {
+                is com.athaura.app.data.auth.AuthResult.Success ->
+                    _uiState.value = _uiState.value.copy(switchedTo = email)
+                is com.athaura.app.data.auth.AuthResult.Failure -> Unit
+            }
+        }
+    }
+
+    /**
+     * Consumes the one-shot switch signal. Without this the flag stays set, the retained ViewModel
+     * replays it into the rebuilt screen, and the activity recreates itself in a loop.
+     */
+    fun onSwitchHandled() {
+        if (_uiState.value.switchedTo != null) {
+            _uiState.value = _uiState.value.copy(switchedTo = null)
         }
     }
 

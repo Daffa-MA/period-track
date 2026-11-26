@@ -2,7 +2,7 @@ package com.athaura.app.feature.insights
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.athaura.app.data.dummy.DummyCycleRepository
+import com.athaura.app.data.local.CycleDataProvider
 import com.athaura.app.data.local.LocalProfileStore
 import com.athaura.app.data.local.LocalTrackingStore
 import com.athaura.app.domain.model.DailyTracking
@@ -38,7 +38,7 @@ class InsightsViewModel : ViewModel() {
                 )
             }
         }
-        val cycleData = DummyCycleRepository.getCycleData()
+        val cycleData = CycleDataProvider.get()
         viewModelScope.launch {
             LocalTrackingStore.entries.collect { entries ->
                 _uiState.value = buildState(

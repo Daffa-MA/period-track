@@ -108,7 +108,7 @@ fun HomeScreen(
 
             item {
                 uiState.cycleState?.let { cycle ->
-                    StaggerIn(1) { CycleHeroCard(cycleState = cycle) }
+                    StaggerIn(1) { CycleHeroCard(cycleState = cycle, dayKnown = !uiState.needsCycleSetup) }
                 }
             }
 
@@ -136,7 +136,10 @@ fun HomeScreen(
 
             item {
                 uiState.cycleState?.let { cycle ->
-                    StaggerIn(4) { PhaseCard(phase = cycle.phase) }
+                    // A phase is meaningless without a start date; the setup card above says why.
+                    if (!uiState.needsCycleSetup) {
+                        StaggerIn(4) { PhaseCard(phase = cycle.phase) }
+                    }
                 }
             }
 
@@ -218,7 +221,7 @@ private fun HomeHeader(greeting: String, onProfileClick: () -> Unit) {
 }
 
 @Composable
-private fun CycleHeroCard(cycleState: CycleState) {
+private fun CycleHeroCard(cycleState: CycleState, dayKnown: Boolean = true) {
     AthauraCard(contentPadding = PaddingValues(20.dp)) {
         Row(
             modifier = Modifier.fillMaxWidth(),
@@ -249,13 +252,19 @@ private fun CycleHeroCard(cycleState: CycleState) {
                     )
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(
-                        text = cycleState.currentCycleDay.toString(),
+                        // Without a start date there is no cycle day. Showing a number here
+                        // would be invented data dressed up as fact.
+                        text = if (dayKnown) cycleState.currentCycleDay.toString() else "–",
                         style = MaterialTheme.typography.displayMedium,
                         color = Palette.ink()
                     )
                 }
                 Text(
-                    text = "of your typical ${cycleLength(cycleState)}-day cycle",
+                    text = if (dayKnown) {
+                        "of your typical ${cycleState.cycleLength}-day cycle"
+                    } else {
+                        "Set your last period to see your cycle day"
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = Palette.inkMuted()
                 )
@@ -274,9 +283,13 @@ private fun CycleHeroCard(cycleState: CycleState) {
                             color = Palette.ink()
                         )
                         Text(
-                            text = "Estimated " + cycleState.nextPeriodDate.format(
-                                DateTimeFormatter.ofPattern("MMM d")
-                            ),
+                            text = if (dayKnown) {
+                                "Estimated " + cycleState.nextPeriodDate.format(
+                                    DateTimeFormatter.ofPattern("MMM d")
+                                )
+                            } else {
+                                "Not set yet"
+                            },
                             style = MaterialTheme.typography.bodySmall,
                             color = Palette.inkMuted()
                         )
@@ -291,11 +304,6 @@ private fun CycleHeroCard(cycleState: CycleState) {
             )
         }
     }
-}
-
-private fun cycleLength(cycleState: CycleState): Int {
-    if (cycleState.cycleProgress <= 0f) return 28
-    return (cycleState.currentCycleDay / cycleState.cycleProgress).toInt().coerceIn(20, 45)
 }
 
 @Composable
@@ -442,7 +450,7 @@ private fun CycleSetupPrompt(onClick: () -> Unit) {
                     color = Palette.ink()
                 )
                 Text(
-                    text = "Predictions are using a placeholder date until you add it.",
+                    text = "Predictions stay off until you add it. Nothing here is guessed.",
                     style = MaterialTheme.typography.bodySmall,
                     color = Palette.inkMuted()
                 )

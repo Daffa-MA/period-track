@@ -2,8 +2,8 @@ package com.athaura.app.feature.calendar
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.athaura.app.data.dummy.DummyCycleCalculator
-import com.athaura.app.data.dummy.DummyCycleRepository
+import com.athaura.app.data.local.CycleDataProvider
+import com.athaura.app.domain.usecase.CycleStateCalculator
 import com.athaura.app.data.local.LocalProfileStore
 import com.athaura.app.data.local.LocalTrackingStore
 import com.athaura.app.domain.model.CycleState
@@ -26,6 +26,8 @@ data class CalendarUiState(
     val ovulationDate: LocalDate? = null,
     val fertileStart: LocalDate? = null,
     val fertileEnd: LocalDate? = null,
+    /** True until the user sets a last-period date: predictions are not available. */
+    val needsCycleSetup: Boolean = true,
     val error: String? = null
 )
 
@@ -46,7 +48,7 @@ class CalendarViewModel : ViewModel() {
     }
 
     fun loadMonth(yearMonth: YearMonth) {
-        val cycleData = DummyCycleRepository.getCycleData()
+        val cycleData = CycleDataProvider.get()
         val tracked = LocalTrackingStore.trackedDates()
         val loggedPeriods = LocalTrackingStore.periodDates()
         val days = calculator.generateMonth(
@@ -65,12 +67,13 @@ class CalendarViewModel : ViewModel() {
             isLoading = false,
             currentMonth = yearMonth,
             days = days,
-            cycleState = DummyCycleCalculator.calculateCycleState(cycleData),
+            cycleState = CycleStateCalculator.calculate(cycleData),
             loggedThisMonth = days.count { it.hasTracking },
             periodDaysLogged = days.count { it.isPeriodDay },
             ovulationDate = ovulation,
             fertileStart = fertileDays.minOrNull(),
-            fertileEnd = fertileDays.maxOrNull()
+            fertileEnd = fertileDays.maxOrNull(),
+            needsCycleSetup = LocalProfileStore.profile.value.lastPeriodStart == null
         )
     }
 

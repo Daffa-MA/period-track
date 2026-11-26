@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "357432422382",
+    "project_id": "period-track-e8950",
+    "storage_bucket": "period-track-e8950.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:357432422382:android:f2d9866d62b065c743e8ff",
+        "android_client_info": {
+          "package_name": "com.athaura.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "357432422382-3ds7t13a3vmiq7r1msg79frcca2prs8c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.athaura.app",
+            "certificate_hash": "54bb5fbc1f56e7b1cd5b8aa9e13000ecbf522b6e"
+          }
+        },
+        {
+          "client_id": "357432422382-co3h00q5vnk4ldrnikf3re6iet0lubms.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAzLPopqnpuE7Evs3C9uo_OECLJQrlWPsE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "357432422382-co3h00q5vnk4ldrnikf3re6iet0lubms.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

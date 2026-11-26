@@ -1,0 +1,776 @@
+--------- beginning of system
+11-23 13:53:25.707   693  1761 I ActivityManager: Force stopping com.athaura.app appid=10236 user=0: from pid 22371
+11-23 13:53:25.709   693  1761 I ActivityManager: Killing 22277:com.athaura.app/u0a236 (adj 0): stop com.athaura.app due to from pid 22371
+--------- beginning of main
+11-23 13:53:25.712   693   868 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-23 13:53:25.713   693  1761 W ActivityTaskManager: Force removing ActivityRecord{40971354 u0 com.athaura.app/.MainActivity t344 f}}: app died, no saved state
+11-23 13:53:25.714   693   868 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-23 13:53:25.714   693   868 D InetDiagMessage: Destroyed live tcp sockets for uids={10236} in 2ms
+11-23 13:53:25.715  9288  9303 V WindowManagerShell: Transition requested (#504): android.os.BinderProxy@1ac6cee TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=344 effectiveUid=10236 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.athaura.app/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.athaura.app/com.athaura.app.MainActivity} realActivityIsAppLockEnabled=false numActivities=0 lastActiveTime=135297953 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@a2b9c4b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=false isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 504 }
+11-23 13:53:25.715  9288  9303 W DisconnectHandler: No disconnect change found in the transition, not handling request.
+11-23 13:53:25.716  9288  9303 V ShellDesktopMode: DesktopTasksController: skipping handleRequest reason=triggerTask's display doesn't support desktop mode
+11-23 13:53:25.720   693   868 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-23 13:53:25.721   693   868 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-23 13:53:25.721   693   868 D InetDiagMessage: Destroyed live tcp sockets for uids={20236} in 7ms
+11-23 13:53:25.721   524   551 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0x73b51e21f160) with descriptor: '(not cached)'
+11-23 13:53:25.723 23992 23992 D ViewRootImpl: Skipping stats log for color mode
+11-23 13:53:25.723 23992 23992 D BaseActivity: Launcher flags updated: [state_started] +[state_started]
+11-23 13:53:25.724 23992 23992 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_user_active] +[state_resumed|state_user_active]
+11-23 13:53:25.724 23992 23992 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_user_active] +[]
+11-23 13:53:25.725 23992 23992 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_user_active] +[state_deferred_resumed]
+11-23 13:53:25.725 23992 23992 D StatsLog: LAUNCHER_ONRESUME
+11-23 13:53:25.726   693  1761 V WindowManager: Defer transition id=504 for TaskFragmentTransaction=android.os.Binder@749583d
+11-23 13:53:25.729  5220  5337 I AiAiEcho: Predicting[0]:  [CONTEXT sampling_count=5 ]
+11-23 13:53:25.729  5220  5337 I AiAiEcho: EchoTargets: 
+11-23 13:53:25.729  5220  5337 I AiAiEcho: Filtered by AiAi flag check: 
+11-23 13:53:25.729  5220  5337 I AiAiEcho: [CONTEXT ratelimit_period="10 SECONDS" ]
+11-23 13:53:25.729  5220  5337 I AiAiEcho: #remoteViewsTwiddler: feature disabled.
+11-23 13:53:25.730  9288  9303 V RecentTasksController: Notify recent tasks changed
+11-23 13:53:25.730  9288  9303 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=true, height=567
+11-23 13:53:25.734  5220  5337 I AiAiEcho: #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+11-23 13:53:25.734 23992 24011 D QuickstepModelDelegate: notifyAppTargetEvent action=1 launchLocation=workspace/0/[-1,-1]/[1,1]
+11-23 13:53:25.735   693  1761 I AppsFilter: interaction: PackageSetting{72f4548 com.example.arventapos/10231} -> PackageSetting{f4b5832 com.athaura.app/10236} BLOCKED
+11-23 13:53:25.735   693  1761 I AppsFilter: interaction: PackageSetting{d7cd106 com.example.periodtracker/10232} -> PackageSetting{f4b5832 com.athaura.app/10236} BLOCKED
+11-23 13:53:25.735   693  1761 I AppsFilter: interaction: PackageSetting{67903c7 com.iwhalle.app/10229} -> PackageSetting{f4b5832 com.athaura.app/10236} BLOCKED
+11-23 13:53:25.735   693  1761 I AppsFilter: interaction: PackageSetting{3976df4 com.example.athaura/10234} -> PackageSetting{f4b5832 com.athaura.app/10236} BLOCKED
+11-23 13:53:25.735   693  1761 I AppsFilter: interaction: PackageSetting{9b2591d com.example.period_tracker/10233} -> PackageSetting{f4b5832 com.athaura.app/10236} BLOCKED
+11-23 13:53:25.735   693  1761 I AppsFilter: interaction: PackageSetting{184f792 com.musikseven.app/10230} -> PackageSetting{f4b5832 com.athaura.app/10236} BLOCKED
+11-23 13:53:25.745  1113  1113 D CarrierSvcBindHelper: onHandleForceStop: [com.athaura.app]
+11-23 13:53:25.749  1113  1113 D CarrierSvcBindHelper: No carrier app for: 0
+11-23 13:53:25.759 23992 23992 D SmartspaceInteractor: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=6}
+11-23 13:53:25.771   693   779 V ActivityManager: Got obituary of 22277:com.athaura.app
+11-23 13:53:25.772 23992 23992 I Surface : Creating surface for consumer unnamed-23992-191 with slotExpansion=1 for 64 slots
+11-23 13:53:25.780   693  1761 I WindowManager: WIN DEATH: Window{4d851dc u0 com.athaura.app/com.athaura.app.MainActivity}
+11-23 13:53:25.784   693   779 I ImeTracker: com.athaura.app:df2356e2: onRequestHide at ORIGIN_SERVER reason HIDE_REMOVE_CLIENT fromUser false userId 0 displayId 0
+11-23 13:53:25.784 23992 23992 I Surface : Creating surface for consumer VRI[NexusLauncherActivity]#186(BLAST Consumer)186 with slotExpansion=1 for 64 slots
+11-23 13:53:25.784   693   779 I ImeTracker: com.athaura.app:df2356e2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-23 13:53:25.785 23400 23400 W InputChannel-JNI: Channel already disposed.
+11-23 13:53:25.785 23400 23400 I SubtypeOperator: SubtypeOperator$1.onUnbindInput():44 
+11-23 13:53:25.785   538   538 I adbd    : Remote process closed the socket (on MSG_PEEK)
+11-23 13:53:25.787   693   717 W ActivityManager: setHasOverlayUi called on unknown pid: 22277
+11-23 13:53:25.792   693   730 I libprocessgroup: Removed cgroup /sys/fs/cgroup/apps/uid_10236/pid_22277
+11-23 13:53:25.792   693   709 D WindowManager: setClientSurface Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#8714)/@0x2aa4df4 for 47949b4 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity
+11-23 13:53:25.796   460   460 I Zygote  : Process 22277 exited due to signal 9 (Killed)
+11-23 13:53:25.798 23992 23992 D BaseDepthController: setSurface:
+11-23 13:53:25.798 23992 23992 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+11-23 13:53:25.798 23992 23992 D BaseDepthController: 	mBaseSurface: Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#8714)/@0x1504dad
+11-23 13:53:25.798 23992 23992 V BaseDepthController: Applying blur: 0 to Surface(name=VRI-com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#8714)/@0x1504dad applyImmediately: false
+11-23 13:53:25.799 23992 23992 D BaseDepthController: shouldBlurWorkspace: false targetState: Normal currentStableState: Normal mCurrentBlur: 0 mLauncher.getDepthBlurTargets(): [com.android.launcher3.Workspace{7a9f8e2 V.ED..... .......D 0,0-1280,2856 #7f0a047d app:id/workspace}, com.android.launcher3.Hotseat{e000473 V.ED..... .......D 0,2289-1280,2856 #7f0a01f1 app:id/hotseat}]
+11-23 13:53:25.828  9288  9378 D WallpaperService: onVisibilityChanged(true): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@c82d3a0
+11-23 13:53:25.984 23992 23992 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+11-23 13:53:25.993   693  1761 V WindowManager: Continue transition id=504 for TaskFragmentTransaction=android.os.Binder@749583d
+11-23 13:53:26.012  9288  9297 V WindowManagerShell: onTransitionReady(transaction=2976412542489)
+11-23 13:53:26.012  9288  9303 V WindowManagerShell: onTransitionReady (#504) android.os.BinderProxy@1ac6cee: {id=504 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+11-23 13:53:26.012  9288  9303 V WindowManagerShell:         {m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1#6161)/@0x7b7f01c sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},
+11-23 13:53:26.012  9288  9303 V WindowManagerShell:         {m=CLOSE f=NONE leash=Surface(name=Task=344#8699)/@0x621f425 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},
+11-23 13:53:26.012  9288  9303 V WindowManagerShell:         {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{84f1469}#6149)/@0xe7669fa sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0}
+11-23 13:53:26.012  9288  9303 V WindowManagerShell:     ]}
+11-23 13:53:26.014  9288  9303 V WindowManagerShell: Playing animation for (#504) android.os.BinderProxy@1ac6cee@0
+11-23 13:53:26.014  9288  9303 D ShellSplitScreen: startAnimation: transition=504 isSplitActive=false
+11-23 13:53:26.014  9288  9303 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+11-23 13:53:26.014  9288  9303 V ShellDesktopMode: DesktopMixedTransitionHandler: No pending desktop transition
+11-23 13:53:26.014  9288  9303 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=504 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1#6161)/@0x7b7f01c sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},{m=CLOSE f=NONE leash=Surface(name=Task=344#8699)/@0x621f425 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{84f1469}#6149)/@0xe7669fa sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0}]}
+11-23 13:53:26.014  9288  9303 V WindowManagerShell:  Checking filter Pair{{types=[OPEN,TO_FRONT] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=freeform isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@63a4ca0, appThread = null, debugName = DesktopWindowLimitUnminimize, filter = {types=[OPEN,TO_FRONT] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=freeform isCrossDisplayMove=false}]} }}
+11-23 13:53:26.014  9288  9303 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@deb9059 windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@11dc41e, appThread = android.app.IApplicationThread$Stub$Proxy@8a1d4ff, debugName = overlayBackTransition, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@deb9059 windowingMode=undefined isCrossDisplayMove=false}]} }}
+11-23 13:53:26.014  9288  9303 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@80792cc, appThread = android.app.IApplicationThread$Stub$Proxy@fbbd915, debugName = LauncherToDream, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} }}
+11-23 13:53:26.014  9288  9303 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a5e042a, appThread = android.app.IApplicationThread$Stub$Proxy@1c8c21b, debugName = QuickstepDisplayMove, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} }}
+11-23 13:53:26.014  9288  9303 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9810fb8, appThread = android.app.IApplicationThread$Stub$Proxy@f0df191, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }}
+11-23 13:53:26.017  9288  9303 D RemoteTransitionHandler: Found filterPair{{types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9810fb8, appThread = android.app.IApplicationThread$Stub$Proxy@f0df191, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }}
+11-23 13:53:26.017  9288  9303 V WindowManagerShell:  Delegate animation for (#504) to RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9810fb8, appThread = android.app.IApplicationThread$Stub$Proxy@f0df191, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }
+11-23 13:53:26.021 23992 23992 D SsBaseTemplateCard: Passed-in item info is null
+11-23 13:53:26.021 23992 23992 D SsBaseTemplateCard: Passed-in item info is null
+11-23 13:53:26.021 23992 23992 D SsBaseTemplateCard: Passed-in item info is null
+11-23 13:53:26.021 23992 23992 D SsBaseTemplateCard: Passed-in item info is null
+11-23 13:53:26.021 23992 23992 I SsBaseTemplateCard: Secondary card pane is null
+11-23 13:53:26.030 23992 23992 D LauncherStateManager: StateManager.cancelAnimation: animation ongoing: false, partial trace:
+11-23 13:53:26.030 23992 23992 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.setCurrentAnimation(go/retraceme 7226a759aa2bb3787a79806f85d80eaad84f1f1e15acd6db988f2df789d1680d:59)
+11-23 13:53:26.030 23992 23992 D LauncherStateManager: 	at com.android.launcher3.QuickstepTransitionManager.createWallpaperOpenAnimations(go/retraceme 7226a759aa2bb3787a79806f85d80eaad84f1f1e15acd6db988f2df789d1680d:672)
+11-23 13:53:26.030 23992 23992 D LauncherStateManager: 	at com.android.launcher3.QuickstepTransitionManager$WallpaperOpenLauncherAnimationRunner.onAnimationStart(go/retraceme 7226a759aa2bb3787a79806f85d80eaad84f1f1e15acd6db988f2df789d1680d:135)
+11-23 13:53:26.031 23992 23992 D LauncherStateManager: StateManager.createAtomicAnimation: fromState: Normal, toState: Normal, partial trace:
+11-23 13:53:26.031 23992 23992 D LauncherStateManager: 	at com.android.quickstep.util.WorkspaceRevealAnim.prepareToAnimate(go/retraceme 7226a759aa2bb3787a79806f85d80eaad84f1f1e15acd6db988f2df789d1680d:19)
+11-23 13:53:26.031 23992 23992 D LauncherStateManager: 	at com.android.quickstep.util.WorkspaceRevealAnim.<init>(go/retraceme 7226a759aa2bb3787a79806f85d80eaad84f1f1e15acd6db988f2df789d1680d:10)
+11-23 13:53:26.031 23992 23992 D LauncherStateManager: 	at com.android.launcher3.QuickstepTransitionManager.createWallpaperOpenAnimations(go/retraceme 7226a759aa2bb3787a79806f85d80eaad84f1f1e15acd6db988f2df789d1680d:713)
+11-23 13:53:26.031 23992 23992 D AllAppsTransitionController: shouldProtectHeader: false skipScrim: true state: Normal stateManager.getState(): Normal
+11-23 13:53:26.031 23992 23992 D KeyboardInsetsHandler: removePendingImeController: pendingImeController=null
+11-23 13:53:26.031 23992 23992 D b/311077782: LauncherAnimationRunner.setAnimation
+11-23 13:53:26.043   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.061   693   714 V WindowManager: Sent Transition (#504) createdAt=11-23 13:53:25.713 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=344 effectiveUid=10236 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=com.athaura.app/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{com.athaura.app/com.athaura.app.MainActivity} realActivityIsAppLockEnabled=false numActivities=0 lastActiveTime=135297953 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{2fb79b6 Task{9b57867 #344 type=standard A=10236:com.athaura.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 0 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isInteractive=false isVisible=true isVisibleRequested=true isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=true lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= false isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 0, 0) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 504 }
+11-23 13:53:26.061   693   714 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+11-23 13:53:26.061   693   714 V WindowManager:     info={id=504 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+11-23 13:53:26.061   693   714 V WindowManager:         {WCT{RemoteToken{e0b0785 Task{4025325 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1#6161)/@0x687b1fa sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},
+11-23 13:53:26.061   693   714 V WindowManager:         {WCT{RemoteToken{2fb79b6 Task{9b57867 #344 type=standard A=10236:com.athaura.app}}} m=CLOSE f=NONE leash=Surface(name=Task=344#8699)/@0x588898c sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},
+11-23 13:53:26.061   693   714 V WindowManager:         {m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{84f1469}#6149)/@0x36c7dbc sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0}
+11-23 13:53:26.061   693   714 V WindowManager:     ]}
+11-23 13:53:26.063   693   709 W ActivityTaskManager: setRunningRemoteTransition: no process for null
+11-23 13:53:26.064  9288  9303 V WindowManagerShell:  animated by com.android.wm.shell.transition.RemoteTransitionHandler@e83a504
+11-23 13:53:26.064  9288  9303 D Bubbles : BubbleData.onLocusVisibilityChanged() locusId=Overview|DISABLED visible=true taskId=1
+11-23 13:53:26.080 23992 23992 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused|state_user_active] +[state_window_focused]
+11-23 13:53:26.082   693   825 I ImeTracker: com.google.android.apps.nexuslauncher:5f1c3bda: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+11-23 13:53:26.083 23992 23992 D InsetsController: hide(ime())
+11-23 13:53:26.083 23992 23992 I ImeTracker: com.google.android.apps.nexuslauncher:5f1c3bda: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-23 13:53:26.085 23400 23400 I SubtypeOperator: SubtypeOperator$1.onBindInput():33 
+11-23 13:53:26.088   693   825 W InputChannel-JNI: Channel already disposed.
+11-23 13:53:26.089   693   779 W ActivityTaskManager: callingPackage for (uid=2000, pid=22378) has no WPC
+11-23 13:53:26.089   487   527 I RanchuHwc: logCompositionFallbackIfChanged: layer 1116 CompositionType fallback from 2 to 1
+11-23 13:53:26.089   487   527 I RanchuHwc: logCompositionFallbackIfChanged: layer 1117 CompositionType fallback from 2 to 1
+11-23 13:53:26.090 23400 23400 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2404 
+11-23 13:53:26.090   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.090   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.090   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.090   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.091 23400 20172 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 0, locked = false
+11-23 13:53:26.091   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.091   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.091   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.091 23400 23400 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1552 onStartInput(EditorInfo{EditorInfo{packageName=com.google.android.apps.nexuslauncher, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+11-23 13:53:26.092 23400 23400 I LatinInputMethodServiceBase: LatinInputMethodServiceBase.updateInputViewCoverNavigation():360 Update input view padding, isNavbarOverInputWindow=true, bottom inset=72
+11-23 13:53:26.093   693   779 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@24c83c22 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+11-23 13:53:26.094 23400 20174 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 1, locked = false
+11-23 13:53:26.095   693  1712 W PackageConfigPersister: App-specific configuration not found for packageName: com.google.android.apps.nexuslauncher and userId: 0
+11-23 13:53:26.102   693   779 I ActivityTaskManager: Add Task{9b57867 #344 type=standard A=10236:com.athaura.app} to hidden list because adding Task{c4eccb7 #345 type=standard A=10236:com.athaura.app}
+11-23 13:53:26.103   693   779 V ActivityTaskManager: TaskLaunchParamsModifier: phase=3 task=Task{c4eccb7 #345 type=standard A=10236:com.athaura.app} activity=ActivityRecord{263808950 u0 com.athaura.app/.MainActivity t-1} display-from-task=0 display-id=0 task-display-area-windowing-mode=1 suggested-display-area=DefaultTaskDisplayArea@260303452 inherit-from-task=fullscreen non-freeform-task-display-area display-area=DefaultTaskDisplayArea@260303452 skip-bounds-fullscreen
+11-23 13:53:26.103   693   779 I ActivityTaskManager: START u0 {flg=0x10000000 xflg=0x5 cmp=com.athaura.app/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (com.android.shell) (BAL_ALLOW_PERMISSION) result code=0
+11-23 13:53:26.104  9288  9303 V WindowManagerShell: Transition requested (#505): android.os.BinderProxy@e3d45aa TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=345 effectiveUid=10236 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.athaura.app/.MainActivity } baseActivity=ComponentInfo{com.athaura.app/com.athaura.app.MainActivity} topActivity=ComponentInfo{com.athaura.app/com.athaura.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.athaura.app/com.athaura.app.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=135320700 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.os.BinderProxy@6cca59b} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 156 - 0, 0) topActivityInfo=ActivityInfo{79ed38 com.athaura.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1280, 2856) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 505 }
+11-23 13:53:26.104  9288  9303 W DisconnectHandler: No disconnect change found in the transition, not handling request.
+11-23 13:53:26.105  9288  9303 V ShellDesktopMode: DesktopTasksController: skipping handleRequest reason=triggerTask's display doesn't support desktop mode
+11-23 13:53:26.105  9288  9303 D ShellSplitScreen: logExit: no-op, mLoggerSessionId is null
+11-23 13:53:26.109   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.109   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.109   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.109   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.109   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.109   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.109   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.116   693   709 I ImeTracker: system_server:ae3ba13e: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false displayId 0
+11-23 13:53:26.120 23992 23992 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused|state_user_active] -[]
+11-23 13:53:26.120   693   717 V GrammaticalInflectionUtils: AttributionSource: android.content.AttributionSource@24c83c22 does not have READ_SYSTEM_GRAMMATICAL_GENDER permission.
+11-23 13:53:26.122   524   665 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0x73b51e2312d0) with descriptor: '(not cached)'
+11-23 13:53:26.123   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.124   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.124   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.124   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.124   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.124   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.124   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.125   693  1706 W InputChannel-JNI: Channel already disposed.
+11-23 13:53:26.129 23992 23992 D BaseActivity: Launcher flags updated: [state_started|state_resumed|state_deferred_resumed|state_window_focused] -[state_user_active]
+11-23 13:53:26.130  9288  9303 D WindowManagerShell: setLauncherKeepClearAreaHeight: visible=false, height=567
+11-23 13:53:26.130   693  1877 D WindowManager: setClientSurface Surface(name=VRI-Splash Screen com.athaura.app#8725)/@0x10fcbbc for 779b78e Splash Screen com.athaura.app
+11-23 13:53:26.132  9288  9303 V RecentTasksController: Notify recent tasks changed
+11-23 13:53:26.132  9288  9303 D ShellDesktopMode: DesktopRepository(0): Removes freeform task: taskId=344
+11-23 13:53:26.132  9288  9303 W ShellDesktopMode: DesktopRepository(0): No display id found for task: taskId=344
+11-23 13:53:26.132   693   717 I ImeTracker: system_server:ae3ba13e: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-23 13:53:26.133 23992 23992 D BaseActivity: Launcher flags updated: [state_started|state_window_focused] -[state_resumed|state_deferred_resumed]
+11-23 13:53:26.134 23992 23992 W SplitSelectStateCtor: Missing session instanceIds
+11-23 13:53:26.134 23992 23992 D StatsLog: LAUNCHER_SPLIT_SELECTION_EXIT_INTERRUPTED
+11-23 13:53:26.132   577 27844 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-23 13:53:26.134  9288  9311 I Surface : Creating surface for consumer unnamed-9288-52 with slotExpansion=1 for 64 slots
+11-23 13:53:26.132  9288  9303 V RecentTasksController: Notify recent tasks changed
+11-23 13:53:26.135  9288  9311 I Surface : Creating surface for consumer VRI[app]#50(BLAST Consumer)50 with slotExpansion=1 for 64 slots
+11-23 13:53:26.135   693  1712 I AppsFilter: interaction: PackageSetting{72f4548 com.example.arventapos/10231} -> PackageSetting{3353745 com.athaura.app/10236} BLOCKED
+11-23 13:53:26.138   693  1712 I AppsFilter: interaction: PackageSetting{d7cd106 com.example.periodtracker/10232} -> PackageSetting{3353745 com.athaura.app/10236} BLOCKED
+11-23 13:53:26.138   693  1712 I AppsFilter: interaction: PackageSetting{67903c7 com.iwhalle.app/10229} -> PackageSetting{3353745 com.athaura.app/10236} BLOCKED
+11-23 13:53:26.138   693  1712 I AppsFilter: interaction: PackageSetting{3976df4 com.example.athaura/10234} -> PackageSetting{3353745 com.athaura.app/10236} BLOCKED
+11-23 13:53:26.138   693  1712 I AppsFilter: interaction: PackageSetting{9b2591d com.example.period_tracker/10233} -> PackageSetting{3353745 com.athaura.app/10236} BLOCKED
+11-23 13:53:26.138   693  1712 I AppsFilter: interaction: PackageSetting{184f792 com.musikseven.app/10230} -> PackageSetting{3353745 com.athaura.app/10236} BLOCKED
+11-23 13:53:26.139   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.139   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.139   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.139   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.140   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.140   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.140   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.145   693  1712 V WindowManager: Defer transition id=505 for TaskFragmentTransaction=android.os.Binder@8ddbe9a
+11-23 13:53:26.159 23992 23992 D RecentsView: onTaskDisplayChanged: 345, new displayId = 0
+11-23 13:53:26.166 23992 23992 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+11-23 13:53:26.167 23992 23992 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+11-23 13:53:26.172   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.172   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.172   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.172   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.172   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.172   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.172   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.206   460   460 D Zygote  : Forked child process 22381
+11-23 13:53:26.206   693  1877 V WindowManager: Continue transition id=505 for TaskFragmentTransaction=android.os.Binder@8ddbe9a
+11-23 13:53:26.214   693   729 W ActivityManager: Slow operation: 93ms so far, now at startProcess: returned from zygote!
+11-23 13:53:26.214   693   729 W ActivityManager: Slow operation: 93ms so far, now at startProcess: done updating battery stats
+11-23 13:53:26.215   693   729 W ActivityManager: Slow operation: 94ms so far, now at startProcess: building log message
+11-23 13:53:26.215   693   729 I ActivityManager: Start proc 22381:com.athaura.app/u0a236 for next-top-activity {com.athaura.app/com.athaura.app.MainActivity}
+11-23 13:53:26.215   693   729 W ActivityManager: Slow operation: 94ms so far, now at startProcess: starting to update pids map
+11-23 13:53:26.215   693   729 W ActivityManager: Slow operation: 94ms so far, now at startProcess: done updating pids map
+11-23 13:53:26.217   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.217   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.217   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.217   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.218   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.218   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.218   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.232   693   715 W Looper  : Slow dispatch took 100ms android.ui app=system_server main=false group=TOP_APP h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@f3b4174 m=0
+11-23 13:53:26.253  9288  9303 V RecentTasksController: Notify recent tasks changed
+11-23 13:53:26.293   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.293   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.293   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.294   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.294   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.296   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.296   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.313   693   714 V WindowManager: Sent Transition (#505) createdAt=11-23 13:53:26.094 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=345 effectiveUid=10236 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.athaura.app/.MainActivity } baseActivity=ComponentInfo{com.athaura.app/com.athaura.app.MainActivity} topActivity=ComponentInfo{com.athaura.app/com.athaura.app.MainActivity} origActivity=null realActivity=ComponentInfo{com.athaura.app/com.athaura.app.MainActivity} realActivityIsAppLockEnabled=false numActivities=1 lastActiveTime=135320700 supportsMultiWindow=true supportsMultiWindowWithoutConstraints=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{829ce9f Task{c4eccb7 #345 type=standard A=10236:com.athaura.app}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 156 - 0, 0) topActivityInfo=ActivityInfo{4bb9bec com.athaura.app.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isInteractive=false isVisible=false isVisibleRequested=false isTopActivityNoDisplay=false isSleeping=false locusId=null displayAreaFeatureId=1 isTopActivityTransparent=false isActivityStackTransparent=false lastNonFullscreenBounds=null leafTaskBoundsFromOptions= false capturedLink=null capturedLinkTimestamp=0 requestedVisibleTypes=503 topActivityRequestOpenInBrowserEducationTimestamp=0 appCompatTaskInfo=AppCompatTaskInfo { topActivityInSizeCompat=false isLeafTask= true eligibleForLetterboxEducation= false isLetterboxEducationEnabled= true isLetterboxDoubleTapEnabled= false eligibleForUserAspectRatioButton= false topActivityBoundsLetterboxed= false isFromLetterboxDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 topActivityAppBounds=Rect(0, 0 - 1280, 2856) isUserFullscreenOverrideEnabled=false isSystemFullscreenOverrideEnabled=false hasMinAspectRatioOverride=false topActivityLetterboxBounds=null topNonResizableActivityAspectRatio=-1.0} topActivityMainWindowFrame=null isAppBubble=false}, pipChange = null, remoteTransitionInfo = null, displayChange = null, requestedLocation = null, userChange = null, windowingLayerChange = null, fullscreenRequestChange = null, flags = 0, debugId = 505 }
+11-23 13:53:26.313   693   714 V WindowManager:     startWCT=WindowContainerTransaction { changes= {} hops= [] flags= 0 errorCallbackToken=null taskFragmentOrganizer=null }
+11-23 13:53:26.313   693   714 V WindowManager:     info={id=505 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+11-23 13:53:26.313   693   714 V WindowManager:         {WCT{RemoteToken{829ce9f Task{c4eccb7 #345 type=standard A=10236:com.athaura.app}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=345#8721)/@0xbf848f9 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},
+11-23 13:53:26.313   693   714 V WindowManager:         {WCT{RemoteToken{e0b0785 Task{4025325 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1#6161)/@0x687b1fa sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},
+11-23 13:53:26.313   693   714 V WindowManager:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{84f1469}#6149)/@0x36c7dbc sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0}
+11-23 13:53:26.313   693   714 V WindowManager:     ]}
+11-23 13:53:26.314  9288  9381 V WindowManagerShell: onTransitionReady(transaction=2976412542530)
+11-23 13:53:26.315  9288  9303 V WindowManagerShell: onTransitionReady (#505) android.os.BinderProxy@e3d45aa: {id=505 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[
+11-23 13:53:26.315  9288  9303 V WindowManagerShell:         {m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=345#8721)/@0x72e8103 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},
+11-23 13:53:26.315  9288  9303 V WindowManagerShell:         {m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1#6161)/@0x56e0880 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},
+11-23 13:53:26.315  9288  9303 V WindowManagerShell:         {m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{84f1469}#6149)/@0x970ceb9 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0}
+11-23 13:53:26.315  9288  9303 V WindowManagerShell:     ]}
+11-23 13:53:26.316  9288  9303 V WindowManagerShell: Transition (#505) android.os.BinderProxy@e3d45aa@0 ready while (#504) android.os.BinderProxy@1ac6cee@0 is still animating. Notify the animating transition in case they can be merged
+11-23 13:53:26.316  9288  9303 V WindowManagerShell:    Requesting merge (#505) into remote: RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9810fb8, appThread = android.app.IApplicationThread$Stub$Proxy@f0df191, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }
+11-23 13:53:26.320  9288  9381 V WindowManagerShell: Received remote transition finished callback for (#504)
+11-23 13:53:26.333   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.333   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.333   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.333   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.333   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.333   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.334   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.334  9288  9303 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#504) android.os.BinderProxy@1ac6cee@0
+11-23 13:53:26.338 22381 22381 I Zygote  : Process 22381 created for com.athaura.app
+11-23 13:53:26.340 22381 22381 I com.athaura.app: Late-enabling -Xcheck:jni
+11-23 13:53:26.378   693   714 V WindowManager: Finish Transition (#504): created at 11-23 13:53:25.713 collect-started=0.069ms request-sent=0.151ms started=15.229ms ready=280.87ms sent=287.62ms commit=43.704ms finished=658.098ms
+11-23 13:53:26.398 23992 23992 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+11-23 13:53:26.399   693  1877 E libbinder.IPCThreadState: Binder transaction failure. id: 21135622, cmd: BR_DEAD_REPLY (29189), error: -22 (Invalid argument)
+11-23 13:53:26.399   693  1877 W ActivityManager: pid 693 system sent binder code 7 with flags 1 and got error -32
+11-23 13:53:26.399 22381 22381 I com.athaura.app: Using generational CollectorTypeCMC GC.
+11-23 13:53:26.402 22381 22381 W com.athaura.app: Unexpected CPU variant for x86: x86_64.
+11-23 13:53:26.402 22381 22381 W com.athaura.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, goldmont-without-sha-xsaves, tremont, kabylake, alderlake, lunarlake, default
+11-23 13:53:26.403   693  1877 W WindowManager: Exception thrown during dispatchAppVisibility Window{4d851dc u0 com.athaura.app/com.athaura.app.MainActivity EXITING}
+11-23 13:53:26.403   693  1877 W WindowManager: android.os.DeadObjectException
+11-23 13:53:26.403   693  1877 W WindowManager: 	at android.os.BinderProxy.transactNative(Native Method)
+11-23 13:53:26.403   693  1877 W WindowManager: 	at android.os.BinderProxy.transact(BinderProxy.java:617)
+11-23 13:53:26.403   693  1877 W WindowManager: 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:596)
+11-23 13:53:26.403   693  1877 W WindowManager: 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3335)
+11-23 13:53:26.403   693  1877 W WindowManager: 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1245)
+11-23 13:53:26.403   693  1877 W WindowManager: 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:392)
+11-23 13:53:26.403   693  1877 W WindowManager: 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5599)
+11-23 13:53:26.403   693  1877 W WindowManager: 	at com.android.server.wm.Transition.finishTransition(Transition.java:1570)
+11-23 13:53:26.403   693  1877 W WindowManager: 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:1205)
+11-23 13:53:26.403   693  1877 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:533)
+11-23 13:53:26.403   693  1877 W WindowManager: 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:265)
+11-23 13:53:26.403   693  1877 W WindowManager: 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:239)
+11-23 13:53:26.403   693  1877 W WindowManager: 	at android.os.Binder.execTransactInternal(Binder.java:1471)
+11-23 13:53:26.403   693  1877 W WindowManager: 	at android.os.Binder.execTransact(Binder.java:1411)
+11-23 13:53:26.403   693  1877 W Process : Unable to open /proc/22277/status
+11-23 13:53:26.404 23992 23992 D BaseActivity: Launcher flags updated: [state_started] -[state_window_focused]
+11-23 13:53:26.407 23992 23992 D WorkspaceRevealAnim: onAnimationEnd: workspace alpha = 1.0
+11-23 13:53:26.415   538   561 I adbd    : jdwp connection from 22381
+11-23 13:53:26.441  9288  9303 V WindowManagerShell: Playing animation for (#505) android.os.BinderProxy@e3d45aa@0
+11-23 13:53:26.442  9288  9303 D ShellSplitScreen: startAnimation: transition=505 isSplitActive=false
+11-23 13:53:26.442  9288  9303 V ShellRecents: RecentsTransitionHandler.startAnimation: no controller found
+11-23 13:53:26.443  9288  9303 V ShellDesktopMode: DesktopMixedTransitionHandler: No pending desktop transition
+11-23 13:53:26.443  9288  9303 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=505 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=345#8721)/@0x72e8103 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1#6161)/@0x56e0880 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{84f1469}#6149)/@0x970ceb9 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0}]}
+11-23 13:53:26.445  9288  9303 V WindowManagerShell:  Checking filter Pair{{types=[OPEN,TO_FRONT] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=freeform isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@63a4ca0, appThread = null, debugName = DesktopWindowLimitUnminimize, filter = {types=[OPEN,TO_FRONT] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=freeform isCrossDisplayMove=false}]} }}
+11-23 13:53:26.445  9288  9303 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@deb9059 windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@11dc41e, appThread = android.app.IApplicationThread$Stub$Proxy@8a1d4ff, debugName = overlayBackTransition, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=undefined independent=true modes=[CLOSE,TO_BACK] flags=IN_TASK_WITH_EMBEDDED_ACTIVITY mustBeTask=false order=ANY topActivity=null launchCookie=null taskFragmentToken=android.os.BinderProxy@deb9059 windowingMode=undefined isCrossDisplayMove=false}]} }}
+11-23 13:53:26.449  9288  9303 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@80792cc, appThread = android.app.IApplicationThread$Stub$Proxy@fbbd915, debugName = LauncherToDream, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false}]} }}
+11-23 13:53:26.449  9288  9303 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@a5e042a, appThread = android.app.IApplicationThread$Stub$Proxy@1c8c21b, debugName = QuickstepDisplayMove, filter = {types=[] flags=0x0 notFlags=0x0 checks=[{atype=standard independent=false modes=[CHANGE] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=true}]} }}
+11-23 13:53:26.450  9288  9303 V WindowManagerShell:  Checking filter Pair{{types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@9810fb8, appThread = android.app.IApplicationThread$Stub$Proxy@f0df191, debugName = QuickstepLaunchHome, filter = {types=[] flags=0x0 notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity} launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null launchCookie=null windowingMode=undefined isCrossDisplayMove=false},{NOT atype=undefined independent=true modes=[] flags=NONE mustBeTask=true order=ANY topActivity=null launchCookie=null customAnim=true windowingMode=undefined isCrossDisplayMove=false}]} }}
+11-23 13:53:26.451  9288  9303 V WindowManagerShell:  Delegate animation for (#505) to null
+11-23 13:53:26.451  9288  9303 V WindowManagerShell: start default transition animation, info = {id=505 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=345#8721)/@0x72e8103 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1#6161)/@0x56e0880 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0 taskParent=-1 winMode=1 userId=0},{m=TO_BACK f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{84f1469}#6149)/@0x970ceb9 sb=Rect(0, 0 - 1280, 2856) eb=Rect(0, 0 - 1280, 2856) epz=Point(1280, 2856) d=0}]}
+11-23 13:53:26.451  9288  9303 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@d08e10a animAttr=0x13 type=OPEN isEntrance=false
+11-23 13:53:26.452  9288  9303 V WindowManagerShell: loadAnimation: anim=android.view.animation.AnimationSet@9150d7b animAttr=0x12 type=OPEN isEntrance=true
+11-23 13:53:26.454  9288  9303 V WindowManagerShell:  animated by com.android.wm.shell.transition.DefaultTransitionHandler@3320ab1
+11-23 13:53:26.455  9288  9303 V ShellTaskOrganizer: Task appeared taskId=345 listener=FullscreenTaskListener
+11-23 13:53:26.455  9288  9303 V ShellTaskOrganizer: Fullscreen Task Appeared: #345
+11-23 13:53:26.456  9288  9303 V RecentTasksController: Notify recent tasks changed
+11-23 13:53:26.458  9288  9303 V RecentTasksController: generateList(getRecentTasks)
+11-23 13:53:26.458  9288  9303 V RecentTasksController: initializeDesksMap - allDeskIds: []
+11-23 13:53:26.458  9288  9303 V RecentTasksController: Task 345 is not an active desktop task
+11-23 13:53:26.459  9288  9303 V RecentTasksController: Added fullscreen task: 345
+11-23 13:53:26.459  9288  9303 V RecentTasksController: Task 172 is not an active desktop task
+11-23 13:53:26.459  9288  9303 V RecentTasksController: Added fullscreen task: 172
+11-23 13:53:26.459  9288  9303 V RecentTasksController: Task 171 is not an active desktop task
+11-23 13:53:26.459  9288  9303 V RecentTasksController: Added fullscreen task: 171
+11-23 13:53:26.459  9288  9303 V RecentTasksController: generateList - complete
+11-23 13:53:26.459  9288  9303 V ShellTaskOrganizer: Task vanished taskId=344
+11-23 13:53:26.459 23992 23992 D RecentsView: onTaskRemoved: 344, not handling task stack changes
+11-23 13:53:26.459  9288  9303 V ShellTaskOrganizer: Fullscreen Task Vanished: #344
+11-23 13:53:26.459  9288  9303 V ShellDesktopMode: Task Vanished: #344 closed=true
+11-23 13:53:26.459 23992 23992 D RecentsView: onTaskRemoved: 344, not handling task stack changes
+11-23 13:53:26.459  9288  9303 V RecentTasksController: Notify recent tasks changed
+11-23 13:53:26.460 23992 23992 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+11-23 13:53:26.461 23992 23992 D RecentTasksList: invalidateLoadedTasks - previous requestLoadId: -1
+11-23 13:53:26.462  9288  9303 D ShellDesktopMode: AppToWebRepository: Task 344 is vanishing. Removing task data from repository
+11-23 13:53:26.465  9288  9303 V AppCompat: SingleSurfaceLetterboxController: []
+11-23 13:53:26.465  9288  9303 V AppCompat: MultiSurfaceLetterboxController: []
+11-23 13:53:26.466  9288  9303 V AppCompat: LetterboxInputController: []
+11-23 13:53:26.466  9288  9303 V AppCompat: RoundedCornersLetterboxController: {}
+11-23 13:53:26.479   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.479   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.491   524   524 E BpTransactionCompletedListener: Failed to transact (-32)
+11-23 13:53:26.501 22381 22381 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-23 13:53:26.543 23992 23992 W FrameTracker: Missed App frame:jankTypeLegacy: JANK_APPLICATION, jankTypeExperimental: JANK_NONE, vsyncId: 2707540, totalDuration: 54543552, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+11-23 13:53:26.544 23992 23992 W FrameTracker: Missed SF frame:jankTypeLegacy: JANK_COMPOSER, jankTypeExperimental: JANK_COMPOSER, vsyncId: 2707563, totalDuration: 37787153, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+11-23 13:53:26.544 23992 23992 W FrameTracker: Missed SF frame:jankTypeLegacy: JANK_COMPOSER, jankTypeExperimental: JANK_NONE, vsyncId: 2707578, totalDuration: 36470708, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+11-23 13:53:26.544 23992 23992 W FrameTracker: Missed App frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: UNKNOWN: 3, vsyncId: 2707593, totalDuration: 96790886, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+11-23 13:53:26.544 23992 23992 W FrameTracker: Missed SF frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: UNKNOWN: 3, vsyncId: 2707593, totalDuration: 96790886, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+11-23 13:53:26.544 23992 23992 W FrameTracker: Missed App frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: UNKNOWN: 3, vsyncId: 2707630, totalDuration: 129812209, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+11-23 13:53:26.544 23992 23992 W FrameTracker: Missed SF frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: UNKNOWN: 3, vsyncId: 2707630, totalDuration: 129812209, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+11-23 13:53:26.544 23992 23992 W FrameTracker: Missed App frame:jankTypeLegacy: JANK_APPLICATION, jankTypeExperimental: UNKNOWN: 3, vsyncId: 2707644, totalDuration: 155278722, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+11-23 13:53:26.545 23992 23992 W FrameTracker: Missed App frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: JANK_APPLICATION, vsyncId: 2707651, totalDuration: 201321557, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+11-23 13:53:26.545 23992 23992 W FrameTracker: Missed SF frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: JANK_APPLICATION, vsyncId: 2707651, totalDuration: 201321557, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+11-23 13:53:26.545 23992 23992 W FrameTracker: Missed App frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: JANK_APPLICATION, vsyncId: 2707714, totalDuration: 75526199, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+11-23 13:53:26.545 23992 23992 W FrameTracker: Missed SF frame:jankTypeLegacy: UNKNOWN: 3, jankTypeExperimental: JANK_APPLICATION, vsyncId: 2707714, totalDuration: 75526199, CUJ=J<LAUNCHER_APP_CLOSE_TO_HOME_FALLBACK>
+11-23 13:53:26.733   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.734   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.734   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.758 22381 22381 D CompatChangeReporter: Compat change id reported: 333566037; UID 10236; state: ENABLED
+11-23 13:53:26.766 22381 22381 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.extensions.jar
+11-23 13:53:26.766 22381 22381 D ApplicationLoaders: Returning zygote-cached class loader: /system_ext/framework/androidx.window.sidecar.jar
+11-23 13:53:26.778  9288  9303 V WindowManagerShell: Transition animation finished (aborted=false), notifying core (#505) android.os.BinderProxy@e3d45aa@0
+11-23 13:53:26.781   693   714 V WindowManager: Finish Transition (#505): created at 11-23 13:53:26.094 collect-started=0.066ms request-sent=8.606ms started=22.458ms ready=208.632ms sent=211.328ms commit=167.006ms finished=686.529ms
+11-23 13:53:26.783 23992 23992 D VRI[NexusLauncherActivity]: visibilityChanged oldVisibility=true newVisibility=false
+11-23 13:53:26.783  9288  9303 V WindowManagerShell: Track 0 became idle
+11-23 13:53:26.783  9288  9303 V WindowManagerShell: All active transition animations finished
+11-23 13:53:26.794 23992 23992 D SmartspaceInteractor: notifySmartspaceEvent: SmartspaceTargetEvent{mSmartspaceTarget=null, mSmartspaceActionId='null', mEventType=7}
+11-23 13:53:26.839  9288  9303 D Bubbles : BubbleData.onLocusVisibilityChanged() locusId=Overview|DISABLED visible=false taskId=1
+11-23 13:53:26.853 23992 23996 I s.nexuslauncher: NativeAlloc concurrent mark compact GC freed 1268KB AllocSpace bytes, 5(416KB) LOS objects, 49% free, 6311KB/12MB, paused 1.913ms,16.277ms total 83.168ms
+11-23 13:53:26.862  9288  9378 D WallpaperService: onVisibilityChanged(false): com.android.systemui.wallpapers.ImageWallpaper$CanvasEngine@c82d3a0
+11-23 13:53:26.894 23992 23998 W System  : A resource failed to call release. 
+11-23 13:53:26.895 23992 23998 W System  : A resource failed to call release. 
+11-23 13:53:26.895 23992 23998 W System  : A resource failed to call release. 
+11-23 13:53:26.896 23992 23998 W System  : A resource failed to call release. 
+11-23 13:53:26.896 23992 23998 W System  : A resource failed to call release. 
+11-23 13:53:26.896 23992 23998 W System  : A resource failed to call release. 
+11-23 13:53:26.971   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:26.984   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:27.000   693   940 I Surface : Creating surface for consumer unnamed-693-182 with slotExpansion=1 for 64 slots
+11-23 13:53:27.000   693   940 I Surface : Creating surface for consumer ImageReader-1024x2284f1m1-693-179 with slotExpansion=1 for 64 slots
+11-23 13:53:27.000   693   940 W ImageReader_JNI: Unable to acquire a buffer item, very likely client tried to acquire more than maxImages buffers
+11-23 13:53:27.077   693   940 E ConsumerBase: [ImageReader-1024x2284f1m1-693-179] abandonLocked: ConsumerBase is abandoned!
+11-23 13:53:27.085   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:27.244   693   862 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+11-23 13:53:27.658 22381 22381 D nativeloader: Configuring clns-9 for other apk /data/app/~~aDbtHm__Y4WC9_IEV5C-uQ==/com.athaura.app-uBPx96oNTDOiwY_5-qm6WQ==/base.apk. target_sdk_version=37, uses_libraries=, library_path=/data/app/~~aDbtHm__Y4WC9_IEV5C-uQ==/com.athaura.app-uBPx96oNTDOiwY_5-qm6WQ==/lib/x86_64:/data/app/~~aDbtHm__Y4WC9_IEV5C-uQ==/com.athaura.app-uBPx96oNTDOiwY_5-qm6WQ==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/com.athaura.app
+11-23 13:53:27.686 22381 22381 V GraphicsEnvironment: Currently set values for:
+11-23 13:53:27.686 22381 22381 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-23 13:53:27.686 22381 22381 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-23 13:53:27.686 22381 22381 V GraphicsEnvironment: com.athaura.app is not listed in per-application setting
+11-23 13:53:27.687 22381 22381 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+11-23 13:53:27.688 22381 22381 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-23 13:53:27.698 22381 22381 D CompatChangeReporter: Compat change id reported: 407952621; UID 10236; state: ENABLED
+11-23 13:53:27.698 22381 22381 D CompatChangeReporter: Compat change id reported: 419020719; UID 10236; state: ENABLED
+11-23 13:53:27.811 22381 22381 I FirebaseApp: Device unlocked: initializing all Firebase APIs for app [DEFAULT]
+11-23 13:53:27.830 22381 22381 D CompatChangeReporter: Compat change id reported: 418924588; UID 10236; state: ENABLED
+11-23 13:53:27.830 22381 22381 I FirebaseInitProvider: FirebaseApp initialization successful
+11-23 13:53:27.900 22381 22381 D WM-WrkMgrInitializer: Initializing WorkManager with default configuration.
+11-23 13:53:28.079 22381 22381 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemjob.SystemJobService
+11-23 13:53:28.080 22381 22381 D WM-Schedulers: Created SystemJobScheduler and enabled SystemJobService
+11-23 13:53:28.183 22381 22407 D WM-ForceStopRunnable: The default process name was not specified.
+11-23 13:53:28.184 22381 22407 D WM-ForceStopRunnable: Performing cleanup operations.
+11-23 13:53:28.231 22381 22407 D WM-SystemJobScheduler: Reconciling jobs
+11-23 13:53:28.241 22381 22407 D WM-ForceStopRunnable: Application was force-stopped, rescheduling.
+11-23 13:53:28.257   950   950 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+11-23 13:53:28.273 22381 22381 D CompatChangeReporter: Compat change id reported: 458413887; UID 10236; state: ENABLED
+11-23 13:53:28.274 22381 22381 D WM-RescheduleReceiver: Received intent Intent { act=android.intent.action.BOOT_COMPLETED flg=0x9000030 pkg=com.athaura.app cmp=com.athaura.app/androidx.work.impl.background.systemalarm.RescheduleReceiver (has extras) }
+11-23 13:53:28.279 22381 22407 D WM-SystemJobScheduler: Scheduling work ID 7b460407-d2e4-4019-91d0-a2a762896ba4Job ID 22943
+11-23 13:53:28.282 22381 22408 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-23 13:53:28.285 22381 22407 D WM-SystemJobScheduler: Scheduling work ID 6a11bd50-cf40-4689-8582-930bc99eadcaJob ID 22944
+11-23 13:53:28.296   693  1877 I BroadcastQueue: BOOT_COMPLETED_BROADCAST_COMPLETION_LATENCY_REPORTED action:android.intent.action.BOOT_COMPLETED dispatchLatency:50 completeLatency:1691 dispatchRealLatency:50 completeRealLatency:1691 receiversSize:1 userId:0 userType:android.os.usertype.full.SYSTEM
+11-23 13:53:28.359 22381 22381 D DesktopExperienceFlags: Toggle override initialized to: false
+11-23 13:53:28.390 22381 22381 D DesktopModeFlags: Toggle override initialized to: OVERRIDE_UNSET
+11-23 13:53:28.398 22381 22408 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv1_CM_emulation.so
+11-23 13:53:28.400 22381 22408 I GFXSTREAM: [eglDisplay.cpp(297)] Opening libGLESv2_emulation.so
+11-23 13:53:28.440 22381 22408 W HWUI    : Failed to choose config with EGL_SWAP_BEHAVIOR_PRESERVED, retrying without...
+11-23 13:53:28.440 22381 22408 W HWUI    : Failed to initialize 101010-2 format, error = EGL_SUCCESS
+11-23 13:53:28.457 22381 22407 D WM-PackageManagerHelper: Skipping component enablement for androidx.work.impl.background.systemalarm.RescheduleReceiver
+11-23 13:53:28.861 22381 22411 D WM-GreedyScheduler: Cancelling work ID 7b460407-d2e4-4019-91d0-a2a762896ba4
+11-23 13:53:28.874 22381 22411 D WM-SystemJobScheduler: Scheduling work ID 7b460407-d2e4-4019-91d0-a2a762896ba4Job ID 22945
+11-23 13:53:28.888 22381 22412 D WM-GreedyScheduler: Cancelling work ID 6a11bd50-cf40-4689-8582-930bc99eadca
+11-23 13:53:28.908 22381 22412 D WM-SystemJobScheduler: Scheduling work ID 6a11bd50-cf40-4689-8582-930bc99eadcaJob ID 22946
+11-23 13:53:28.961 22381 22381 W HWUI    : Unknown dataspace 0
+11-23 13:53:28.975   693  1877 W InputChannel-JNI: Channel already disposed.
+11-23 13:53:28.991 22381 22381 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.app.Activity$$ExternalSyntheticLambda0@4cd3c90
+11-23 13:53:28.992   693  1877 D CoreBackPreview: Window{fa97d67 u0 com.athaura.app/com.athaura.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d3c75b2, mPriority=-1, mIsAnimationCallback=false, mOverrideBehavior=0}
+11-23 13:53:28.999   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:29.100   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:29.492 22381 22386 I com.athaura.app: Compiler allocated 5247KB to compile void android.view.ViewRootImpl.performTraversals(long)
+11-23 13:53:29.608 22381 22381 I com.athaura.app: hiddenapi: Accessing hidden method Landroid/os/SystemProperties;->addChangeCallback(Ljava/lang/Runnable;)V (runtime_flags=0, domain=platform, api=unsupported) from Landroidx/compose/ui/platform/AndroidComposeView$Companion; (domain=app, TargetSdkVersion=37) using reflection: allowed
+11-23 13:53:29.840 22381 22381 D VRI[MainActivity]: WindowInsets changed: 1280x2856 statusBars:[0,156,0,0] navigationBars:[0,0,0,72] mandatorySystemGestures:[0,192,0,96] 
+11-23 13:53:30.134   693  1681 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+11-23 13:53:30.185 22381 22381 I HWUI    : Using FreeType backend (prop=Auto)
+11-23 13:53:30.254   693   862 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+11-23 13:53:30.578   693  1877 D WindowManager: setClientSurface Surface(name=VRI-com.athaura.app/com.athaura.app.MainActivity#8732)/@0x11c16b9 for fa97d67 com.athaura.app/com.athaura.app.MainActivity
+11-23 13:53:30.592 22381 22381 I Surface : Creating surface for consumer unnamed-22381-0 with slotExpansion=1 for 64 slots
+11-23 13:53:30.599   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:30.605 22381 22381 I Surface : Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+11-23 13:53:30.703   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:30.817   693   714 I ActivityTaskManager: Displayed com.athaura.app/.MainActivity for user 0: +4s727ms
+11-23 13:53:30.827   693   779 W libbinder.Binder: Binder transaction to android.app.IActivityManager, function: UNKNOWN_FUNCTION_NAME, code: 1598246212, took 4742ms. Data bytes: 236 Reply bytes: 4 Flags: 16
+11-23 13:53:30.832   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:30.834 22381 22396 I HWUI    : Davey! duration=1837ms; Flags=1, FrameTimelineVsyncId=2708123, IntendedVsync=135323581648964, Vsync=135323581648964, InputEventId=0, HandleInputStart=135323587709300, AnimationStart=135323587729700, PerformTraversalsStart=135323587763700, DrawStart=135325267251100, FrameDeadline=135323598315630, FrameStartTime=135323587688200, FrameInterval=16666665, WorkloadTarget=16666666, SyncQueued=135325346750300, SyncStart=135325347878400, IssueDrawCommandsStart=135325348288800, SwapBuffers=135325401972700, FrameCompleted=135325420749900, DequeueBufferDuration=25900, QueueBufferDuration=445100, GpuCompleted=135325420749900, SwapBuffersCompleted=135325403384000, DisplayPresentTime=0, CommandSubmissionCompleted=135325401972700, 
+11-23 13:53:30.872 22381 22381 I Choreographer: Skipped 102 frames!  The application may be doing too much work on its main thread.
+11-23 13:53:30.944   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:30.944   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:30.997   693   825 I ImeTracker: com.athaura.app:8652e087: onRequestHide at ORIGIN_SERVER reason HIDE_UNSPECIFIED_WINDOW fromUser false userId 0 displayId 0
+11-23 13:53:30.999 23400 23400 I SubtypeOperator: SubtypeOperator$1.onUnbindInput():44 
+11-23 13:53:31.013 22381 22391 I HWUI    : Davey! duration=1833ms; Flags=0, FrameTimelineVsyncId=2708139, IntendedVsync=135323764987836, Vsync=135325464987666, InputEventId=0, HandleInputStart=135325470792300, AnimationStart=135325470827700, PerformTraversalsStart=135325548551900, DrawStart=135325584540800, FrameDeadline=135325448315445, FrameStartTime=135325469302400, FrameInterval=16666665, WorkloadTarget=16666666, SyncQueued=135325587632500, SyncStart=135325587883200, IssueDrawCommandsStart=135325587970300, SwapBuffers=135325588854000, FrameCompleted=135325598580300, DequeueBufferDuration=38700, QueueBufferDuration=255500, GpuCompleted=135325598580300, SwapBuffersCompleted=135325590108200, DisplayPresentTime=0, CommandSubmissionCompleted=135325588854000, 
+11-23 13:53:31.025   693  1877 D InputMethodManagerService: Attach new input but force hide
+11-23 13:53:31.026   693  1877 I ImeTracker: com.athaura.app:3b30bfb1: onRequestHide at ORIGIN_SERVER reason HIDE_SOFT_INPUT fromUser false userId 0 displayId 0
+11-23 13:53:31.026   693  1877 I ImeTracker: com.athaura.app:3b30bfb1: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-23 13:53:31.033   693  1877 W InputChannel-JNI: Channel already disposed.
+11-23 13:53:31.049 26060 26084 I FontLog : (REDACTED) Received query %s, URI %s
+11-23 13:53:31.049 26060 26084 I FontLog : (REDACTED) Query [%s] resolved to %s
+11-23 13:53:31.051   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:31.051 26060 26084 I FontLog : (REDACTED) Fetch %s end status %s
+11-23 13:53:31.052   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:31.058 26060 26084 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+11-23 13:53:31.065 26060 26084 I FontLog : (REDACTED) Pulling font file for id = %d, cache size = %d
+11-23 13:53:31.067 23400 23400 I SubtypeOperator: SubtypeOperator$1.onBindInput():33 
+11-23 13:53:31.082 23400 23400 I GoogleInputMethodService: GoogleInputMethodService.onFinishInput():2404 
+11-23 13:53:31.082 23400 23400 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1552 onStartInput(EditorInfo{EditorInfo{packageName=com.athaura.app, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+11-23 13:53:31.082 23400 23400 I LatinInputMethodServiceBase: LatinInputMethodServiceBase.updateInputViewCoverNavigation():360 Update input view padding, isNavbarOverInputWindow=true, bottom inset=72
+11-23 13:53:31.085   693  1706 W PackageConfigPersister: App-specific configuration not found for packageName: com.athaura.app and userId: 0
+11-23 13:53:31.086 23400 20172 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 0, locked = false
+11-23 13:53:31.087   693  1877 I ImeTracker: system_server:ddb161df: onRequestHide at ORIGIN_SERVER reason IME_REQUESTED_CHANGED_LISTENER fromUser false displayId 0
+11-23 13:53:31.090   693   717 I ImeTracker: system_server:ddb161df: onCancelled at PHASE_SERVER_SHOULD_HIDE
+11-23 13:53:31.096 23400 20172 I Module  : DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatusInternal():119 repeatCheckTimes = 1, locked = false
+11-23 13:53:31.160   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:31.160   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:31.225 22381 22381 D InsetsController: hide(ime())
+11-23 13:53:31.226 22381 22381 I ImeTracker: com.athaura.app:8652e087: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-23 13:53:31.248   577 27844 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-23 13:53:31.267   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:31.268   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:31.268 23992 23992 D BaseActivity: Launcher flags updated: [] -[state_started]
+11-23 13:53:31.268 23992 23992 D BaseDepthController: setSurface:
+11-23 13:53:31.268 23992 23992 D BaseDepthController: 	mWaitingOnSurfaceValidity: false
+11-23 13:53:31.268 23992 23992 D BaseDepthController: 	mBaseSurface: null
+11-23 13:53:31.268 23992 23992 D BaseDepthController: mSurface is null and mCurrentBlur is: 0
+11-23 13:53:31.269 23992 23992 D LauncherStateManager: StateManager.goToState: fromState: Normal, toState: Normal, partial trace:
+11-23 13:53:31.269 23992 23992 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 7226a759aa2bb3787a79806f85d80eaad84f1f1e15acd6db988f2df789d1680d:26)
+11-23 13:53:31.269 23992 23992 D LauncherStateManager: 	at com.android.launcher3.statemanager.StateManager.moveToRestState(go/retraceme 7226a759aa2bb3787a79806f85d80eaad84f1f1e15acd6db988f2df789d1680d:35)
+11-23 13:53:31.269 23992 23992 D LauncherStateManager: 	at com.android.launcher3.statemanager.StatefulActivity.onStop(go/retraceme 7226a759aa2bb3787a79806f85d80eaad84f1f1e15acd6db988f2df789d1680d:31)
+11-23 13:53:31.269 23992 23992 D LauncherStateManager: StateManager.onRepeatStateSetAborted: state: Normal
+11-23 13:53:31.269 23992 23992 D KeyboardStateManager: hideKeyboard
+11-23 13:53:31.269 23992 23992 D KeyboardStateManager: isImeShown: false
+11-23 13:53:31.269 23992 23992 D StatsLog: LAUNCHER_ONSTOP
+11-23 13:53:31.270 23992 23992 D StatsLog: LAUNCHER_GOOGLE_SEARCH_RESTORE_LIST_SIZE_AFTER_ACTIVITY_RESTART
+11-23 13:53:31.377   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:31.377   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:31.479   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:31.587   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:31.711   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:31.811   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:31.932   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:32.047   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:32.166   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:32.210  1113  1267 D SatelliteController: isInCarrierRoamingNbIotNtn: satellite is disabled
+11-23 13:53:32.210  1113  1267 D SatelliteController: getCarrierRoamingNtnConnectType: Checking connect type from PLMN config for subId: 1
+11-23 13:53:32.212   693   779 W libbinder.IPCThreadState: Sending oneway calls to frozen process.
+11-23 13:53:32.212  1113  1267 D SatelliteController: getSatellitePerPlmnConfiguration: invalid subId or not supported via carrier.
+11-23 13:53:32.212  1113  1267 D SatelliteController: getCarrierRoamingNtnConnectType: config: null
+11-23 13:53:32.213  1113  1267 D SatelliteController: getCarrierRoamingNtnConnectType: Falling back to global carrier config connect type: 0
+11-23 13:53:32.213  1113  1267 D SatelliteController: updateLastNotifiedCarrierRoamingNtnSignalStrengthAndNotify(1)
+11-23 13:53:32.213  1113  1267 D SatelliteController: updateLastNotifiedCarrierRoamingNtnSignalStrengthAndNotify(1) lastNotifiedSignalStrength level: 0
+11-23 13:53:32.214  1113  1267 D SatelliteController: updateLastNotifiedCarrierRoamingNtnSignalStrengthAndNotify(1) currSignalStrength level: 0
+11-23 13:53:32.272   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:33.280   693   862 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+11-23 13:53:33.356  2414 13681 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~AVL4rRkv98s47BAl3pBh4g==/com.google.android.gms-f2AsQ36VK6EhH6gy_Jmggw==/oat/x86_64/base.odex) is kOatUpToDate with filter 'verify' executable 'false'
+11-23 13:53:33.359  2414 13681 I artd    : GetBestInfo: dm (/data/app/~~AVL4rRkv98s47BAl3pBh4g==/com.google.android.gms-f2AsQ36VK6EhH6gy_Jmggw==/split_AdsDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-23 13:53:33.361  2414 13681 I artd    : GetBestInfo: odex next to the dex file (/data/app/~~AVL4rRkv98s47BAl3pBh4g==/com.google.android.gms-f2AsQ36VK6EhH6gy_Jmggw==/oat/x86_64/split_CronetDynamite_installtime.odex) is kOatUpToDate with filter 'speed-profile' executable 'false'
+11-23 13:53:33.363  2414 13681 I artd    : GetBestInfo: dm (/data/app/~~AVL4rRkv98s47BAl3pBh4g==/com.google.android.gms-f2AsQ36VK6EhH6gy_Jmggw==/split_DynamiteLoader_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-23 13:53:33.365  2414 13681 I artd    : GetBestInfo: dm (/data/app/~~AVL4rRkv98s47BAl3pBh4g==/com.google.android.gms-f2AsQ36VK6EhH6gy_Jmggw==/split_DynamiteModulesA_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-23 13:53:33.367  2414 13681 I artd    : GetBestInfo: dm (/data/app/~~AVL4rRkv98s47BAl3pBh4g==/com.google.android.gms-f2AsQ36VK6EhH6gy_Jmggw==/split_DynamiteModulesC_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-23 13:53:33.369  2414 13681 I artd    : GetBestInfo: dm (/data/app/~~AVL4rRkv98s47BAl3pBh4g==/com.google.android.gms-f2AsQ36VK6EhH6gy_Jmggw==/split_GoogleCertificates_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-23 13:53:33.371  2414 13681 I artd    : GetBestInfo: dm (/data/app/~~AVL4rRkv98s47BAl3pBh4g==/com.google.android.gms-f2AsQ36VK6EhH6gy_Jmggw==/split_MapsDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-23 13:53:33.373  2414 13681 I artd    : GetBestInfo: dm (/data/app/~~AVL4rRkv98s47BAl3pBh4g==/com.google.android.gms-f2AsQ36VK6EhH6gy_Jmggw==/split_MeasurementDynamite_installtime.dm) is kOatUpToDate with filter 'verify' executable 'false'
+11-23 13:53:33.374  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000001/CronetDynamite.apk has no usable artifacts
+11-23 13:53:33.375  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000025/dl-MlkitBarcodeUi.optional_264131100800.apk has no usable artifacts
+11-23 13:53:33.376  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000017/dl-MlkitOcrCommon.optional_261332100800.apk has no usable artifacts
+11-23 13:53:33.377  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000002/DynamiteLoader.apk has no usable artifacts
+11-23 13:53:33.378  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000005/GoogleCertificates.apk has no usable artifacts
+11-23 13:53:33.380  2414 13681 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/9B174506499994C46A4FBE50136F4C1D8AB5237C/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+11-23 13:53:33.382  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000041/dl-VisionOcr.optional_264531100000.apk has no usable artifacts
+11-23 13:53:33.383  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000028/dl-Appsearch.optional_264131100800.apk has no usable artifacts
+11-23 13:53:33.385  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000010/dl-MlkitOcrCommon.optional_260235100800.apk has no usable artifacts
+11-23 13:53:33.386  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000e/dl-TfliteDynamiteDynamite.integ_252130102100800.apk has no usable artifacts
+11-23 13:53:33.388  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000b/dl-TfliteDynamiteDynamite.integ_243930802100800.apk has no usable artifacts
+11-23 13:53:33.389  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000027/dl-VisionOcr.optional_264131100000.apk has no usable artifacts
+11-23 13:53:33.389  2414 13681 I artd    : GetBestInfo: /data/user/0/com.google.android.gms/app_dg_cache/B3ED91DEC21F0EB5284BE10D982ABEAAC45F5C48/the.apk has no usable artifacts
+11-23 13:53:33.390  2414 13681 I artd    : GetBestInfo: /data/user/0/com.google.android.gms/app_dg_cache/BB2AE5A47BB198AF36C19CFD2B6407061A1BAF30/the.apk has no usable artifacts
+11-23 13:53:33.392  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000042/dl-Appsearch.optional_264531100800.apk has no usable artifacts
+11-23 13:53:33.393  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000012/dl-VisionOcr.optional_261332100000.apk has no usable artifacts
+11-23 13:53:33.394  2414 13681 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/98E897165F6C27A34ABFA41BBD7299D887DB7E92/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+11-23 13:53:33.395  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000015/dl-MlkitBarcodeUi.optional_261332100800.apk has no usable artifacts
+11-23 13:53:33.396  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000024/dl-MlkitOcrCommon.optional_264131100800.apk has no usable artifacts
+11-23 13:53:33.397  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000029/dl-TfliteDynamiteDynamite.integ_262730502100800.apk has no usable artifacts
+11-23 13:53:33.399  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000008/dl-Appsearch.optional_260235100800.apk has no usable artifacts
+11-23 13:53:33.400  2414 13681 I artd    : GetBestInfo: /data/user/0/com.google.android.gms/app_dg_cache/476A36E35ABF01578AB5E50CBAEDC9FC525822EA/the.apk has no usable artifacts
+11-23 13:53:33.402  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000f/dl-VisionOcr.optional_260235100000.apk has no usable artifacts
+11-23 13:53:33.404  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000000c/dl-MlkitBarcodeUi.optional_260235100800.apk has no usable artifacts
+11-23 13:53:33.406  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000046/dl-MlkitBarcodeUi.optional_264531100800.apk has no usable artifacts
+11-23 13:53:33.410  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000043/dl-IdentityCredentialsPlatform.optional_264531100800.apk has no usable artifacts
+11-23 13:53:33.411  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000013/dl-PlayCloudSearch.optional_261332100000.apk has no usable artifacts
+11-23 13:53:33.412  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000023/dl-PlayCloudSearch.optional_264131100000.apk has no usable artifacts
+11-23 13:53:33.413  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000014/dl-Appsearch.optional_261332100800.apk has no usable artifacts
+11-23 13:53:33.414  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000026/dl-IdentityCredentialsPlatform.optional_264131100800.apk has no usable artifacts
+11-23 13:53:33.416  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000011/dl-PlayCloudSearch.optional_260235100000.apk has no usable artifacts
+11-23 13:53:33.417  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/0000001f/dl-TfliteDynamiteDynamite.integ_260580502100800.apk has no usable artifacts
+11-23 13:53:33.418  2414 13681 I artd    : GetBestInfo: /data/user/0/com.google.android.gms/app_dg_cache/BF4FB787570FCDA4B6C94221003046B6FDF77C85/the.apk has no usable artifacts
+11-23 13:53:33.420  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000045/dl-PlayCloudSearch.optional_264531100000.apk has no usable artifacts
+11-23 13:53:33.423  2414 13681 I artd    : GetBestInfo: vdex next to the dex file (/data/user/0/com.google.android.gms/app_dg_cache/BCD37DA6707F74E3F78AB9C0F65BC34E65B1F2E1/oat/x86_64/the.vdex) is kOatUpToDate with filter 'verify' executable 'false'
+11-23 13:53:33.424  2414 13681 I artd    : GetBestInfo: /data/user_de/0/com.google.android.gms/app_chimera/m/00000007/MeasurementDynamite.apk has no usable artifacts
+11-23 13:53:33.657 22381 22434 D ProfileInstaller: Installing profile for com.athaura.app
+11-23 13:53:35.262   693   804 D ActivityManager: freezing 25035 com.android.vending
+11-23 13:53:35.264   693   804 D ActivityManager: freezing 25087 com.android.vending:background
+11-23 13:53:35.267   693   868 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-23 13:53:35.267   693   868 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-23 13:53:35.268   693   868 D InetDiagMessage: Destroyed live tcp sockets for uids={10154} in 1ms
+11-23 13:53:35.823   693   804 D ActivityManager: freezing 20952 com.android.keychain
+11-23 13:53:35.824   693   804 D ActivityManager: freezing 20588 com.android.settings
+11-23 13:53:36.294   693   862 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]
+11-23 13:53:36.448   950   950 I wpa_supplicant: wlan0: CTRL-EVENT-BEACON-LOSS 
+11-23 13:53:37.096   693   804 D ActivityManager: freezing 10083 com.google.android.apps.wellbeing
+11-23 13:53:37.098   693   868 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET, states=14
+11-23 13:53:37.098 22381 22387 I com.athaura.app: Background concurrent mark compact GC freed 5210KB AllocSpace bytes, 2(64KB) LOS objects, 49% free, 6635KB/12MB, paused 1.939ms,19.284ms total 64.769ms
+11-23 13:53:37.099   693   868 D InetDiagMessage: Destroyed 0 sockets, proto=IPPROTO_TCP, family=AF_INET6, states=14
+11-23 13:53:37.099   693   868 D InetDiagMessage: Destroyed live tcp sockets for uids={10160} in 1ms
+11-23 13:53:37.118 22381 22381 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): androidx.navigationevent.OnBackInvokedInput$createOnBackAnimationCallback$1@165d76
+11-23 13:53:37.119   693   779 D CoreBackPreview: Window{fa97d67 u0 com.athaura.app/com.athaura.app.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a774990, mPriority=0, mIsAnimationCallback=true, mOverrideBehavior=0}
+11-23 13:53:37.198   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:37.213 22381 22381 I AthauraProfile: init vm=120200093
+11-23 13:53:37.217 22381 22381 I AthauraProfile: profile emission: name=Kazu12 start=2026-11-19
+11-23 13:53:37.239 22381 22381 I AthauraProfile: state Guest/0 -> Kazu12/0
+11-23 13:53:37.239 22381 22381 I AthauraProfile: java.lang.Throwable: write
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at com.athaura.app.feature.profile.ProfileViewModel$_uiState$1.setValue(ProfileViewModel.kt:48)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at com.athaura.app.feature.profile.ProfileViewModel$4$1.emit(ProfileViewModel.kt:71)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at com.athaura.app.feature.profile.ProfileViewModel$4$1.emit(ProfileViewModel.kt:69)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.flow.StateFlowImpl.collect(StateFlow.kt:401)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.flow.ReadonlyStateFlow.collect(Share.kt:2)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at com.athaura.app.feature.profile.ProfileViewModel$4.invokeSuspend(ProfileViewModel.kt:69)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.internal.DispatchedContinuationKt.resumeCancellableWith(DispatchedContinuation.kt:359)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.intrinsics.CancellableKt.startCoroutineCancellable(Cancellable.kt:26)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.CoroutineStart.invoke(CoroutineStart.kt:358)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.AbstractCoroutine.start(AbstractCoroutine.kt:124)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.BuildersKt__Builders_commonKt.launch(Builders.common.kt:52)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.BuildersKt.launch(dex-id-52ddbc01fb481eea073bbb9d03c5e2d1e408ee66:1)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.BuildersKt__Builders_commonKt.launch$default(Builders.common.kt:43)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.BuildersKt.launch$default(dex-id-52ddbc01fb481eea073bbb9d03c5e2d1e408ee66:1)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at com.athaura.app.feature.profile.ProfileViewModel.<init>(ProfileViewModel.kt:68)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.lifecycle.ViewModelProvider$AndroidViewModelFactory.create(ViewModelProvider.android.kt:299)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.lifecycle.ViewModelProvider$AndroidViewModelFactory.create(ViewModelProvider.android.kt:291)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.lifecycle.ViewModelProvider$AndroidViewModelFactory.create(ViewModelProvider.android.kt:265)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.lifecycle.SavedStateViewModelFactory.create(SavedStateViewModelFactory.android.kt:143)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.lifecycle.SavedStateViewModelFactory.create(SavedStateViewModelFactory.android.kt:113)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.lifecycle.viewmodel.internal.ViewModelProviderImpl_androidKt.createViewModel(ViewModelProviderImpl.android.kt:35)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.lifecycle.viewmodel.internal.ViewModelProviderImpl.getViewModel$lifecycle_viewmodel(ViewModelProviderImpl.kt:59)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.lifecycle.viewmodel.internal.ViewModelProviderImpl.getViewModel$lifecycle_viewmodel$default(ViewModelProviderImpl.kt:43)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.lifecycle.ViewModelProvider.get(ViewModelProvider.android.kt:92)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.lifecycle.viewmodel.compose.ViewModelKt__ViewModelKt.viewModel(ViewModel.kt:104)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.lifecycle.viewmodel.compose.ViewModelKt.viewModel(dex-id-b5f8c7a24fe261db0f5d41481c7f6463713c1846:1)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at com.athaura.app.feature.profile.ProfileScreenKt.ProfileScreen(ProfileScreen.kt:908)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at com.athaura.app.core.navigation.AthauraNavigationKt.AthauraNavigation$lambda$49$lambda$48$lambda$47$lambda$37(AthauraNavigation.kt:126)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at com.athaura.app.core.navigation.AthauraNavigationKt$$ExternalSyntheticLambda21.invoke(D8$$SyntheticClass:0)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:143)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavHostKt$NavHost$32$1.invoke(NavHost.kt:694)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavHostKt$NavHost$32$1.invoke(NavHost.kt:693)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:408)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.saveable.SaveableStateHolderImpl.SaveableStateProvider(SaveableStateHolder.kt:82)
+11-23 13:53:37.239 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavBackStackEntryProviderKt.SaveableStateProvider(NavBackStackEntryProvider.kt:65)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavBackStackEntryProviderKt.access$SaveableStateProvider(NavBackStackEntryProvider.kt:1)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavBackStackEntryProviderKt$LocalOwnersProvider$1.invoke(NavBackStackEntryProvider.kt:52)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavBackStackEntryProviderKt$LocalOwnersProvider$1.invoke(NavBackStackEntryProvider.kt:51)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:408)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavBackStackEntryProviderKt.LocalOwnersProvider(NavBackStackEntryProvider.kt:47)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavHostKt$NavHost$32.invoke(NavHost.kt:693)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavHostKt$NavHost$32.invoke(NavHost.kt:674)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:143)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.animation.AnimatedContentKt$AnimatedContent$6$1$5.invoke(AnimatedContent.kt:863)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.animation.AnimatedContentKt$AnimatedContent$6$1$5.invoke(AnimatedContent.kt:853)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:131)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.animation.AnimatedVisibilityKt.AnimatedEnterExitImpl(AnimatedVisibility.kt:752)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.animation.AnimatedContentKt$AnimatedContent$6$1.invoke(AnimatedContent.kt:835)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.animation.AnimatedContentKt$AnimatedContent$6$1.invoke(AnimatedContent.kt:818)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.animation.AnimatedContentKt.AnimatedContent(AnimatedContent.kt:873)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavHostKt.NavHost(NavHost.kt:646)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavHostKt$NavHost$34.invoke(NavHost.kt:29)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavHostKt$NavHost$34.invoke(NavHost.kt:10)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.RecomposeScopeImpl.compose(RecomposeScopeImpl.kt:204)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.GapComposer.recomposeToGroupEnd(GapComposer.kt:1678)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.GapComposer.skipCurrentGroup(GapComposer.kt:2014)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.GapComposer.doCompose-aFTiNEg(GapComposer.kt:2655)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.GapComposer.recompose-aFTiNEg$runtime(GapComposer.kt:2577)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.CompositionImpl.recompose(Composition.kt:1164)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.Recomposer.performRecompose(Recomposer.kt:1318)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.Recomposer.access$performRecompose(Recomposer.kt:191)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2(Recomposer.kt:655)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.ui.platform.AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame(AndroidUiFrameClock.android.kt:39)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.ui.platform.AndroidUiDispatcher.performFrameDispatch(AndroidUiDispatcher.android.kt:108)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.ui.platform.AndroidUiDispatcher.access$performFrameDispatch(AndroidUiDispatcher.android.kt:41)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.doFrame(AndroidUiDispatcher.android.kt:69)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1658)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1669)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at android.view.Choreographer.doCallbacks(Choreographer.java:1255)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at android.view.Choreographer.doFrame(Choreographer.java:1208)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1643)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at android.os.Handler.handleCallback(Handler.java:1095)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at android.os.Looper.loopOnce(Looper.java:292)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at android.os.Looper.loop(Looper.java:393)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at android.app.ActivityThread.main(ActivityThread.java:9486)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at java.lang.reflect.Method.invoke(Native Method)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+11-23 13:53:37.241 22381 22381 I AthauraProfile: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+11-23 13:53:37.243 22381 22381 I AthauraProfile: logs emission: 1
+11-23 13:53:37.244 22381 22381 I AthauraProfile: state Kazu12/0 -> Kazu12/1
+11-23 13:53:37.244 22381 22381 I AthauraProfile: java.lang.Throwable: write
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at com.athaura.app.feature.profile.ProfileViewModel$_uiState$1.setValue(ProfileViewModel.kt:48)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at com.athaura.app.feature.profile.ProfileViewModel$5$1.emit(ProfileViewModel.kt:82)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at com.athaura.app.feature.profile.ProfileViewModel$5$1.emit(ProfileViewModel.kt:80)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.flow.StateFlowImpl.collect(StateFlow.kt:401)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.flow.ReadonlyStateFlow.collect(Share.kt:2)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at com.athaura.app.feature.profile.ProfileViewModel$5.invokeSuspend(ProfileViewModel.kt:80)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.internal.DispatchedContinuationKt.resumeCancellableWith(DispatchedContinuation.kt:359)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.intrinsics.CancellableKt.startCoroutineCancellable(Cancellable.kt:26)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.CoroutineStart.invoke(CoroutineStart.kt:358)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.AbstractCoroutine.start(AbstractCoroutine.kt:124)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.BuildersKt__Builders_commonKt.launch(Builders.common.kt:52)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.BuildersKt.launch(dex-id-52ddbc01fb481eea073bbb9d03c5e2d1e408ee66:1)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.BuildersKt__Builders_commonKt.launch$default(Builders.common.kt:43)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.BuildersKt.launch$default(dex-id-52ddbc01fb481eea073bbb9d03c5e2d1e408ee66:1)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at com.athaura.app.feature.profile.ProfileViewModel.<init>(ProfileViewModel.kt:79)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.lifecycle.ViewModelProvider$AndroidViewModelFactory.create(ViewModelProvider.android.kt:299)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.lifecycle.ViewModelProvider$AndroidViewModelFactory.create(ViewModelProvider.android.kt:291)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.lifecycle.ViewModelProvider$AndroidViewModelFactory.create(ViewModelProvider.android.kt:265)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.lifecycle.SavedStateViewModelFactory.create(SavedStateViewModelFactory.android.kt:143)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.lifecycle.SavedStateViewModelFactory.create(SavedStateViewModelFactory.android.kt:113)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.lifecycle.viewmodel.internal.ViewModelProviderImpl_androidKt.createViewModel(ViewModelProviderImpl.android.kt:35)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.lifecycle.viewmodel.internal.ViewModelProviderImpl.getViewModel$lifecycle_viewmodel(ViewModelProviderImpl.kt:59)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.lifecycle.viewmodel.internal.ViewModelProviderImpl.getViewModel$lifecycle_viewmodel$default(ViewModelProviderImpl.kt:43)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.lifecycle.ViewModelProvider.get(ViewModelProvider.android.kt:92)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.lifecycle.viewmodel.compose.ViewModelKt__ViewModelKt.viewModel(ViewModel.kt:104)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.lifecycle.viewmodel.compose.ViewModelKt.viewModel(dex-id-b5f8c7a24fe261db0f5d41481c7f6463713c1846:1)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at com.athaura.app.feature.profile.ProfileScreenKt.ProfileScreen(ProfileScreen.kt:908)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at com.athaura.app.core.navigation.AthauraNavigationKt.AthauraNavigation$lambda$49$lambda$48$lambda$47$lambda$37(AthauraNavigation.kt:126)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at com.athaura.app.core.navigation.AthauraNavigationKt$$ExternalSyntheticLambda21.invoke(D8$$SyntheticClass:0)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:143)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavHostKt$NavHost$32$1.invoke(NavHost.kt:694)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavHostKt$NavHost$32$1.invoke(NavHost.kt:693)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:408)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.saveable.SaveableStateHolderImpl.SaveableStateProvider(SaveableStateHolder.kt:82)
+11-23 13:53:37.244 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavBackStackEntryProviderKt.SaveableStateProvider(NavBackStackEntryProvider.kt:65)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavBackStackEntryProviderKt.access$SaveableStateProvider(NavBackStackEntryProvider.kt:1)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavBackStackEntryProviderKt$LocalOwnersProvider$1.invoke(NavBackStackEntryProvider.kt:52)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavBackStackEntryProviderKt$LocalOwnersProvider$1.invoke(NavBackStackEntryProvider.kt:51)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.CompositionLocalKt.CompositionLocalProvider(CompositionLocal.kt:408)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavBackStackEntryProviderKt.LocalOwnersProvider(NavBackStackEntryProvider.kt:47)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavHostKt$NavHost$32.invoke(NavHost.kt:693)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavHostKt$NavHost$32.invoke(NavHost.kt:674)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:143)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.animation.AnimatedContentKt$AnimatedContent$6$1$5.invoke(AnimatedContent.kt:863)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.animation.AnimatedContentKt$AnimatedContent$6$1$5.invoke(AnimatedContent.kt:853)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:131)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.animation.AnimatedVisibilityKt.AnimatedEnterExitImpl(AnimatedVisibility.kt:752)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.animation.AnimatedContentKt$AnimatedContent$6$1.invoke(AnimatedContent.kt:835)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.animation.AnimatedContentKt$AnimatedContent$6$1.invoke(AnimatedContent.kt:818)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:122)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.internal.ComposableLambdaImpl.invoke(ComposableLambda.kt:52)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.animation.AnimatedContentKt.AnimatedContent(AnimatedContent.kt:873)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavHostKt.NavHost(NavHost.kt:646)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavHostKt$NavHost$34.invoke(NavHost.kt:29)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.navigation.compose.NavHostKt$NavHost$34.invoke(NavHost.kt:10)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.RecomposeScopeImpl.compose(RecomposeScopeImpl.kt:204)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.GapComposer.recomposeToGroupEnd(GapComposer.kt:1678)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.GapComposer.skipCurrentGroup(GapComposer.kt:2014)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.GapComposer.doCompose-aFTiNEg(GapComposer.kt:2655)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.GapComposer.recompose-aFTiNEg$runtime(GapComposer.kt:2577)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.CompositionImpl.recompose(Composition.kt:1164)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.Recomposer.performRecompose(Recomposer.kt:1318)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.Recomposer.access$performRecompose(Recomposer.kt:191)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.Recomposer$runRecomposeAndApplyChanges$2.invokeSuspend$lambda$2(Recomposer.kt:655)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.runtime.Recomposer$runRecomposeAndApplyChanges$2$$ExternalSyntheticLambda0.invoke(D8$$SyntheticClass:0)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.ui.platform.AndroidUiFrameClock$withFrameNanos$2$callback$1.doFrame(AndroidUiFrameClock.android.kt:39)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.ui.platform.AndroidUiDispatcher.performFrameDispatch(AndroidUiDispatcher.android.kt:108)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.ui.platform.AndroidUiDispatcher.access$performFrameDispatch(AndroidUiDispatcher.android.kt:41)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at androidx.compose.ui.platform.AndroidUiDispatcher$dispatchCallback$1.doFrame(AndroidUiDispatcher.android.kt:69)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1658)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1669)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at android.view.Choreographer.doCallbacks(Choreographer.java:1255)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at android.view.Choreographer.doFrame(Choreographer.java:1208)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1643)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at android.os.Handler.handleCallback(Handler.java:1095)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at android.os.Looper.loopOnce(Looper.java:292)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at android.os.Looper.loop(Looper.java:393)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at android.app.ActivityThread.main(ActivityThread.java:9486)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at java.lang.reflect.Method.invoke(Native Method)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+11-23 13:53:37.246 22381 22381 I AthauraProfile: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+11-23 13:53:37.247 22381 22381 I AthauraProfile: compose vm=120200093 collected=Kazu12/1 direct=Kazu12/1 store=Kazu12/1
+11-23 13:53:37.325   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:37.426   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:37.555   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:37.594 22381 22381 I AthauraProfile: state Kazu12/1 -> Guest/0
+11-23 13:53:37.594 22381 22381 I AthauraProfile: java.lang.Throwable: write
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at com.athaura.app.feature.profile.ProfileViewModel$_uiState$1.setValue(ProfileViewModel.kt:48)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at com.athaura.app.feature.profile.ProfileViewModel$refreshAccounts$1.invokeSuspend(ProfileViewModel.kt:138)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.internal.DispatchedContinuationKt.resumeCancellableWith(DispatchedContinuation.kt:359)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.internal.ScopeCoroutine.afterCompletion(Scopes.kt:23)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.JobSupport.continueCompleting(JobSupport.kt:987)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.JobSupport.access$continueCompleting(JobSupport.kt:22)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.JobSupport$ChildCompletion.invoke(JobSupport.kt:1268)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.JobSupport.notifyCompletion(JobSupport.kt:1625)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.JobSupport.completeStateFinalization(JobSupport.kt:316)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.JobSupport.finalizeFinishingState(JobSupport.kt:233)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.JobSupport.tryMakeCompletingSlowPath(JobSupport.kt:946)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.JobSupport.tryMakeCompleting(JobSupport.kt:894)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.JobSupport.makeCompletingOnce$kotlinx_coroutines_core(JobSupport.kt:859)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.AbstractCoroutine.resumeWith(AbstractCoroutine.kt:98)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:46)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:101)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at android.os.Handler.handleCallback(Handler.java:1095)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at android.os.Handler.dispatchMessageImpl(Handler.java:135)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at android.os.Handler.dispatchMessage(Handler.java:125)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at android.os.Looper.loopOnce(Looper.java:292)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at android.os.Looper.loop(Looper.java:393)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at android.app.ActivityThread.main(ActivityThread.java:9486)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at java.lang.reflect.Method.invoke(Native Method)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+11-23 13:53:37.594 22381 22381 I AthauraProfile: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:939)
+11-23 13:53:37.614 22381 22381 I AthauraProfile: compose vm=120200093 collected=Guest/0 direct=Guest/0 store=Kazu12/1
+11-23 13:53:37.665   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:37.780   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:37.882   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:38.014   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:38.130   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:38.233   524   566 W skia    : AGTM parsing failed flags.readFromStream(s) at 159
+11-23 13:53:39.310   693   862 I HalDevMgr: bestIfaceCreationProposal is null, requestIface=STA, existingIface=[name=wlan0 type=STA]

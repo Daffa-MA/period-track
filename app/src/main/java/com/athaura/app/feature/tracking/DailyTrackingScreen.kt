@@ -25,6 +25,8 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -32,13 +34,14 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
@@ -92,7 +95,7 @@ fun DailyTrackingScreen(
     LaunchedEffect(uiState.isSaved) {
         if (uiState.isSaved) {
             scope.launch {
-                AppSnackbar.hostState.showSnackbar("Tersimpan", duration = SnackbarDuration.Short)
+                AppSnackbar.hostState.showSnackbar("Saved entry", duration = SnackbarDuration.Short)
             }
             delay(1100)
             onSave()
@@ -105,16 +108,20 @@ fun DailyTrackingScreen(
         }
     }
 
-    LazyColumn(
+    Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background),
+            .imePadding()
+            .background(MaterialTheme.colorScheme.background)
+    ) {
+    LazyColumn(
+        modifier = Modifier.weight(1f),
         verticalArrangement = Arrangement.spacedBy(Spacing.lg),
         contentPadding = PaddingValues(
             start = Spacing.lg,
             end = Spacing.lg,
             top = Spacing.sm,
-            bottom = Spacing.xxl + Spacing.md
+            bottom = Spacing.lg
         )
     ) {
         item {
@@ -250,16 +257,17 @@ fun DailyTrackingScreen(
             }
         }
 
-        item {
-            StaggerIn(8) {
-                ActionButtons(
-                    canSave = uiState.canSave,
-                    saveLabel = if (uiState.hasSavedEntry) "Update log" else "Save log",
-                    onSave = { viewModel.saveTracking() },
-                    onCancel = onCancel
-                )
+    }
+
+        // Fixed footer: saving one mood should never require scrolling through the form.
+        SaveBar(
+            canSave = uiState.canSave,
+            saveLabel = if (uiState.hasSavedEntry) "Update log" else "Save log",
+            onSave = {
+                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                viewModel.saveTracking()
             }
-        }
+        )
     }
 }
 
@@ -359,7 +367,11 @@ private fun CompletionStrip(filled: Int, total: Int) {
             )
             if (filled > 0) {
                 Text(
-                    text = "Private to this device",
+                    text = if (com.athaura.app.data.cloud.CloudSync.backupActive()) {
+                        "Private to you"
+                    } else {
+                        "Private to this device"
+                    },
                     style = MaterialTheme.typography.labelSmall,
                     fontSize = 10.sp,
                     color = Palette.inkMuted()
@@ -644,46 +656,43 @@ private fun NotesField(notes: String, onChange: (String) -> Unit) {
 }
 
 @Composable
-private fun ActionButtons(
+private fun SaveBar(
     canSave: Boolean,
     saveLabel: String,
-    onSave: () -> Unit,
-    onCancel: () -> Unit
+    onSave: () -> Unit
 ) {
-    val haptics = LocalHapticFeedback.current
-    Column(
-        modifier = Modifier.fillMaxWidth(),
-        verticalArrangement = Arrangement.spacedBy(Spacing.xs)
-    ) {
-        PrimaryButton(
-            text = saveLabel,
-            onClick = {
-                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                onSave()
-            },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = canSave
-        )
-        Text(
-            text = if (canSave) {
-                "Saved on this device only"
-            } else {
-                "Add at least one detail to save"
-            },
-            style = MaterialTheme.typography.labelSmall,
-            color = Palette.inkMuted(),
-            modifier = Modifier.fillMaxWidth(),
-            textAlign = TextAlign.Center
-        )
-        TextButton(
-            onClick = onCancel,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Text(
-                text = "Cancel",
-                style = MaterialTheme.typography.labelMedium,
-                color = Palette.inkMuted()
-            )
+    Surface(color = MaterialTheme.colorScheme.background) {
+        Column(modifier = Modifier.fillMaxWidth()) {
+            HorizontalDivider(color = Palette.cardBorder())
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .navigationBarsPadding()
+                    .padding(horizontal = Spacing.lg, vertical = Spacing.sm),
+                verticalArrangement = Arrangement.spacedBy(Spacing.xs)
+            ) {
+                PrimaryButton(
+                    text = saveLabel,
+                    onClick = onSave,
+                    modifier = Modifier.fillMaxWidth(),
+                    enabled = canSave
+                )
+                Text(
+                    text = if (canSave) {
+                        if (com.athaura.app.data.cloud.CloudSync.backupActive()) {
+                            "Saved here and to your Google account"
+                        } else {
+                            "Saved on this device only"
+                        }
+                    } else {
+                        "Add at least one detail to save"
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Palette.inkMuted(),
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.Center
+                )
+            }
         }
     }
 }

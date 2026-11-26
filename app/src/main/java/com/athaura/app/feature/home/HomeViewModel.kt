@@ -2,9 +2,9 @@ package com.athaura.app.feature.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.athaura.app.data.dummy.DummyCycleCalculator
-import com.athaura.app.data.dummy.DummyCycleRepository
-import com.athaura.app.data.dummy.DummyTrackingRepository
+import com.athaura.app.data.local.CycleDataProvider
+import com.athaura.app.domain.content.DailyTips
+import com.athaura.app.domain.usecase.CycleStateCalculator
 import com.athaura.app.data.local.LocalProfileStore
 import com.athaura.app.data.local.LocalTrackingStore
 import kotlinx.coroutines.launch
@@ -35,7 +35,7 @@ class HomeViewModel : ViewModel() {
         loadHomeData()
         viewModelScope.launch {
             LocalProfileStore.profile.collect { profile ->
-                val cycleState = DummyCycleCalculator.calculateCycleState(DummyCycleRepository.getCycleData())
+                val cycleState = CycleStateCalculator.calculate(CycleDataProvider.get())
                 _uiState.value = _uiState.value.copy(
                     cycleState = cycleState,
                     needsCycleSetup = profile.lastPeriodStart == null
@@ -53,10 +53,9 @@ class HomeViewModel : ViewModel() {
     }
 
     private fun loadHomeData() {
-        val cycleData = DummyCycleRepository.getCycleData()
-        val cycleState = DummyCycleCalculator.calculateCycleState(cycleData)
-        val todayTracking = DummyTrackingRepository.getTodayTracking()
-        val tip = DummyTrackingRepository.getTrackingTip()
+        val cycleState = CycleStateCalculator.calculate(CycleDataProvider.get())
+        val todayTracking = LocalTrackingStore.entries.value[LocalDate.now()]
+        val tip = DailyTips.tipFor(LocalDate.now())
 
         _uiState.value = HomeUiState(
             isLoading = false,
@@ -78,14 +77,4 @@ class HomeViewModel : ViewModel() {
         return if (name.isBlank() || name == "Guest") base else "$base, $name"
     }
 
-    fun getDaysUntilNextPeriod(cycleState: CycleState): Int {
-        return java.time.temporal.ChronoUnit.DAYS.between(
-            LocalDate.now(),
-            cycleState.nextPeriodDate
-        ).toInt()
-    }
-
-    fun formatDate(date: LocalDate): String {
-        return date.format(DateTimeFormatter.ofPattern("MMM dd, yyyy"))
-    }
 }

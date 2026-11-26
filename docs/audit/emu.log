@@ -1,0 +1,189 @@
+INFO         | Android emulator version 36.5.10.0 (build_id 15081367) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+INFO         | Found systemPath C:\Users\kazuu\AppData\Local\Android\Sdk\system-images\android-37.0\google_apis_playstore_ps16k\x86_64\
+WARNING      | Please update the emulator to one that supports the feature(s): VulkanVirtualQueue
+INFO         | Increasing RAM size to 3072MB
+INFO         | IPv4 server found: 157.20.239.244
+INFO         | Ignore IPv6 address: 10e1:5fcb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 10e1:5fcb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 10e1:5fcb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 30e9:5fcb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 30e9:5fcb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 30e9:5fcb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 48ef:5fcb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 48ef:5fcb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 48ef:5fcb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 60f5:5fcb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 60f5:5fcb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 80fd:5fcb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 80fd:5fcb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 80fd:5fcb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 7003:60cb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 7003:60cb:5302:0:10e1:5fcb:5302:0
+INFO         | Ignore IPv6 address: 7003:60cb:5302:0:10e1:5fcb:5302:0
+INFO         | Guest GLES Driver: Auto (ext controls)
+INFO         | emuglConfig_get_vulkan_hardware_gpu_support_info: Found physical GPU 'NVIDIA GeForce RTX 3050 Laptop GPU', type: VK_PHYSICAL_DEVICE_TYPE_DISCRETE_GPU, apiVersion: 1.4.341, driverVersion: 610.88
+
+INFO         | emuglConfig_get_vulkan_hardware_gpu_support_info: Found physical GPU 'AMD Radeon(TM) Graphics', type: VK_PHYSICAL_DEVICE_TYPE_INTEGRATED_GPU, apiVersion: 1.3.292, driverVersion: 2.0.317
+
+INFO         | emuglConfig_init: vulkan_mode_selected:host gles_mode_selected:host
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasCompatibleHypervisor
+INFO         |      Ok: Hypervisor compatibility to run avd: `Pixel_9_Pro` are met
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `Pixel_9_Pro` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU requirements to run avd: `Pixel_9_Pro` are passed
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `Pixel_9_Pro` are met
+INFO         | Critical: Failed to load opengl32sw (The specified module could not be found.) (:0, )
+INFO         | Warning: Software OpenGL failed. Falling back to system OpenGL. (:0, )
+INFO         | Storing crashdata in: C:\Users\kazuu\AppData\Local\Temp\\AndroidEmulator\emu-crash-36.5.10.db, detection is enabled for process: 35744
+INFO         | Initializing gfxstream backend
+INFO         | android_startOpenglesRenderer: gpu info
+INFO         | GPU #1
+  Make: 10de
+  Model: NVIDIA GeForce RTX 3050 Laptop GPU
+  Device ID: 25a2
+
+INFO         | SharedLibrary::open for [C:\Users\kazuu\AppData\Local\Android\Sdk\emulator\qemu\windows-x86_64\lib64\vulkan\vulkan-1.dll]
+INFO         | SharedLibrary::open for [C:\Users\kazuu\AppData\Local\Android\Sdk\emulator\lib64\vulkan\vulkan-1.dll]
+INFO         | Added library: C:\Users\kazuu\AppData\Local\Android\Sdk\emulator\lib64\vulkan\vulkan-1.dll
+INFO         | Selecting Vulkan device: NVIDIA GeForce RTX 3050 Laptop GPU, Version: 1.4.341
+INFO         | Initializing VkEmulation features:
+INFO         |     glInteropSupported: true
+INFO         |     useDeferredCommands: true
+INFO         |     createResourceWithRequirements: true
+INFO         |     useVulkanComposition: false
+INFO         |     useVulkanNativeSwapchain: false
+INFO         |     enable guestRenderDoc: false
+INFO         |     ASTC LDR emulation mode: Gpu
+INFO         |     enable ETC2 emulation: true
+INFO         |     enable Ycbcr emulation: false
+INFO         |     guestVulkanOnly: false
+INFO         |     useDedicatedAllocations: false
+INFO         |     guestVulkanMaxApiVersion: 1.4.344
+INFO         | Graphics Adapter Vendor Google (NVIDIA Corporation)
+INFO         | Graphics Adapter Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 Laptop GPU/PCIe/SSE2)
+INFO         | Graphics API Version OpenGL ES 3.0 (4.5.0 NVIDIA 610.88)
+INFO         | Graphics API Extensions GL_OES_EGL_sync GL_OES_EGL_image GL_OES_EGL_image_external GL_OES_depth24 GL_OES_depth32 GL_OES_element_index_uint GL_OES_texture_float GL_OES_texture_float_linear GL_OES_compressed_paletted_texture GL_OES_compressed_ETC1_RGB8_texture GL_OES_depth_texture GL_OES_texture_half_float GL_OES_texture_half_float_linear GL_OES_packed_depth_stencil GL_OES_vertex_half_float GL_OES_texture_npot GL_OES_rgb8_rgba8 GL_OVR_multiview2 GL_EXT_multiview_texture_multisample GL_EXT_color_buffer_float GL_EXT_color_buffer_half_float GL_EXT_texture_format_BGRA8888 GL_APPLE_texture_format_BGRA8888 GL_EXT_texture_buffer 
+INFO         | Graphics Device Extensions N/A
+INFO         | Disabling sparse binding feature support
+INFO         | Sending adb public key [QAAAADXX3b3j/OoWQlsEaKj9BToX0j2Fnu37Ie6hs0rEUe12ZBq+57IKYZ1QomL3+qAayLYYbBtINHEs4FO3q6Do4iDSa9a4ViB1jBNk6tNkCpoKOSOpKI91asEVM34F8WbDqz8J4j0cN+7B0JzxUgLQjGwTG2QVGEPQXts5vJ9cbaMUWwSbLhxil4EJmQeSrq3Es6xRwSyuArmgxI1blSDzD49SCrbAWHl5D4+R6B3t0C+d8ZjdaKZyaLdAWn8i3KA8AsEN7wQNzLLKjbsOXJkEnKXAdAUAeEFf+AlnW8/FZKvtuRWqqP/DUmb1lDn4cE2P0E3oyrmGHNu0M+XJuJ0vNj4tjvnvmSGdgZkQ1rRN+chN45OqQRowPdQuwXanbyYEB3i44mkEl2/3f1sTevNhYwbrbGj5ttE5NHQWJksZlzxYKsot+8MgUZdPvV0LXGJRHbawr6bY1iVEFHRosWAmueAJ1OfVt+8/amaoIkRb1gcumPz43iWEGsQ0Up/rS02Ee9aQw50EPF0ULNmulshcjpdl8CppJ04KMW9vQDV5TggwMdtYCGRKSO8EmdcjAYdejzB/bUwD5xUCnWv0yVE4xe3qqEGIJr6lcPXuYm1OoGe9RywzT+vle3IRqYO4dDgGeWONzTFCWKKVGIHmUnyXy/G7xuRq7cpG5oKevrO9mc+oBvEcaQEAAQA= @unknown]
+INFO         | Userspace boot properties:
+INFO         |   androidboot.boot_devices=pci0000:00/0000:00:03.0 pci0000:00/0000:00:06.0
+INFO         |   androidboot.dalvik.vm.heapsize=576m
+INFO         |   androidboot.debug.hwui.renderer=skiagl
+INFO         |   androidboot.debug.sf.nobootanimation=1
+INFO         |   androidboot.hardware=ranchu
+INFO         |   androidboot.hardware.gltransport=pipe
+INFO         |   androidboot.hardware.vulkan=ranchu
+INFO         |   androidboot.logcat=*:V
+INFO         |   androidboot.opengles.version=196609
+INFO         |   androidboot.qemu=1
+INFO         |   androidboot.qemu.adb.pubkey=QAAAADXX3b3j/OoWQlsEaKj9BToX0j2Fnu37Ie6hs0rEUe12ZBq+57IKYZ1QomL3+qAayLYYbBtINHEs4FO3q6Do4iDSa9a4ViB1jBNk6tNkCpoKOSOpKI91asEVM34F8WbDqz8J4j0cN+7B0JzxUgLQjGwTG2QVGEPQXts5vJ9cbaMUWwSbLhxil4EJmQeSrq3Es6xRwSyuArmgxI1blSDzD49SCrbAWHl5D4+R6B3t0C+d8ZjdaKZyaLdAWn8i3KA8AsEN7wQNzLLKjbsOXJkEnKXAdAUAeEFf+AlnW8/FZKvtuRWqqP/DUmb1lDn4cE2P0E3oyrmGHNu0M+XJuJ0vNj4tjvnvmSGdgZkQ1rRN+chN45OqQRowPdQuwXanbyYEB3i44mkEl2/3f1sTevNhYwbrbGj5ttE5NHQWJksZlzxYKsot+8MgUZdPvV0LXGJRHbawr6bY1iVEFHRosWAmueAJ1OfVt+8/amaoIkRb1gcumPz43iWEGsQ0Up/rS02Ee9aQw50EPF0ULNmulshcjpdl8CppJ04KMW9vQDV5TggwMdtYCGRKSO8EmdcjAYdejzB/bUwD5xUCnWv0yVE4xe3qqEGIJr6lcPXuYm1OoGe9RywzT+vle3IRqYO4dDgGeWONzTFCWKKVGIHmUnyXy/G7xuRq7cpG5oKevrO9mc+oBvEcaQEAAQA= @unknown
+INFO         |   androidboot.qemu.avd_name=Pixel_9_Pro
+INFO         |   androidboot.qemu.camera_hq_edge_processing=0
+INFO         |   androidboot.qemu.camera_protocol_ver=1
+INFO         |   androidboot.qemu.cpuvulkan.version=4202496
+INFO         |   androidboot.qemu.gltransport.drawFlushInterval=800
+INFO         |   androidboot.qemu.gltransport.name=pipe
+INFO         |   androidboot.qemu.hwcodec.avcdec=2
+INFO         |   androidboot.qemu.hwcodec.hevcdec=2
+INFO         |   androidboot.qemu.hwcodec.vpxdec=2
+INFO         |   androidboot.qemu.settings.system.screen_off_timeout=2147483647
+INFO         |   androidboot.qemu.skin=pixel_9_pro
+INFO         |   androidboot.qemu.virtiowifi=1
+INFO         |   androidboot.qemu.vsync=60
+INFO         |   androidboot.serialno=EMULATOR36X5X10X0
+INFO         |   androidboot.vbmeta.digest=494ad6b67f7783f71d180a15ea0706825322d7a77e7ca130502c76c191c3d148
+INFO         |   androidboot.vbmeta.hash_alg=sha256
+INFO         |   androidboot.vbmeta.size=6848
+INFO         |   androidboot.veritymode=enforcing
+WHPX on Windows 10.0.26200 detected.
+Windows Hypervisor Platform accelerator is operational
+INFO         | Monitoring duration of emulator setup.
+WARNING      | The emulator now requires a signed jwt token for gRPC access! Use the -grpc flag if you really want an open unprotected grpc port
+INFO         | Using security allow list from: C:\Users\kazuu\AppData\Local\Android\Sdk\emulator\lib\emulator_access.json
+WARNING      | *** Basic token auth should only be used by android-studio ***
+INFO         | The active JSON Web Key Sets can be found here: C:\Users\kazuu\AppData\Local\Temp\avd\running\35744\jwks\768fbce0-4ad9-4399-9f32-50215be15ae7\active.jwk
+INFO         | Scanning C:\Users\kazuu\AppData\Local\Temp\avd\running\35744\jwks\768fbce0-4ad9-4399-9f32-50215be15ae7 for jwk keys.
+INFO         | Started GRPC server at 127.0.0.1:8554, security: Local, auth: +token
+INFO         | Advertising in: C:\Users\kazuu\AppData\Local\Temp\avd\running\pid_35744.ini
+netsimd I 11-23 13:54:20.460 external/netsim+/rust/daemon/src\rust_main.rs:100 - netsim artifacts path: "C:\\Users\\kazuu\\AppData\\Local\\Temp\\netsimd"
+netsimd I 11-23 13:54:20.462 external/netsim+/rust/daemon/src\rust_main.rs:103 - NetsimdArgs {
+    fd_startup_str: None,
+    no_cli_ui: true,
+    no_web_ui: true,
+    pcap: false,
+    disable_address_reuse: false,
+    hci_port: None,
+    connector_instance: None,
+    instance: None,
+    logtostderr: false,
+    dev: false,
+    forward_host_mdns: false,
+    vsock: None,
+    config: None,
+    host_dns: Some(
+        "157.20.239.244",
+    ),
+    http_proxy: None,
+    wifi_tap: None,
+    wifi: None,
+    test_beacons: false,
+    no_test_beacons: false,
+    no_shutdown: false,
+    verbose: false,
+    version: false,
+    debug: DebugArgs {
+        debug_no_traffic: false,
+        debug_no_network: false,
+        debug_no_wmedium: false,
+        debug_no_mdns_wmedium: false,
+        debug_no_guest_to_host_mdns: false,
+    },
+    rssi: None,
+}
+INFO         | Activated packet streamer for uwb emulation
+INFO        INFO         | Activated packet streamer for bluetooth emulation
+ | Successfully initialized netsim WiFi
+INFO         | Setting display: 0 configuration to: 1280x2856, dpi: 480x480 
+INFO         | setDisplayActiveConfig: id:0, 1280x2856
+INFO         | emulatorSetupEnvironment: Setting up screen background view and display layout at env:1280x2856, lcd:1280x2856
+WARNING      | getEnvironmentConfig: No environment config is provided
+INFO         | getEnvironmentConfig: Using default virtual scene contents for the environment.
+INFO         | Checking system compatibility:
+INFO         |   Checking: hasCompatibleHypervisor
+INFO         |      Ok: Hypervisor compatibility to run avd: `Pixel_9_Pro` are met
+INFO         |   Checking: hasSufficientSystem
+INFO         |      Ok: System requirements to run avd: `Pixel_9_Pro` are met
+INFO         |   Checking: hasSufficientHwGpu
+INFO         |      Ok: Hardware GPU requirements to run avd: `Pixel_9_Pro` are passed
+INFO         |   Checking: hasSufficientDiskSpace
+INFO         |      Ok: Disk space requirements to run avd: `Pixel_9_Pro` are met
+INFO         | Loading snapshot 'default_boot'...
+INFO         | GPU Vendor=[Google (NVIDIA Corporation)]
+INFO         | GPU Renderer=[Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 Laptop GPU/PCIe/SSE2)]
+INFO         | GPU Version=[OpenGL ES 3.0 (4.5.0 NVIDIA 610.88)]
+INFO         | Warning: QMetaObject::connectSlotsByName: No matching signal for on_rgbcSensorValueWidget_valueChanged() (:0, )
+INFO         | Warning: QMetaObject::connectSlotsByName: No matching signal for on_posture_valueChanged(int) (:0, )
+INFO         | Warning: QObject::connect: Cannot queue arguments of type 'std::vector<android::emulation::control::SnapshotInfo>'
+(Make sure 'std::vector<android::emulation::control::SnapshotInfo>' is registered using qRegisterMetaType().) (:0, )
+INFO         | AVD supportsNativeGLES=1, supportsGuestAngle=1
+INFO         | Guest Angle is still unstable for API > 35.
+INFO         | Warning: QObject::connect: No such signal ToolWindow::microphoneEnabledChanged() in C:/buildbot/src/googleplex-android/emu-36-5-release/external/qemu/android/android-ui/modules/aemu-ui-qt/src/android/skin/qt/extended-window.cpp:160 (:0, )
+INFO         | Warning: QObject::connect:  (sender name:   'ToolControls') (:0, )
+INFO         | Warning: QObject::connect:  (receiver name: 'microphonePage') (:0, )
+INFO         | Warning: QObject::connect: No such signal MicrophonePage::microphoneEnabledChanged() in C:/buildbot/src/googleplex-android/emu-36-5-release/external/qemu/android/android-ui/modules/aemu-ui-qt/src/android/skin/qt/extended-window.cpp:162 (:0, )
+INFO         | Warning: QObject::connect:  (sender name:   'microphonePage') (:0, )
+INFO         | Warning: QObject::connect:  (receiver name: 'ToolControls') (:0, )
+INFO         | Created extended window in 1.142691s
+INFO         | Successfully loaded snapshot 'default_boot' using 2356 ms
+INFO         | GPU Vendor=[Google (NVIDIA Corporation)]
+INFO         | GPU Renderer=[Android Emulator OpenGL ES Translator (NVIDIA GeForce RTX 3050 Laptop GPU/PCIe/SSE2)]
+INFO         | GPU Version=[OpenGL ES 3.0 (4.5.0 NVIDIA 610.88)]
+INFO         | Wait for emulator (pid 35744) 20 seconds to shutdown gracefully before kill;you can set environment variable ANDROID_EMULATOR_WAIT_TIME_BEFORE_KILL(in seconds) to change the default value (20 seconds)
+
+WARNING      | Not saving state: RAM not mapped as shared
+INFO         | Saving snapshot 'default_boot' using 6 ms

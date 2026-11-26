@@ -7,6 +7,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
 import androidx.compose.animation.togetherWith
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -39,6 +40,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -65,18 +67,23 @@ import java.time.temporal.ChronoUnit
  */
 @Composable
 fun OnboardingFlow() {
-    var step by remember { mutableIntStateOf(0) }
-    var lastPeriod by remember { mutableStateOf<LocalDate?>(null) }
-    var cycleLength by remember { mutableIntStateOf(28) }
-    var periodDuration by remember { mutableIntStateOf(5) }
-    var showPicker by remember { mutableStateOf(false) }
+    // rememberSaveable, not remember: a rotation used to throw the user back to step 1
+    // and silently drop the date they had just picked.
+    var step by rememberSaveable { mutableIntStateOf(0) }
+    var lastPeriodEpoch by rememberSaveable { mutableStateOf<Long?>(null) }
+    var cycleLength by rememberSaveable { mutableIntStateOf(28) }
+    var periodDuration by rememberSaveable { mutableIntStateOf(5) }
+    var showPicker by rememberSaveable { mutableStateOf(false) }
+    val lastPeriod = lastPeriodEpoch?.let(LocalDate::ofEpochDay)
+
+    BackHandler(enabled = step > 0) { step -= 1 }
 
     if (showPicker) {
         LastPeriodPickerDialog(
             initial = lastPeriod,
             onDismiss = { showPicker = false },
             onPick = {
-                lastPeriod = it
+                lastPeriodEpoch = it.toEpochDay()
                 showPicker = false
             }
         )
@@ -165,7 +172,7 @@ fun OnboardingFlow() {
                     "Not sure? Leave the defaults. You can edit both in Settings."
                 },
                 style = MaterialTheme.typography.bodySmall,
-                color = Palette.inkSoft()
+                color = Palette.inkMuted()
             )
             Spacer(Modifier.height(Spacing.xxl))
         }
@@ -348,7 +355,7 @@ private fun StepperRow(
     ) {
         Column(modifier = Modifier.weight(1f)) {
             Text(text = title, style = MaterialTheme.typography.titleSmall, color = Palette.ink())
-            Text(text = helper, style = MaterialTheme.typography.bodySmall, color = Palette.inkSoft())
+            Text(text = helper, style = MaterialTheme.typography.bodySmall, color = Palette.inkMuted())
         }
         StepButton(
             icon = R.drawable.ic_minus,

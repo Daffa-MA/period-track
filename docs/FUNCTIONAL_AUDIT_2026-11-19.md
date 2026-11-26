@@ -163,3 +163,33 @@ Catatan metodologi: beberapa hasil "gagal" pada percobaan awal ternyata **dump `
 4. **Onboarding LMP** (prasyarat prediksi akurat). (~2 jam)
 5. **Bersihkan kontrol palsu**: implementasi atau ubah label jadi "Belum tersedia" (Export, Delete, Edit Profile, Notifications, Logout sesi). (~2 jam)
 6. Opsional: satukan Insights dari data log, lalu sinkronkan `DESIGN.md` ke palet LunaFlow.
+
+## Audit logika Home vs data nyata (26 Nov 2026)
+
+Data uji: akun "coffee lover", last period 3 Nov 2026, cycle 28 hari, period 5 hari,
+tanggal perangkat 26 Nov 2026.
+
+| Nilai di layar | Hitungan manual | Cocok |
+|---|---|---|
+| DAY 24 | 3 Nov = hari 1, 26 Nov = hari 24 | ya |
+| Tahap "Luteal" | luteal = hari 16..28 | ya |
+| "Day 9 of 13" | 24 − 16 + 1 = 9, panjang luteal 13 | ya |
+| "ends 30 Nov" | 3 Nov + 27 hari | ya |
+| Next period "Estimated Dec 1" | 3 Nov + 28 | ya |
+| "1 of 7 days logged" | satu entri (26 Nov) dalam jendela 20–26 Nov | ya |
+
+### Tiga bug yang ditemukan lewat tes baru
+
+`CycleStateCalculator` lolos semua tes lama karena semuanya memakai data yang wajar. Tiga kasus
+tepi membuatnya salah atau mati:
+
+1. **Baseline di masa depan** → `daysSince` negatif → `DAY -9` tampil di cincin. Sekarang di-clamp
+   ke 0 sehingga menjadi hari 1. (Tidak bisa dibuat lewat UI karena pemilih tanggal menonaktifkan
+   tanggal mendatang, tapi bisa datang dari data cloud hasil sinkron perangkat lain.)
+2. **`averageCycleLength = 0`** → modulo nol → `ArithmeticException`, layar Today mati. Sekarang
+   panjang siklus di-clamp ke 10..120.
+3. **Baseline sangat lama + siklus panjang** → loop "maksimal 24 siklus" berhenti sebelum tanggalnya
+   lewat, sehingga "next period" bisa jatuh di masa lalu. Sekarang dihitung aritmetika
+   (`(daysSince / length + 1) * length`), tanpa batas loop.
+
+Tes: 32 total, 0 gagal (`CycleStateCalculatorTest` +3 kasus tepi).

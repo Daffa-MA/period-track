@@ -3,6 +3,7 @@ package com.athaura.app.feature.auth
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.athaura.app.data.auth.AuthResult
+import com.athaura.app.data.auth.AuthUser
 import com.athaura.app.data.auth.LocalAuthRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -22,7 +23,9 @@ data class AuthUiState(
     val fieldErrors: Map<AuthField, String> = emptyMap(),
     val error: String? = null,
     val isLoading: Boolean = false,
-    val hasAccount: Boolean = false
+    val hasAccount: Boolean = false,
+    /** Accounts already on this phone, newest last. Empty on a first run. */
+    val accounts: List<AuthUser> = emptyList()
 ) {
     /**
      * Kept enabled even on an empty form: a disabled button with no message is a dead end.
@@ -37,8 +40,51 @@ class AuthViewModel : ViewModel() {
     val uiState: StateFlow<AuthUiState> = _uiState
 
     init {
+        // Track the session continuously: this ViewModel survives logout, and a stale
+        // hasAccount=false made the welcome screen offer "Create account" while an account
+        // existed, so every sign-up was rejected afterwards.
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(hasAccount = LocalAuthRepository.hasAccount())
+            LocalAuthRepository.session.collect {
+                refreshLists()
+            }
+        }
+        viewModelScope.launch { refreshLists() }
+    }
+
+    /**
+     * Google sign-in. Firebase authenticates first; only then do we create or open the matching
+     * profile on this phone, so a cancelled dialog leaves the app exactly as it was.
+     */
+    fun signInWithGoogle(context: android.content.Context) {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isLoading = true, error = null)
+            val failure = com.athaura.app.data.cloud.GoogleSignIn.signIn(context)
+            if (failure != null) {
+                _uiState.value = _uiState.value.copy(isLoading = false, error = failure)
+                return@launch
+            }
+            val firebaseUser = runCatching { com.google.firebase.auth.FirebaseAuth.getInstance().currentUser }.getOrNull()
+            val email = firebaseUser?.email
+            if (email.isNullOrBlank()) {
+                _uiState.value = _uiState.value.copy(isLoading = false, error = "Google did not return an email address.")
+                return@launch
+            }
+            val name = firebaseUser.displayName?.takeIf { it.isNotBlank() }
+                ?: email.substringBefore('@')
+            when (val result = LocalAuthRepository.signInWithGoogle(email, name)) {
+                is AuthResult.Success -> {
+                    _uiState.value = _uiState.value.copy(isLoading = false, error = null)
+                    clearForm()
+                    // Google is only here for the cloud copy, so signing in backs the phone up
+                    // (or brings the cloud down on a fresh phone) without another tap.
+                    runCatching {
+                        com.athaura.app.data.cloud.CloudSync.firstSyncAfterSignIn(context)
+                    }
+                }
+                is AuthResult.Failure -> {
+                    _uiState.value = _uiState.value.copy(isLoading = false, error = result.message)
+                }
+            }
         }
     }
 
@@ -59,6 +105,45 @@ class AuthViewModel : ViewModel() {
     fun onConfirm(value: String) = update { copy(confirm = value) }
     fun togglePasswordVisible() = update { copy(passwordVisible = !passwordVisible) }
     fun clearError() = update { copy(error = null) }
+
+    /**
+     * The ViewModel is activity-scoped, so it outlives the signed-in session. Without this,
+     * the next person to open the form sees the previous user's name and email.
+     */
+    fun clearForm() {
+        // Keep the account list: it is device state, not something the previous person typed.
+        _uiState.value = AuthUiState(
+            mode = _uiState.value.mode,
+            hasAccount = _uiState.value.hasAccount,
+            accounts = _uiState.value.accounts
+        )
+        viewModelScope.launch { refreshLists() }
+    }
+
+    /** Re-reads the on-disk accounts after any change so every screen tells the truth. */
+    fun refreshAccountState() {
+        viewModelScope.launch { refreshLists() }
+    }
+
+    /** Opens another account that lives on this phone and reloads the app around it. */
+    fun switchAccount(email: String) {
+        _uiState.value = _uiState.value.copy(isLoading = true, error = null)
+        viewModelScope.launch {
+            when (val result = LocalAuthRepository.switchTo(email)) {
+                is AuthResult.Success -> _uiState.value = _uiState.value.copy(isLoading = false)
+                is AuthResult.Failure -> _uiState.value = _uiState.value.copy(
+                    isLoading = false,
+                    error = result.message
+                )
+            }
+        }
+    }
+
+    private suspend fun refreshLists() {
+        val exists = LocalAuthRepository.hasAccount()
+        val list = LocalAuthRepository.accounts()
+        _uiState.value = _uiState.value.copy(hasAccount = exists, accounts = list)
+    }
 
     private fun update(block: AuthUiState.() -> AuthUiState) {
         val next = _uiState.value.block()
@@ -104,13 +189,16 @@ class AuthViewModel : ViewModel() {
         }
     }
 
-    fun resetLocalAccount() {
+    fun resetLocalAccount(deleteLogs: Boolean) {
         viewModelScope.launch {
-            LocalAuthRepository.resetLocalAccount()
-            _uiState.value = AuthUiState(
-                mode = AuthMode.Register,
-                hasAccount = false
-            )
+            val deleted = LocalAuthRepository.resetLocalAccount(deleteLogs)
+            _uiState.value = if (deleted) {
+                AuthUiState(mode = AuthMode.Welcome, hasAccount = false)
+            } else {
+                _uiState.value.copy(
+                    error = "Could not delete the account on this phone. Try again."
+                )
+            }
         }
     }
 

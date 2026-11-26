@@ -77,6 +77,7 @@ fun CalendarScreen(
             uiState.cycleState?.let { cycle ->
                 TodaySummaryCard(
                     cycleState = cycle,
+                    needsCycleSetup = uiState.needsCycleSetup,
                     onLogToday = { onDateSelected(LocalDate.now()) }
                 )
             }
@@ -146,6 +147,7 @@ private fun CalendarHeader(onAddLog: () -> Unit) {
 @Composable
 private fun TodaySummaryCard(
     cycleState: com.athaura.app.domain.model.CycleState,
+    needsCycleSetup: Boolean,
     onLogToday: () -> Unit
 ) {
     val daysToPeriod = ChronoUnit.DAYS.between(LocalDate.now(), cycleState.nextPeriodDate).toInt()
@@ -165,12 +167,21 @@ private fun TodaySummaryCard(
                 Eyebrow("Next period")
                 Spacer(modifier = Modifier.height(2.dp))
                 Text(
-                    text = cycleState.nextPeriodDate.format(DateTimeFormatter.ofPattern("EEEE, MMM d")),
+                    text = if (needsCycleSetup) {
+                        "Set your last period"
+                    } else {
+                        cycleState.nextPeriodDate.format(DateTimeFormatter.ofPattern("EEEE, MMM d"))
+                    },
                     style = MaterialTheme.typography.titleMedium,
                     color = Palette.ink()
                 )
                 Text(
-                    text = "$periodText · day ${cycleState.currentCycleDay} of cycle",
+                    // Dates below are predictions; without a start date they would be invented.
+                    text = if (needsCycleSetup) {
+                        "Predictions need a start date"
+                    } else {
+                        "$periodText · day ${cycleState.currentCycleDay} of cycle"
+                    },
                     style = MaterialTheme.typography.bodySmall,
                     color = Palette.inkMuted()
                 )

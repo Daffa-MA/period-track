@@ -19,11 +19,13 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -35,6 +37,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -42,6 +45,7 @@ import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.athaura.app.R
 import com.athaura.app.core.components.Flower
 import com.athaura.app.core.components.PrimaryButton
@@ -105,8 +109,8 @@ internal fun WelcomeScreen(
 
             Spacer(Modifier.height(Spacing.lg))
             PrivacyNote(
-                "No cloud account yet: your entries stay in this app on this phone. " +
-                    "Password is stored only as a hash."
+                "Your entries stay on this phone. Sign in with Google to keep a cloud copy " +
+                    "that only your account can read."
             )
             Spacer(Modifier.height(Spacing.lg))
             Row(
@@ -224,10 +228,23 @@ internal fun RegisterScreen(
     AuthScaffold(
         eyebrow = "Create account",
         title = "Let's set up your space",
-        subtitle = "This account lives on this phone. No server, no sync — yet.",
+        subtitle = "This account lives on this phone. Signing in with Google adds a private " +
+            "cloud copy only you can read.",
         onBack = onBack
     ) {
         uiState.error?.let { AuthErrorBanner(it) }
+
+        if (uiState.accounts.isNotEmpty()) {
+            VoiceNote(
+                "This phone already has ${uiState.accounts.size} " +
+                    if (uiState.accounts.size == 1) {
+                        "account. The new one starts empty and keeps its own entries."
+                    } else {
+                        "accounts. The new one starts empty and keeps its own entries."
+                    }
+            )
+            Spacer(Modifier.height(Spacing.md))
+        }
 
         AuthField(
             label = "Name",
@@ -292,7 +309,10 @@ internal fun LoginScreen(
     onSubmit: () -> Unit,
     onBack: () -> Unit,
     onGoRegister: () -> Unit,
-    onForgot: () -> Unit
+    onForgot: () -> Unit,
+    onSwitchAccount: (String) -> Unit = {},
+    googleAvailable: Boolean = false,
+    onGoogleSignIn: () -> Unit = {}
 ) {
     AuthScaffold(
         eyebrow = "Welcome back",
@@ -301,6 +321,14 @@ internal fun LoginScreen(
         onBack = onBack
     ) {
         uiState.error?.let { AuthErrorBanner(it) }
+
+        if (uiState.accounts.isNotEmpty()) {
+            AccountPicker(
+                accounts = uiState.accounts,
+                onSwitch = onSwitchAccount
+            )
+            Spacer(Modifier.height(Spacing.lg))
+        }
 
         AuthField(
             label = "Email",
@@ -341,18 +369,108 @@ internal fun LoginScreen(
             enabled = uiState.canSubmit,
             onClick = onSubmit
         )
+
+        if (googleAvailable) {
+            Spacer(Modifier.height(Spacing.md))
+            AuthOrDivider()
+            Spacer(Modifier.height(Spacing.md))
+            AuthGoogleButton(
+                loading = uiState.isLoading,
+                onClick = onGoogleSignIn
+            )
+        }
+
         Spacer(Modifier.height(Spacing.lg))
         AuthSwitch("New here?", "Create an account", onGoRegister)
     }
 }
 
+/** Existing accounts on this phone: one tap opens the account, no password re-entry. */
+@Composable
+private fun AccountPicker(
+    accounts: List<com.athaura.app.data.auth.AuthUser>,
+    onSwitch: (String) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(Palette.roseFaint())
+            .padding(14.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp)
+    ) {
+        Text(
+            text = "ACCOUNTS ON THIS PHONE",
+            style = MaterialTheme.typography.labelSmall,
+            letterSpacing = 1.sp,
+            color = Palette.roseInk(),
+            modifier = Modifier.padding(bottom = 6.dp)
+        )
+        accounts.forEach { account ->
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clip(RoundedCornerShape(12.dp))
+                    .clickable(onClickLabel = "Open ${account.name}", onClick = { onSwitch(account.email) })
+                    .padding(vertical = 8.dp),
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Box(
+                    modifier = Modifier
+                        .size(34.dp)
+                        .clip(CircleShape)
+                        .background(Palette.surfaceLavender()),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(
+                        text = account.name.take(1).uppercase(),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = Palette.lavenderInk()
+                    )
+                }
+                Spacer(Modifier.width(10.dp))
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = account.name,
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Palette.ink(),
+                        fontWeight = FontWeight.Medium
+                    )
+                    Text(
+                        text = account.email,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Palette.inkMuted()
+                    )
+                }
+                Text(
+                    text = "Open",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = Palette.roseInk(),
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+        }
+    }
+}
+
+/** Quiet piece of context, used where a warning would be too loud. */
+@Composable
+private fun VoiceNote(text: String) {
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodySmall,
+        color = Palette.inkMuted()
+    )
+}
+
 @Composable
 internal fun ForgotPasswordScreen(
     hasAccount: Boolean,
-    onResetAccount: () -> Unit,
+    onResetAccount: (Boolean) -> Unit,
     onBack: () -> Unit
 ) {
     var confirmOpen by remember { mutableStateOf(false) }
+    var deleteLogs by remember { mutableStateOf(false) }
 
     AuthScaffold(
         eyebrow = "Account help",
@@ -368,14 +486,14 @@ internal fun ForgotPasswordScreen(
         Spacer(Modifier.height(Spacing.md))
         InfoRow(
             icon = R.drawable.ic_notes,
-            title = "Your cycle logs stay",
-            body = "They live on this device, separate from the account. Deleting the account does not erase them."
+            title = "Your cycle logs belong to the account",
+            body = "They are stored on this phone under this account, so nobody who signs up later can see them."
         )
         Spacer(Modifier.height(Spacing.xl))
 
         if (hasAccount) {
             Text(
-                text = "Starting over deletes the email, name and password on this phone. Every cycle log stays until you delete it in Settings.",
+                text = "Starting over deletes the email, name and password on this phone. Your cycle logs stay under this account unless you choose to erase them too.",
                 style = MaterialTheme.typography.bodySmall,
                 color = Palette.inkMuted()
             )
@@ -397,16 +515,33 @@ internal fun ForgotPasswordScreen(
                 onDismissRequest = { confirmOpen = false },
                 title = { Text("Delete this account?") },
                 text = {
-                    Text(
-                        "The email, name and password on this phone will be removed. " +
-                            "You can create a new account right after."
-                    )
+                    Column {
+                        Text(
+                            "The email, name and password on this phone will be removed. " +
+                                "You can create a new account right after."
+                        )
+                        Spacer(Modifier.height(Spacing.md))
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { deleteLogs = !deleteLogs }
+                        ) {
+                            Checkbox(checked = deleteLogs, onCheckedChange = { deleteLogs = it })
+                            Text(
+                                text = "Also delete my cycle logs",
+                                style = MaterialTheme.typography.bodyMedium
+                            )
+                        }
+                    }
                 },
                 confirmButton = {
                     TextButton(onClick = {
                         confirmOpen = false
-                        onResetAccount()
-                    }) { Text("Delete account") }
+                        onResetAccount(deleteLogs)
+                    }) {
+                        Text(if (deleteLogs) "Delete account and logs" else "Delete account")
+                    }
                 },
                 dismissButton = {
                     TextButton(onClick = { confirmOpen = false }) { Text("Cancel") }

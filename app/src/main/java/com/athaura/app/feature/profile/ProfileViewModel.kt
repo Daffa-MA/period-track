@@ -173,7 +173,14 @@ class ProfileViewModel(application: Application) : AndroidViewModel(application)
     fun exportData() {
         viewModelScope.launch {
             val path = withContext(Dispatchers.IO) { writeCsv(LocalTrackingStore.entries.value.values) }
-            _uiState.value = _uiState.value.copy(lastExportPath = path)
+            if (path == null) {
+                // With nothing logged there was no file and no message: the button looked broken.
+                com.athaura.app.core.ui.AppSnackbar.hostState.showSnackbar(
+                    "Nothing to export yet. Log a day first."
+                )
+            } else {
+                _uiState.value = _uiState.value.copy(lastExportPath = path)
+            }
         }
     }
 

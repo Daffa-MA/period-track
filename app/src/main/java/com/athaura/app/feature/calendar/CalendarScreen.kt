@@ -73,6 +73,12 @@ fun CalendarScreen(
             CalendarHeader(onAddLog = { onDateSelected(LocalDate.now()) })
         }
 
+        // With no baseline the summary card disappears, which left a bare grid with a legend but
+        // no explanation of why nothing is coloured.
+        if (uiState.cycleState == null) {
+            item { NoBaselineHint() }
+        }
+
         item {
             uiState.cycleState?.let { cycle ->
                 TodaySummaryCard(
@@ -540,6 +546,31 @@ private fun SummaryRow(label: String, value: String) {
             text = value,
             style = MaterialTheme.typography.bodyMedium,
             fontWeight = FontWeight.SemiBold,
+            color = Palette.ink()
+        )
+    }
+}
+
+/** Explains an uncoloured calendar instead of letting the legend imply missing data. */
+@Composable
+private fun NoBaselineHint() {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(Palette.roseFaint(), RoundedCornerShape(com.athaura.app.ui.theme.Radius.lg))
+            .padding(Spacing.md),
+        horizontalArrangement = Arrangement.spacedBy(Spacing.sm),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Icon(
+            painter = painterResource(com.athaura.app.R.drawable.ic_droplet),
+            contentDescription = null,
+            tint = Palette.roseInk(),
+            modifier = Modifier.size(16.dp)
+        )
+        Text(
+            text = "Log a period day, or add your last period in Settings, to see predictions here.",
+            style = MaterialTheme.typography.bodySmall,
             color = Palette.ink()
         )
     }

@@ -10,11 +10,11 @@ val SurfacePink = Color(0xFFFFF2F3)
 val SurfaceLavender = Color(0xFFF3EFFA)
 
 val Plum = Color(0xFF493742)
-val PlumMuted = Color(0xFF7D6D76)
-val PlumSoft = Color(0xFFA899A1)
+val PlumMuted = Color(0xFF665761)   // 6.4:1 on cream, 5.7:1 on rose cards
+val PlumSoft = Color(0xFF7F7078)    // placeholders still read: 4.4:1 on cream
 
 val Rose = Color(0xFFDD778A)        // brand fill
-val RoseInk = Color(0xFFB24F66)     // text/icon on light (5.0:1 on white)
+val RoseInk = Color(0xFF9A3D54)     // text/icon on light (6.3:1 on cream, 5.6:1 on rose cards)
 val RoseLight = Color(0xFFF5C9D1)
 val RoseFaint = Color(0xFFFBE7EA)
 

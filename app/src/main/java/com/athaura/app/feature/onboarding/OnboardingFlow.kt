@@ -21,13 +21,15 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
+import androidx.compose.material3.Surface
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -50,6 +52,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.athaura.app.R
 import com.athaura.app.core.animation.Motion
+import com.athaura.app.core.components.AthauraDatePickerDialog
 import com.athaura.app.core.components.PrimaryButton
 import com.athaura.app.data.local.LocalProfileStore
 import com.athaura.app.data.local.OnboardingState
@@ -89,40 +92,47 @@ fun OnboardingFlow() {
         )
     }
 
-    Box(
+    Column(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
+            .statusBarsPadding()
+            .navigationBarsPadding()
+            .padding(horizontal = Spacing.xl)
     ) {
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .verticalScroll(rememberScrollState())
-                .statusBarsPadding()
-                .navigationBarsPadding()
-                .padding(horizontal = Spacing.xl)
+        Spacer(Modifier.height(Spacing.lg))
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            Spacer(Modifier.height(Spacing.lg))
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+            StepDots(current = step, total = 2)
+            Text(
+                text = "Skip for now",
+                style = MaterialTheme.typography.bodyMedium,
+                color = Palette.inkMuted(),
+                modifier = Modifier.clickable {
+                    OnboardingState.setSkipped(true)
+                }
+            )
+        }
+
+        // Content is centred in the space it has, so a two-line page does not open with a large
+        // hole underneath it; the decision below stays at thumb height.
+        Box(
+            modifier = Modifier
+                .weight(1f)
+                .fillMaxWidth(),
+            contentAlignment = Alignment.Center
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
             ) {
-                StepDots(current = step, total = 2)
-                Text(
-                    text = "Skip for now",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Palette.inkMuted(),
-                    modifier = Modifier.clickable {
-                        OnboardingState.setSkipped(true)
-                    }
-                )
-            }
-
-            Spacer(Modifier.height(Spacing.xxl))
-
-            AnimatedContent(
-                targetState = step,
+                Spacer(Modifier.height(Spacing.xxl))
+                AnimatedContent(
+                    targetState = step,
                 transitionSpec = {
                     val dir = if (targetState > initialState) 1 else -1
                     (fadeIn(tween(Motion.DetailMs)) + slideInHorizontally(tween(Motion.DetailMs)) { it / 10 * dir })
@@ -143,39 +153,39 @@ fun OnboardingFlow() {
                         onCycleChange = { cycleLength = it },
                         onPeriodChange = { periodDuration = it }
                     )
-                }
-            }
-
-            Spacer(Modifier.height(Spacing.xxl))
-
-            PrimaryButton(
-                text = if (step == 0) "Continue" else "Start tracking",
-                onClick = {
-                    if (step == 0) {
-                        if (lastPeriod != null) step = 1
-                    } else {
-                        val start = lastPeriod
-                        if (start != null) {
-                            LocalProfileStore.setLastPeriodStart(start)
-                        }
-                        LocalProfileStore.setCycleLength(cycleLength)
-                        LocalProfileStore.setPeriodDuration(periodDuration)
                     }
-                },
-                enabled = step == 1 || lastPeriod != null
-            )
-            Spacer(Modifier.height(Spacing.lg))
-            Text(
-                text = if (step == 0) {
-                    "Everything is estimated from this date, so it is worth getting right. You can change it later in Settings."
-                } else {
-                    "Not sure? Leave the defaults. You can edit both in Settings."
-                },
-                style = MaterialTheme.typography.bodySmall,
-                color = Palette.inkMuted()
-            )
-            Spacer(Modifier.height(Spacing.xxl))
+                }
+                Spacer(Modifier.height(Spacing.xxl))
+            }
         }
+
+        PrimaryButton(
+            text = if (step == 0) "Continue" else "Start tracking",
+            onClick = {
+                if (step == 0) {
+                    if (lastPeriod != null) step = 1
+                } else {
+                    val start = lastPeriod
+                    if (start != null) {
+                        LocalProfileStore.setLastPeriodStart(start)
+                    }
+                    LocalProfileStore.setCycleLength(cycleLength)
+                    LocalProfileStore.setPeriodDuration(periodDuration)
+                }
+            },
+            enabled = step == 1 || lastPeriod != null
+        )
+        Spacer(Modifier.height(Spacing.md))
+        Text(
+            text = if (step == 0) {
+                "Everything is estimated from this date, so it is worth getting right. You can change it later in Settings."
+            } else {
+                "Not sure? Leave the defaults. You can edit both in Settings."
+            },
+            style = MaterialTheme.typography.bodySmall,
+            color = Palette.inkMuted()
+        )
+        Spacer(Modifier.height(Spacing.lg))
     }
 }
 
@@ -242,9 +252,9 @@ private fun StepWhen(lastPeriod: LocalDate?, onPickDate: () -> Unit) {
                 Spacer(Modifier.height(2.dp))
                 Text(
                     text = lastPeriod?.format(DateTimeFormatter.ofPattern("EEEE, d MMMM yyyy"))
-                        ?: "Tap to choose a date",
+                        ?: "Choose a date",
                     style = MaterialTheme.typography.titleSmall,
-                    color = if (lastPeriod == null) Palette.inkSoft() else Palette.ink()
+                    color = if (lastPeriod == null) Palette.roseInk() else Palette.ink()
                 )
             }
             Icon(
@@ -405,40 +415,17 @@ private fun StepButton(
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LastPeriodPickerDialog(
     initial: LocalDate?,
     onDismiss: () -> Unit,
     onPick: (LocalDate) -> Unit
 ) {
-    val today = LocalDate.now()
-    val state = rememberDatePickerState(
-        initialSelectedDateMillis = (initial ?: today).atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli(),
-        selectableDates = object : SelectableDates {
-            override fun isSelectableDate(utcTimeMillis: Long): Boolean =
-                utcTimeMillis <= today.atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli()
-
-            override fun isSelectableYear(year: Int): Boolean = year <= today.year
-        }
+    AthauraDatePickerDialog(
+        title = "First day of your last period",
+        helper = "Future days are disabled, so predictions cannot run ahead.",
+        initial = initial,
+        onDismiss = onDismiss,
+        onPick = onPick
     )
-
-    DatePickerDialog(
-        onDismissRequest = onDismiss,
-        confirmButton = {
-            TextButton(onClick = {
-                val millis = state.selectedDateMillis
-                if (millis != null) {
-                    onPick(LocalDate.ofEpochDay(millis / 86_400_000L))
-                } else {
-                    onDismiss()
-                }
-            }) { Text("Save") }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
-        }
-    ) {
-        DatePicker(state = state, title = { Text("First day of your last period") })
-    }
 }

@@ -4,6 +4,7 @@ import android.content.Context
 import android.util.Log
 import com.athaura.app.data.education.EducationStore
 import com.athaura.app.data.local.LocalProfileStore
+import com.athaura.app.data.local.Persistence
 import com.athaura.app.data.local.LocalTrackingStore
 import com.athaura.app.domain.model.DailyTracking
 import com.google.firebase.FirebaseApp
@@ -30,6 +31,8 @@ data class CloudState(
     val signedInEmail: String? = null,
     val busy: Boolean = false,
     val lastSyncMillis: Long? = null,
+    /** When the last push or restore failed, so the phone can say so without a dialog. */
+    val lastFailureMillis: Long? = null,
     val error: String? = null
 )
 
@@ -52,9 +55,31 @@ object CloudSync {
     private val uploadMutex = Mutex()
     private var autoSyncJob: Job? = null
 
+    /** Application context for the two timestamps the privacy card shows; set on startup. */
+    private var appContext: Context? = null
+
     /** False when the build has no google-services.json, so the UI can stay out of the way. */
     fun isConfigured(context: Context): Boolean =
         runCatching { FirebaseApp.getApps(context).isNotEmpty() }.getOrDefault(false)
+
+    /**
+     * The last success and failure live on disk: without them every cold start claimed "nothing has
+     * been copied yet", which is exactly the wrong thing to tell someone relying on a backup.
+     */
+    private suspend fun loadHistory() {
+        val ctx = appContext ?: return
+        val (lastSync, lastFailure) = Persistence.cloudTimestamps(ctx)
+        _state.value = _state.value.copy(
+            lastSyncMillis = lastSync,
+            lastFailureMillis = lastFailure
+        )
+    }
+
+    private suspend fun rememberTimestamps() {
+        val ctx = appContext ?: return
+        val state = _state.value
+        Persistence.saveCloudTimestamps(ctx, state.lastSyncMillis, state.lastFailureMillis)
+    }
 
     /** True while a Google account is carrying a copy of this phone's entries. */
     fun backupActive(): Boolean = _state.value.signedInEmail != null
@@ -71,8 +96,10 @@ object CloudSync {
     @OptIn(FlowPreview::class)
     fun startAutoSync(context: Context, scope: CoroutineScope) {
         if (!isConfigured(context) || autoSyncJob != null) return
+        appContext = context.applicationContext
         refreshSignedIn()
         autoSyncJob = scope.launch {
+            loadHistory()
             combine(
                 LocalTrackingStore.entries,
                 LocalProfileStore.profile,
@@ -81,7 +108,12 @@ object CloudSync {
                 .drop(1) // the first emission is just what hydration loaded
                 .debounce(1_500)
                 .collect {
-                    if (_state.value.signedInEmail != null) upload(automatic = true)
+                    // firstSyncAfterSignIn already pushed just now; a second identical write
+                    // within a few seconds is pure waste.
+                    val sinceLastSync = System.currentTimeMillis() - (_state.value.lastSyncMillis ?: 0L)
+                    if (_state.value.signedInEmail != null && sinceLastSync > 3_000) {
+                        upload(automatic = true)
+                    }
                 }
         }
     }
@@ -149,17 +181,25 @@ object CloudSync {
         return result.fold(
             onSuccess = {
                 Log.i(TAG, "pushed ${LocalTrackingStore.entries.value.size} entries to the cloud")
-                _state.value = _state.value.copy(busy = false, lastSyncMillis = System.currentTimeMillis())
+                _state.value = _state.value.copy(
+                    busy = false,
+                    lastSyncMillis = System.currentTimeMillis(),
+                    lastFailureMillis = null,
+                    error = null
+                )
+                rememberTimestamps()
                 null
             },
             onFailure = { error ->
                 Log.e(TAG, "upload failed", error)
-                // A background push must not paint an error banner the user did not ask for.
+                val shown = friendly(error)
                 _state.value = _state.value.copy(
                     busy = false,
-                    error = if (automatic) _state.value.error else friendly(error)
+                    lastFailureMillis = System.currentTimeMillis(),
+                    error = shown
                 )
-                if (automatic) null else _state.value.error
+                rememberTimestamps()
+                if (automatic) null else shown
             }
         )
     }
@@ -171,6 +211,7 @@ object CloudSync {
      */
     suspend fun firstSyncAfterSignIn(context: Context) {
         if (!isConfigured(context)) return
+        appContext = context.applicationContext
         val user = currentUser() ?: return
         if (!sameAccountAsPhone(user)) return
         val localCount = LocalTrackingStore.entries.value.size
@@ -252,12 +293,23 @@ object CloudSync {
         return result.fold(
             onSuccess = { restored ->
                 Log.i(TAG, "pulled $restored entries from the cloud")
-                _state.value = _state.value.copy(busy = false, lastSyncMillis = System.currentTimeMillis())
+                _state.value = _state.value.copy(
+                    busy = false,
+                    lastSyncMillis = System.currentTimeMillis(),
+                    lastFailureMillis = null,
+                    error = null
+                )
+                rememberTimestamps()
                 null
             },
             onFailure = { error ->
                 Log.e(TAG, "restore failed", error)
-                _state.value = _state.value.copy(busy = false, error = friendly(error))
+                val shown = friendly(error)
+                _state.value = _state.value.copy(
+                    busy = false,
+                    lastFailureMillis = System.currentTimeMillis(),
+                    error = shown
+                )
                 _state.value.error
             }
         )

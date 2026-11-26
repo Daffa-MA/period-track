@@ -53,6 +53,7 @@ import com.athaura.app.ui.theme.Palette
 import com.athaura.app.R
 import com.athaura.app.core.components.AnimatedAthauraCard
 import com.athaura.app.core.components.AthauraCard
+import com.athaura.app.core.components.AthauraDatePickerDialog
 import com.athaura.app.core.components.SectionHeader
 import com.athaura.app.core.ui.AppSnackbar
 import com.athaura.app.data.local.LocalTrackingStore
@@ -228,6 +229,7 @@ fun ProfileScreen(
             ProfileHeader(
                 name = uiState.name,
                 daysLogged = uiState.daysLogged,
+                trackingSince = uiState.trackingSince?.format(DateTimeFormatter.ofPattern("MMM d")),
                 avatarPath = uiState.avatarPath,
                 onEditName = { showRenameDialog = true },
                 onPickPhoto = {
@@ -235,15 +237,6 @@ fun ProfileScreen(
                         PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
                     )
                 }
-            )
-        }
-
-        item { SectionHeader("Your data") }
-
-        item {
-            ProfileInfoCard(
-                daysLogged = uiState.daysLogged,
-                trackingSince = uiState.trackingSince?.format(DateTimeFormatter.ofPattern("MMM d, yyyy"))
             )
         }
 
@@ -259,25 +252,18 @@ fun ProfileScreen(
             )
         }
 
-        item { SectionHeader("Accounts on this phone") }
-
-        item {
-            AccountsCard(
-                accounts = uiState.accounts,
-                activeEmail = session?.email,
-                onSwitch = { showSwitchDialog = it },
-                onAdd = { viewModel.logout() }
-            )
-        }
-
         item { SectionHeader("Account") }
 
         item {
-            AccountCard(
-                email = session?.email ?: "",
+            // One card: the active account, the others to switch to, then the actions.
+            AccountSectionCard(
+                accounts = uiState.accounts,
+                activeEmail = session?.email,
                 hasPhoto = uiState.avatarPath != null,
                 onChangePassword = { showPasswordDialog = true },
                 onRemovePhoto = { viewModel.removeAvatar() },
+                onSwitch = { showSwitchDialog = it },
+                onAdd = { viewModel.logout() },
                 onLogout = { viewModel.logout() }
             )
         }
@@ -299,14 +285,14 @@ fun ProfileScreen(
 
         item { HelpCard(onOpenEducation = onOpenEducation) }
 
+        // FAQ + version belong with help: an "About" section of its own was one more heading to
+        // scroll past for two lines of information.
+        item { AboutCard(version = appVersion()) }
+
         item { SectionHeader("Privacy") }
 
         item { PrivacyCard() }
 
-
-        item { SectionHeader("About") }
-
-        item { AboutCard(version = appVersion()) }
 
         item { SectionHeader("Data") }
 
@@ -335,6 +321,7 @@ fun ProfileScreen(
 private fun ProfileHeader(
     name: String,
     daysLogged: Int,
+    trackingSince: String?,
     avatarPath: String?,
     onEditName: () -> Unit,
     onPickPhoto: () -> Unit
@@ -359,10 +346,11 @@ private fun ProfileHeader(
                     color = Palette.ink()
                 )
                 Text(
-                    text = if (daysLogged == 0) {
-                        "No entries yet"
-                    } else {
-                        "$daysLogged ${if (daysLogged == 1) "day" else "days"} logged on this device"
+                    text = when {
+                        daysLogged == 0 -> "No entries yet"
+                        trackingSince != null ->
+                            "$daysLogged ${if (daysLogged == 1) "day" else "days"} logged · since $trackingSince"
+                        else -> "$daysLogged ${if (daysLogged == 1) "day" else "days"} logged"
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = Palette.inkMuted()
@@ -537,58 +525,6 @@ private fun appVersion(): String {
     }
 }
 
-@Composable
-private fun AccountCard(
-    email: String,
-    hasPhoto: Boolean,
-    onChangePassword: () -> Unit,
-    onRemovePhoto: () -> Unit,
-    onLogout: () -> Unit
-) {
-    AnimatedAthauraCard(delayMs = 250) {
-        Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = "Signed in",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                    Text(
-                        text = email.ifBlank { "Local account" },
-                        style = MaterialTheme.typography.bodySmall,
-                        color = Palette.inkMuted()
-                    )
-                }
-                Row(
-                    modifier = Modifier
-                        .clip(RoundedCornerShape(10.dp))
-                        .clickable(onClickLabel = "Log out", onClick = onLogout)
-                        .padding(horizontal = 10.dp, vertical = 8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = "Log out",
-                        style = MaterialTheme.typography.labelLarge,
-                        color = Palette.roseInk()
-                    )
-                }
-            }
-
-            androidx.compose.material3.HorizontalDivider(color = Palette.hairline())
-
-            AccountActionRow(label = "Change password", onClick = onChangePassword)
-
-            if (hasPhoto) {
-                AccountActionRow(label = "Remove photo", onClick = onRemovePhoto)
-            }
-        }
-    }
-}
 
 @Composable
 private fun PreferencesCard(
@@ -865,53 +801,17 @@ private fun InfoItem(label: String, value: String) {
 
 private val ProfileDate = DateTimeFormatter.ofPattern("d MMM yyyy")
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun LastPeriodDialog(
     initial: LocalDate?,
     onDismiss: () -> Unit,
     onConfirm: (LocalDate) -> Unit
 ) {
-    val today = LocalDate.now()
-    val state = rememberDatePickerState(
-        initialSelectedDateMillis = (initial ?: today)
-            .atStartOfDay(java.time.ZoneOffset.UTC)
-            .toInstant()
-            .toEpochMilli(),
-        selectableDates = object : SelectableDates {
-            // A future start date would make the cycle maths lie, so it is not selectable.
-            override fun isSelectableDate(utcTimeMillis: Long): Boolean =
-                utcTimeMillis <= today.atStartOfDay(java.time.ZoneOffset.UTC).toInstant().toEpochMilli()
-        }
+    AthauraDatePickerDialog(
+        title = "First day of your last period",
+        helper = "Future days are disabled, so predictions cannot run ahead.",
+        initial = initial,
+        onDismiss = onDismiss,
+        onPick = onConfirm
     )
-
-    DatePickerDialog(
-        onDismissRequest = onDismiss,
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    val millis = state.selectedDateMillis
-                    if (millis != null) {
-                        onConfirm(LocalDate.ofEpochDay(millis / 86_400_000L))
-                    } else {
-                        onDismiss()
-                    }
-                }
-            ) { Text("Save") }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text("Cancel") }
-        }
-    ) {
-        DatePicker(
-            state = state,
-            title = {
-                Text(
-                    text = "First day of your last period",
-                    style = MaterialTheme.typography.titleMedium,
-                    modifier = Modifier.padding(start = 24.dp, end = 12.dp, top = 16.dp)
-                )
-            }
-        )
-    }
 }

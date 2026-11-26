@@ -22,6 +22,11 @@ class MainActivity : ComponentActivity() {
         runBlocking {
             // Session first: the on-disk data is scoped per account, so we need the email.
             val email = LocalAuthRepository.restore(applicationContext)
+            // Key names used to spell the email out; move every account, not only this one.
+            Persistence.migrateAllKeyNames(
+                applicationContext,
+                LocalAuthRepository.accounts().map { it.email }
+            )
             Persistence.hydrate(applicationContext, email)
             ReminderPrefs.load(applicationContext)
         }

@@ -183,16 +183,12 @@ class DailyLogReminderWorker(
         return Result.success()
     }
 
-    private suspend fun loggedToday(context: Context): Boolean {
-        val prefs = runCatching { context.athauraDataStore.data.first() }.getOrNull() ?: return false
-        val email = prefs[androidx.datastore.preferences.core.stringPreferencesKey("account_email")]
-        val logs = if (email != null) {
-            prefs[androidx.datastore.preferences.core.stringPreferencesKey("daily_logs_json:$email")]
-        } else {
-            null
-        }
-        return Persistence.decodeLogs(logs).containsKey(LocalDate.now())
-    }
+    private suspend fun loggedToday(context: Context): Boolean =
+        Persistence.hasEntryOn(
+            context = context,
+            email = com.athaura.app.data.auth.LocalAuthRepository.session.value?.email,
+            date = LocalDate.now()
+        )
 }
 
 /** Fires on the day that is [ReminderSettings.periodDaysBefore] days before the estimate. */

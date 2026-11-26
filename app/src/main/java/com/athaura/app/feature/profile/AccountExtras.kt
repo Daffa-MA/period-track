@@ -23,6 +23,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,6 +41,7 @@ import com.athaura.app.R
 import com.athaura.app.core.components.AthauraCard
 import com.athaura.app.core.components.SecondaryButton
 import com.athaura.app.ui.theme.Palette
+import com.athaura.app.ui.theme.Radius
 import com.athaura.app.ui.theme.Spacing
 
 @Composable
@@ -134,6 +136,7 @@ fun PrivacyCard() {
                 style = MaterialTheme.typography.bodySmall,
                 color = Palette.inkMuted()
             )
+            CloudCopyStatusLine()
             Text(
                 text = "A phone backup can include app data if Android backup is enabled for this device.",
                 style = MaterialTheme.typography.bodySmall,
@@ -247,7 +250,12 @@ private fun FaqRow(question: String, answer: String, expanded: Boolean, onToggle
 
 /** Row used in the account card: label, optional trailing hint, min 48dp high. */
 @Composable
-fun AccountActionRow(label: String, hint: String? = null, onClick: () -> Unit) {
+fun AccountActionRow(
+    label: String,
+    hint: String? = null,
+    onClick: () -> Unit,
+    danger: Boolean = false
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -258,7 +266,8 @@ fun AccountActionRow(label: String, hint: String? = null, onClick: () -> Unit) {
         Text(
             text = label,
             style = MaterialTheme.typography.bodyMedium,
-            color = Palette.ink()
+            color = if (danger) Palette.roseInk() else Palette.ink(),
+            fontWeight = if (danger) FontWeight.SemiBold else FontWeight.Normal
         )
         Spacer(modifier = Modifier.weight(1f))
         if (hint != null) {
@@ -310,73 +319,178 @@ fun RemovePhotoRow(onRemove: () -> Unit) {
  * Every account that lives on this phone. Switching opens that account's own entries; the
  * password is not asked again because the device itself is the boundary.
  */
+/**
+ * One card for the phone's accounts and the actions on them.
+ *
+ * The screen used to have two sections — "Accounts on this phone" and "Account" — that showed the
+ * same signed-in email twice and offered "Log out" in one place and "Add another account (signs you
+ * out first)" in the other. Google's own switcher, and the common pattern in Netflix/Instagram/
+ * Slack settings, is a single list: the active account first, the others to switch to, then the
+ * actions. That is what this is.
+ */
 @Composable
-fun AccountsCard(
+fun AccountSectionCard(
     accounts: List<com.athaura.app.data.auth.AuthUser>,
     activeEmail: String?,
+    hasPhoto: Boolean,
+    onChangePassword: () -> Unit,
+    onRemovePhoto: () -> Unit,
     onSwitch: (String) -> Unit,
-    onAdd: () -> Unit
+    onAdd: () -> Unit,
+    onLogout: () -> Unit
 ) {
+    val active = accounts.firstOrNull { it.email.equals(activeEmail, true) }
+    val others = accounts.filterNot { it.email.equals(activeEmail, true) }
+
     AthauraCard {
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-            accounts.forEach { account ->
-                val isActive = account.email.equals(activeEmail, ignoreCase = true)
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
-                        .clickable(
-                            enabled = !isActive,
-                            onClickLabel = if (isActive) "Current account" else "Switch to ${account.name}"
-                        ) { onSwitch(account.email) }
-                        .padding(vertical = Spacing.sm),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Box(
-                        modifier = Modifier
-                            .size(34.dp)
-                            .background(
-                                if (isActive) Palette.roseFaint() else Palette.surfaceLavender(),
-                                CircleShape
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = account.name.take(1).uppercase(),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = if (isActive) Palette.roseInk() else Palette.lavenderInk()
-                        )
-                    }
-                    Spacer(modifier = Modifier.width(Spacing.sm))
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = account.name,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = Palette.ink(),
-                            fontWeight = FontWeight.Medium
-                        )
-                        Text(
-                            text = account.email,
-                            style = MaterialTheme.typography.bodySmall,
-                            color = Palette.inkMuted()
-                        )
-                    }
-                    Text(
-                        text = if (isActive) "Signed in" else "Switch",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = if (isActive) Palette.inkMuted() else Palette.roseInk(),
-                        fontWeight = FontWeight.SemiBold
-                    )
-                }
+            active?.let { account ->
+                AccountRow(
+                    account = account,
+                    isActive = true,
+                    trailing = "Current",
+                    onClick = null
+                )
             }
 
-            HorizontalDivider(color = Palette.hairline())
+            others.forEach { account ->
+                AccountRow(
+                    account = account,
+                    isActive = false,
+                    trailing = "Switch",
+                    onClick = { onSwitch(account.email) }
+                )
+            }
 
-            AccountActionRow(
-                label = "Add another account",
-                hint = "signs you out first",
-                onClick = onAdd
+            HorizontalDivider(color = Palette.hairline(), modifier = Modifier.padding(vertical = Spacing.xs))
+
+            AccountActionRow(label = "Add another account", hint = "signs you out first", onClick = onAdd)
+            AccountActionRow(label = "Change password", onClick = onChangePassword)
+            if (hasPhoto) {
+                AccountActionRow(label = "Remove photo", onClick = onRemovePhoto)
+            }
+            AccountActionRow(label = "Log out", onClick = onLogout, danger = true)
+        }
+    }
+}
+
+@Composable
+private fun AccountRow(
+    account: com.athaura.app.data.auth.AuthUser,
+    isActive: Boolean,
+    trailing: String,
+    onClick: (() -> Unit)?
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .then(
+                if (onClick != null) {
+                    Modifier.clickable(onClickLabel = "Switch to ${account.name}", onClick = onClick)
+                } else {
+                    Modifier
+                }
+            )
+            .padding(vertical = Spacing.sm),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(
+            modifier = Modifier
+                .size(34.dp)
+                .background(
+                    if (isActive) Palette.roseFaint() else Palette.surfaceLavender(),
+                    CircleShape
+                ),
+            contentAlignment = Alignment.Center
+        ) {
+            Text(
+                text = account.name.take(1).uppercase(),
+                style = MaterialTheme.typography.labelLarge,
+                color = if (isActive) Palette.roseInk() else Palette.lavenderInk()
+            )
+        }
+        Spacer(modifier = Modifier.width(Spacing.sm))
+        Column(modifier = Modifier.weight(1f)) {
+            Text(
+                text = account.name,
+                style = MaterialTheme.typography.bodyMedium,
+                color = Palette.ink(),
+                fontWeight = if (isActive) FontWeight.SemiBold else FontWeight.Medium
+            )
+            Text(
+                text = account.email,
+                style = MaterialTheme.typography.bodySmall,
+                color = Palette.inkMuted()
+            )
+        }
+        if (isActive) {
+            Box(
+                modifier = Modifier
+                    .clip(RoundedCornerShape(Radius.pill))
+                    .background(Palette.roseFaint())
+                    .padding(horizontal = Spacing.sm, vertical = 3.dp)
+            ) {
+                Text(
+                    text = trailing,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Palette.roseInk(),
+                    fontWeight = FontWeight.SemiBold
+                )
+            }
+        } else {
+            Text(
+                text = trailing,
+                style = MaterialTheme.typography.labelMedium,
+                color = Palette.roseInk(),
+                fontWeight = FontWeight.SemiBold
             )
         }
     }
+}
+
+/**
+ * One honest line about the cloud copy. With no screen of its own, a silent failure would leave
+ * the user believing their entries are safe in the cloud when they are not.
+ */
+@Composable
+private fun CloudCopyStatusLine() {
+    if (!com.athaura.app.data.cloud.CloudSync.isConfigured(
+            androidx.compose.ui.platform.LocalContext.current
+        )
+    ) {
+        return
+    }
+    val cloud by com.athaura.app.data.cloud.CloudSync.state.collectAsState()
+    val session by com.athaura.app.data.auth.LocalAuthRepository.session.collectAsState()
+    val phoneEmail = session?.email
+
+    fun when_(millis: Long?): String {
+        if (millis == null) return ""
+        val age = System.currentTimeMillis() - millis
+        // "0 minutes ago" reads like a bug; under a minute the honest phrase is "just now".
+        if (age < 60_000) return "just now"
+        return android.text.format.DateUtils.getRelativeTimeSpanString(
+            millis,
+            System.currentTimeMillis(),
+            android.text.format.DateUtils.MINUTE_IN_MILLIS
+        ).toString()
+    }
+
+    val text = when {
+        cloud.signedInEmail == null ->
+            "Cloud copy is off. Your entries live on this phone only."
+        phoneEmail != null && !cloud.signedInEmail.equals(phoneEmail, true) ->
+            "Cloud copy paused: signed in as ${cloud.signedInEmail}, but ${phoneEmail} is open on this phone."
+        cloud.lastFailureMillis != null &&
+            (cloud.lastSyncMillis == null || cloud.lastFailureMillis!! > cloud.lastSyncMillis!!) ->
+            "Last backup attempt failed ${when_(cloud.lastFailureMillis)}. Your entries are safe on this phone."
+        cloud.lastSyncMillis != null -> "Last backed up ${when_(cloud.lastSyncMillis)}."
+        else -> "Cloud copy is on. Nothing has been copied yet."
+    }
+    Text(
+        text = text,
+        style = MaterialTheme.typography.bodySmall,
+        color = if (cloud.lastFailureMillis != null) Palette.roseInk() else Palette.inkMuted()
+    )
 }

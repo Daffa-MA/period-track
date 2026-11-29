@@ -37,6 +37,8 @@ android {
         }
     }
     compileOptions {
+        // java.time is API 26+; desugaring keeps Android 7.x (minSdk 24) from crashing on it.
+        isCoreLibraryDesugaringEnabled = true
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
@@ -76,6 +78,7 @@ dependencies {
 
     // Reminders
     implementation(libs.androidx.work.runtime.ktx)
+    implementation(libs.androidx.billing.ktx)
 
     // Optional cloud backup (Firebase)
     implementation(platform(libs.firebase.bom))
@@ -96,6 +99,9 @@ dependencies {
     androidTestImplementation(platform(libs.androidx.compose.bom))
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     androidTestImplementation(libs.mockk.android)
+    androidTestImplementation(libs.androidx.work.testing)
+
+    coreLibraryDesugaring(libs.desugar.jdk.libs)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 }

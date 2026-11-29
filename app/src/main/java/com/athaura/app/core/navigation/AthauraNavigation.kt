@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.imePadding
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavHostController
@@ -20,6 +21,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import kotlinx.coroutines.launch
 import com.athaura.app.core.animation.Motion
 import com.athaura.app.core.ui.AppSnackbar
 import com.athaura.app.feature.calendar.CalendarScreen
@@ -31,16 +33,27 @@ import com.athaura.app.feature.profile.ProfileScreen
 import com.athaura.app.feature.tracking.DailyTrackingScreen
 
 @Composable
-fun AthauraNavigation() {
+fun AthauraNavigation(openLogOnStart: Boolean = false, onLogOpened: () -> Unit = {}) {
     val navController = rememberNavController()
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route
+
+    // A tapped reminder lands on the Log screen, then the request is cleared so a later
+    // recomposition does not jump there again.
+    androidx.compose.runtime.LaunchedEffect(openLogOnStart) {
+        if (openLogOnStart) {
+            navController.openLog()
+            onLogOpened()
+        }
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         snackbarHost = { SnackbarHost(AppSnackbar.hostState) },
         bottomBar = {
-            AthauraBottomNavigation(
+            // A checkout screen is a decision, not a place to browse: the tab bar would sit on top
+            // of the plans and invite tapping away mid-decision.
+            if (currentRoute != Screen.Plus.route) AthauraBottomNavigation(
                 currentRoute = currentRoute ?: Screen.Home.route,
                 onNavigate = { route ->
                     if (route == Screen.DailyTracking.baseRoute) {
@@ -115,9 +128,42 @@ fun AthauraNavigation() {
                 )
             }
 
+            composable(Screen.Plus.route) {
+                val context = androidx.compose.ui.platform.LocalContext.current
+                val activity = androidx.activity.compose.LocalActivity.current
+                val scope = androidx.compose.runtime.rememberCoroutineScope()
+                val plusState by com.athaura.app.data.plus.PlusEntitlement.state
+                    .collectAsState()
+                val billingState by com.athaura.app.data.billing.BillingRepository.state
+                    .collectAsState()
+                com.athaura.app.feature.plus.PlusScreen(
+                    isPlus = plusState.isValid(System.currentTimeMillis()),
+                    billingState = billingState,
+                    onBack = { navController.popOnceFrom(Screen.Plus.route) },
+                    onSubscribe = { plan ->
+                        scope.launch {
+                            val target = activity ?: return@launch
+                            com.athaura.app.data.billing.BillingRepository
+                                .subscribe(target, plan)
+                                .onFailure { error ->
+                                    com.athaura.app.core.ui.AppSnackbar.hostState.showSnackbar(
+                                        error.message ?: "Play could not start the purchase."
+                                    )
+                                }
+                        }
+                    },
+                    onRestore = {
+                        scope.launch {
+                            com.athaura.app.data.billing.BillingRepository.restore(context)
+                        }
+                    }
+                )
+            }
+
             composable(Screen.Insights.route) {
                 InsightsScreen(
                     onOpenLog = { navController.navigate(Screen.DailyTracking.baseRoute) },
+                    onOpenPlus = { navController.navigate(Screen.Plus.route) { launchSingleTop = true } },
                     onOpenEducation = { navController.navigate(Screen.Education.route) }
                 )
             }

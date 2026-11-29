@@ -588,4 +588,4 @@ private fun InfoRow(icon: Int, title: String, body: String) {
 }
 
 private fun Modifier.clickableRow(onClick: () -> Unit): Modifier =
-    this.then(clickable(onClick = onClick))
+    clickable(onClick = onClick)

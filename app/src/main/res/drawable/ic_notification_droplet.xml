@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Notification small icons are masked to their alpha channel: the app's normal droplet icon is a
+  1.5dp outline with a transparent fill, which rendered as nothing and made Android fall back to
+  its stock placeholder. This one is a solid silhouette.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M12,2C12,2 4,9.6 4,14A8,8 0 0,0 20,14C20,9.6 12,2 12,2Z"
+        android:fillColor="#FFFFFFFF" />
+</vector>

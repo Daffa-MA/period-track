@@ -237,6 +237,18 @@ object Persistence {
         }
     }
 
+    /**
+     * Loads the active account's profile into memory from a background worker, where no Activity
+     * has run. Without this a reminder would compute its copy from an empty profile.
+     */
+    suspend fun hydrateActiveAccount(context: Context) {
+        if (activeAccount.value != null) return
+        val prefs = runCatching { context.athauraDataStore.data.first() }.getOrNull() ?: return
+        val email = PrefCrypto.decrypt(prefs[stringPreferencesKey("active_account_email")])
+            ?: return
+        hydrate(context, email)
+    }
+
     /** Last successful / failed cloud exchange, device-wide, so it survives a cold start. */
     suspend fun cloudTimestamps(context: Context): Pair<Long?, Long?> {
         val prefs = runCatching { context.athauraDataStore.data.first() }.getOrNull()

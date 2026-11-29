@@ -93,7 +93,7 @@ fun ProfileScreen(
     // animations, leaving blank sections where the animated cards should be.
     val switchedTo = uiState.switchedTo
     if (switchedTo != null) {
-        val activity = androidx.compose.ui.platform.LocalContext.current as? android.app.Activity
+        val activity = androidx.activity.compose.LocalActivity.current
         androidx.compose.runtime.LaunchedEffect(switchedTo) {
             viewModel.onSwitchHandled()
             activity?.recreate()

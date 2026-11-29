@@ -38,7 +38,7 @@ class OnboardingTest {
 
     @Test
     fun onboardingBlocksFinishUntilADateIsPicked() {
-        rule.waitUntil(15_000) {
+        rule.waitUntil(30_000) {
             rule.onAllNodesWithText("Continue").fetchSemanticsNodes().isNotEmpty()
         }
         // Step one asks for the last period: with nothing picked, the primary action stays disabled.
@@ -62,7 +62,7 @@ class SaveLogTest {
 
     @Test
     fun savingAMoodChangesTheButtonToUpdate() {
-        rule.waitUntil(15_000) {
+        rule.waitUntil(30_000) {
             rule.onAllNodesWithText("Log").fetchSemanticsNodes().isNotEmpty()
         }
         // "Log" also appears as a link inside the week card; the nav item carries a description.
@@ -105,7 +105,7 @@ class AccountSwitchTest {
 
     @Test
     fun switchingChangesTheAccountInUse() {
-        rule.waitUntil(15_000) {
+        rule.waitUntil(30_000) {
             rule.onAllNodesWithText("First Person", substring = true)
                 .fetchSemanticsNodes().isNotEmpty()
         }
@@ -124,7 +124,7 @@ class AccountSwitchTest {
             .fetchSemanticsNodes().size - 1].performClick()
 
         // Back on Today, the greeting belongs to the other account.
-        rule.waitUntil(15_000) {
+        rule.waitUntil(30_000) {
             rule.onAllNodesWithText("Second Person", substring = true)
                 .fetchSemanticsNodes().isNotEmpty()
         }

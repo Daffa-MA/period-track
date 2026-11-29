@@ -35,6 +35,7 @@ import com.athaura.app.core.animation.Motion
 import com.athaura.app.core.components.AthauraCard
 import com.athaura.app.core.components.Eyebrow
 import com.athaura.app.core.components.PrimaryButton
+import com.athaura.app.core.components.SecondaryButton
 import com.athaura.app.core.components.SectionHeader
 import com.athaura.app.ui.theme.Butter
 import com.athaura.app.ui.theme.CardBorder
@@ -55,6 +56,7 @@ import com.athaura.app.ui.theme.SurfacePink
 fun InsightsScreen(
     viewModel: InsightsViewModel = viewModel(),
     onOpenLog: () -> Unit = {},
+    onOpenPlus: () -> Unit = {},
     onOpenEducation: () -> Unit = {}
 ) {
     val uiState by viewModel.uiState.collectAsState()
@@ -91,6 +93,29 @@ fun InsightsScreen(
         } else {
             item {
                 StatGrid(uiState = uiState)
+            }
+
+            if (!uiState.isPlus) {
+                item {
+                    LockedPlusCard(
+                        prediction = uiState.prediction,
+                        onOpenPlus = onOpenPlus
+                    )
+                }
+            } else {
+                uiState.prediction?.let { prediction ->
+                    item { PredictionCard(prediction = prediction) }
+                }
+
+                item { SectionHeader("Your patterns") }
+                item {
+                    PatternsSection(
+                        patterns = uiState.patterns,
+                        pmsWindow = uiState.pmsWindow,
+                        trends = uiState.trends,
+                        cyclesKnown = uiState.cyclesKnown
+                    )
+                }
             }
 
             item { SectionHeader("Patterns") }
@@ -227,6 +252,242 @@ private fun EmptyInsightsCard(onOpenLog: () -> Unit) {
                     )
                 }
             )
+        }
+    }
+}
+
+/**
+ * What a free user sees instead of the analysis. No blurred numbers and no fake values: it says what
+ * is behind the lock, how much history is ready, and what Plus costs.
+ */
+@Composable
+private fun LockedPlusCard(
+    prediction: com.athaura.app.domain.insights.CyclePrediction?,
+    onOpenPlus: () -> Unit
+) {
+    AthauraCard {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Analysis with Plus",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = Palette.ink()
+                )
+                Text(
+                    text = "Rp 19.000 / month",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Palette.roseInk()
+                )
+            }
+            Text(
+                text = "Cycle length as a range, symptoms that repeat in the same phase, and your " +
+                    "own pre-period window — with the counts behind each one.",
+                style = MaterialTheme.typography.bodySmall,
+                color = Palette.inkMuted()
+            )
+            Text(
+                text = when (val used = prediction?.cyclesUsed ?: 0) {
+                    0 -> "You have no completed cycles yet. Logging two periods is what starts this."
+                    1 -> "You have 1 completed cycle ready. Three make the patterns reliable."
+                    else -> "You already have $used completed cycles — the analysis is ready to show."
+                },
+                style = MaterialTheme.typography.labelSmall,
+                color = Palette.inkSoft()
+            )
+            SecondaryButton(
+                text = "See what Plus adds",
+                onClick = onOpenPlus,
+                modifier = Modifier.fillMaxWidth()
+            )
+            Text(
+                text = "Your entries, calendar, reminders and CSV export stay free.",
+                style = MaterialTheme.typography.labelSmall,
+                color = Palette.inkSoft()
+            )
+        }
+    }
+}
+
+/**
+ * The estimate the app would use, shown with its spread and how much history it came from.
+ * A single number would read as certainty, which a prediction never is.
+ */
+@Composable
+private fun PredictionCard(prediction: com.athaura.app.domain.insights.CyclePrediction) {
+    val (confidenceLabel, confidenceColor) = when (prediction.confidence) {
+        com.athaura.app.domain.insights.Confidence.High -> "high confidence" to Palette.sageInk()
+        com.athaura.app.domain.insights.Confidence.Medium -> "medium confidence" to Palette.roseInk()
+        com.athaura.app.domain.insights.Confidence.Low -> "low confidence" to Palette.inkMuted()
+    }
+    val sourceNote = when (prediction.source) {
+        com.athaura.app.domain.insights.PredictionSource.Adaptive ->
+            "Weighted towards your most recent cycles."
+        com.athaura.app.domain.insights.PredictionSource.SimpleAverage ->
+            "A plain average of your cycles — it predicted your recent cycles better."
+        com.athaura.app.domain.insights.PredictionSource.Profile ->
+            "Not enough completed cycles yet, so this is the length you set."
+    }
+
+    AthauraCard {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    text = "Next cycle length",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = Palette.ink()
+                )
+                Text(
+                    text = confidenceLabel,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = confidenceColor
+                )
+            }
+
+            if (prediction.rangeLow == prediction.rangeHigh) {
+                Text(
+                    text = "${prediction.lengthDays} days",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = Palette.roseInk()
+                )
+            } else {
+                Text(
+                    text = "${prediction.rangeLow}–${prediction.rangeHigh} days",
+                    style = MaterialTheme.typography.headlineSmall,
+                    color = Palette.roseInk()
+                )
+                Text(
+                    text = "Most likely ${prediction.lengthDays} days.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Palette.inkMuted()
+                )
+            }
+
+            Text(
+                text = sourceNote,
+                style = MaterialTheme.typography.bodySmall,
+                color = Palette.inkMuted()
+            )
+
+            Text(
+                text = when (prediction.cyclesUsed) {
+                    0 -> "Log two full periods and this starts learning your rhythm."
+                    1 -> "From 1 completed cycle. Two more make it steadier."
+                    else -> "From ${prediction.cyclesUsed} completed ${if (prediction.cyclesUsed == 1) "cycle" else "cycles"}."
+                },
+                style = MaterialTheme.typography.labelSmall,
+                color = Palette.inkSoft()
+            )
+        }
+    }
+}
+
+/**
+ * Every line here states its own evidence. A pattern card that says only "you get cramps in the
+ * luteal phase" is a guess with a nice font; the counts are what make it checkable.
+ */
+@Composable
+private fun PatternsSection(
+    patterns: List<com.athaura.app.domain.insights.SymptomPattern>,
+    pmsWindow: com.athaura.app.domain.insights.PmsWindow?,
+    trends: List<com.athaura.app.domain.insights.CycleDayTrend>,
+    cyclesKnown: Int
+) {
+    if (patterns.isEmpty() && pmsWindow == null && trends.isEmpty()) {
+        AthauraCard {
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(
+                    text = "No pattern yet — and that is a real answer.",
+                    style = MaterialTheme.typography.titleSmall,
+                    color = Palette.ink()
+                )
+                Text(
+                    text = if (cyclesKnown < 3) {
+                        "Patterns need at least 3 completed cycles. You have $cyclesKnown so far."
+                    } else {
+                        "Your logged days do not separate into phases clearly enough to claim one. " +
+                            "Keep logging and this stays honest rather than guessing."
+                    },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Palette.inkMuted()
+                )
+            }
+        }
+        return
+    }
+
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        patterns.take(3).forEach { pattern ->
+            AthauraCard {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = "${pattern.symptom} in your ${pattern.phase.label.lowercase()} phase",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = Palette.ink()
+                    )
+                    Text(
+                        text = "${pattern.insideOccurrences} of ${pattern.insideDays} days in this phase, " +
+                            "against ${pattern.outsideOccurrences} of ${pattern.outsideDays} days elsewhere.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Palette.inkMuted()
+                    )
+                    Text(
+                        text = "Chance of this being coincidence: " +
+                            "${(pattern.pValue * 100).toInt()}%",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Palette.inkSoft()
+                    )
+                }
+            }
+        }
+
+        pmsWindow?.let { window ->
+            AthauraCard {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Text(
+                        text = window.symptom?.let { "$it builds up before your period" }
+                            ?: "Symptoms build up before your period",
+                        style = MaterialTheme.typography.titleSmall,
+                        color = Palette.ink()
+                    )
+                    Text(
+                        text = "Most common ${-window.fromOffset}–${-window.toOffset} days before, " +
+                            "across ${window.cyclesUsed} cycles.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Palette.inkMuted()
+                    )
+                }
+            }
+        }
+
+        trends.firstOrNull()?.let { trend ->
+            AthauraCard {
+                Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    val rising = trend.slopePerDay > 0
+                    Text(
+                        text = if (trend.metric == "energy") {
+                            if (rising) "Energy climbs through your cycle" else "Energy dips through your cycle"
+                        } else {
+                            if (rising) "Pain builds through your cycle" else "Pain eases through your cycle"
+                        },
+                        style = MaterialTheme.typography.titleSmall,
+                        color = Palette.ink()
+                    )
+                    Text(
+                        text = "From ${trend.daysUsed} logged days. Steady direction, " +
+                            "${(kotlin.math.abs(trend.correlation) * 100).toInt()}% consistent.",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = Palette.inkMuted()
+                    )
+                }
+            }
         }
     }
 }

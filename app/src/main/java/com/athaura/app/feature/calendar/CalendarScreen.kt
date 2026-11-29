@@ -289,9 +289,11 @@ private fun CalendarCard(
                     )
                 },
                 label = "calendarMonth"
-            ) { _ ->
-            Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                days.chunked(7).forEach { week ->
+            ) { animatedMonth ->
+                // Keyed on the animated month so entering and leaving content keep their own grid
+                // identity during the slide, instead of sharing one.
+                val gridDays = androidx.compose.runtime.remember(animatedMonth) { days }
+                gridDays.chunked(7).forEach { week ->
                     Row(modifier = Modifier.fillMaxWidth()) {
                         week.forEach { day ->
                             if (day.dayOfMonth > 0) {
@@ -309,7 +311,6 @@ private fun CalendarCard(
                         }
                     }
                 }
-            }
             }
 
             Box(

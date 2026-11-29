@@ -22,6 +22,10 @@ object TestSeed {
 
     /** Empties the phone: no accounts, no entries, no flags. */
     fun wipe() = runBlocking {
+        // Singletons: an entitlement or a fake billing gateway left behind by one test class must not
+        // decide what the next class sees.
+        runCatching { com.athaura.app.data.plus.PlusEntitlement.save(context, com.athaura.app.data.plus.PlusState()) }
+        runCatching { com.athaura.app.data.billing.BillingRepository.install(null) }
         runCatching { LocalAuthRepository.logout() }
         LocalAuthRepository.accounts().forEach { account ->
             runCatching { Persistence.purgeAccount(context, account.email) }
@@ -54,6 +58,22 @@ object TestSeed {
         }
         LocalAuthRepository.logout()
         Persistence.clearInMemory()
+        Unit
+    }
+
+    /**
+     * Puts a start date on the active account, the way onboarding would, then hydrates it into the
+     * in-memory profile so cycle maths right after this call sees it.
+     */
+    fun setBaseline(email: String, daysAgo: Int) = runBlocking {
+        val suffix = AccountKey.suffix(email)
+        val start = java.time.LocalDate.now().minusDays(daysAgo.toLong())
+        context.athauraDataStore.edit { prefs ->
+            prefs[androidx.datastore.preferences.core.longPreferencesKey(
+                "last_period_start_epoch_day:$suffix"
+            )] = start.toEpochDay()
+        }
+        Persistence.hydrate(context, email)
         Unit
     }
 

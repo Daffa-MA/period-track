@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
+import androidx.datastore.preferences.core.stringPreferencesKey
 import com.athaura.app.data.local.athauraDataStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -54,6 +55,7 @@ object ReminderPrefs {
         val periodEnabled = booleanPreferencesKey("reminder_period_enabled")
         val periodDaysBefore = intPreferencesKey("reminder_period_days_before")
         val discreet = booleanPreferencesKey("reminder_discreet")
+        val periodSentFor = stringPreferencesKey("reminder_period_sent")
     }
 
     suspend fun load(context: Context) {
@@ -68,6 +70,16 @@ object ReminderPrefs {
                 discreet = prefs[Keys.discreet] ?: true
             )
         )
+    }
+
+    /** The predicted period date already announced, so a cycle is never announced twice. */
+    suspend fun periodSentFor(context: Context): String? =
+        runCatching { context.athauraDataStore.data.first()[Keys.periodSentFor] }.getOrNull()
+
+    suspend fun markPeriodSent(context: Context, predicted: String) {
+        runCatching {
+            context.athauraDataStore.edit { it[Keys.periodSentFor] = predicted }
+        }
     }
 
     suspend fun save(context: Context, settings: ReminderSettings) {
@@ -102,13 +114,16 @@ object ReminderSchedule {
     fun shouldRemindDaily(enabled: Boolean, loggedToday: Boolean): Boolean = enabled && !loggedToday
 
     /**
-     * True while today is inside the reminder window that opens [daysBefore] days before the
-     * predicted period. The window stays open until the predicted day, so a reminder missed
-     * because the phone was off still arrives later instead of being dropped for that cycle.
+     * True on exactly two days: the one [daysBefore] days ahead of the predicted period, and the
+     * predicted day itself.
+     *
+     * An open window was tried first and it nagged: a user with a 2-day setting got the same
+     * "Period expected in 2 days" three mornings in a row. Two fixed days still give a heads-up
+     * before and a note on the day, and [ReminderPrefs.periodSentFor] stops them repeating.
      */
     fun shouldNotifyPeriod(today: LocalDate, predicted: LocalDate, daysBefore: Int): Boolean {
-        val openFrom = predicted.minusDays(daysBefore.toLong())
-        return !today.isBefore(openFrom) && today.isBefore(predicted)
+        val headsUp = predicted.minusDays(daysBefore.coerceAtLeast(0).toLong())
+        return today == headsUp || today == predicted
     }
 
     /** The date of the next predicted period, or null when nothing is predicted. */
@@ -123,7 +138,9 @@ object ReminderSchedule {
         // Keep stepping forward if several cycles were missed, but never guess beyond a year.
         var predicted = nextPeriod
         var guard = 0
-        while (!predicted.isAfter(today.plusDays(daysBefore.toLong() - 1)) && guard < 13) {
+        // Step forward only when the prediction is genuinely in the past. The old condition also
+        // skipped today, which made the "period is expected today" notice unreachable.
+        while (predicted.isBefore(today) && guard < 13) {
             predicted = predicted.plusDays(cycleLength.toLong())
             guard++
         }

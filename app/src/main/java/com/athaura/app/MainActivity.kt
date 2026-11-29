@@ -11,10 +11,22 @@ import com.athaura.app.data.local.Persistence
 import com.athaura.app.data.reminders.ReminderPrefs
 import com.athaura.app.data.reminders.ReminderScheduler
 import com.athaura.app.data.reminders.ReminderStore
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.runBlocking
 import com.athaura.app.ui.theme.AthauraTheme
 
 class MainActivity : ComponentActivity() {
+    /** Set when a reminder notification is tapped, true until the Log screen has been opened. */
+    private val openLogRequest = androidx.compose.runtime.mutableStateOf(false)
+
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent)
+        if (intent.getBooleanExtra(com.athaura.app.data.reminders.EXTRA_OPEN_LOG, false)) {
+            openLogRequest.value = true
+        }
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -29,14 +41,24 @@ class MainActivity : ComponentActivity() {
             )
             Persistence.hydrate(applicationContext, email)
             ReminderPrefs.load(applicationContext)
+            com.athaura.app.data.plus.PlusEntitlement.load(applicationContext)
         }
         // Re-apply on every cold start: the system can drop work after an update or a reboot.
         ReminderScheduler.apply(applicationContext, ReminderStore.settings.value)
         Persistence.startAutoSave(applicationContext, lifecycleScope)
+        // Prices and an existing subscription are re-read on every launch: Play stays the source of
+        // truth, so a refund or expiry drops back to free without a reinstall.
+        lifecycleScope.launch {
+            withTimeoutOrNull(9_000) {
+                com.athaura.app.data.billing.BillingRepository.refresh(applicationContext)
+            }
+        }
         CloudSync.startAutoSync(applicationContext, lifecycleScope)
+        openLogRequest.value =
+            intent?.getBooleanExtra(com.athaura.app.data.reminders.EXTRA_OPEN_LOG, false) == true
         setContent {
             AthauraTheme {
-                AthauraRoot()
+                AthauraRoot(openLogOnStart = openLogRequest)
             }
         }
     }

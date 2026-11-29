@@ -211,20 +211,10 @@ fun ReminderSettingsCard(hasCycleSetup: Boolean) {
                 onCheckedChange = { on -> persist(settings.copy(discreet = on)) }
             )
 
+            // Both reminders exist, so both can be sampled — otherwise the period one is a
+            // promise the user cannot check until the day arrives.
             Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .clickable(onClickLabel = "Send a test notification") {
-                        if (permissionMissing()) {
-                            permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
-                        } else {
-                            com.athaura.app.data.reminders.sendTestNotification(
-                                context,
-                                settings.discreet
-                            )
-                        }
-                    }
-                    .padding(vertical = Spacing.sm),
+                modifier = Modifier.fillMaxWidth(),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Icon(
@@ -235,11 +225,35 @@ fun ReminderSettingsCard(hasCycleSetup: Boolean) {
                 )
                 Spacer(modifier = Modifier.width(Spacing.sm))
                 Text(
-                    text = "Send a test notification",
+                    text = "Preview",
                     style = MaterialTheme.typography.bodyMedium,
                     color = Palette.ink(),
                     fontWeight = FontWeight.Medium
                 )
+                Spacer(modifier = Modifier.width(Spacing.md))
+                PreviewChip("Daily", onClickLabel = "Preview the daily reminder") {
+                    if (permissionMissing()) {
+                        permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    } else {
+                        com.athaura.app.data.reminders.sendTestNotification(
+                            context,
+                            settings.discreet,
+                            com.athaura.app.data.reminders.TestNotificationKind.DailyLog
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.width(Spacing.sm))
+                PreviewChip("Period", onClickLabel = "Preview the period reminder") {
+                    if (permissionMissing()) {
+                        permissionLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    } else {
+                        com.athaura.app.data.reminders.sendTestNotification(
+                            context,
+                            settings.discreet,
+                            com.athaura.app.data.reminders.TestNotificationKind.Period
+                        )
+                    }
+                }
             }
 
             if (!permissionGranted) {
@@ -271,6 +285,26 @@ fun ReminderSettingsCard(hasCycleSetup: Boolean) {
             dismissButton = {
                 TextButton(onClick = { showTimePicker = false }) { Text("Cancel") }
             }
+        )
+    }
+}
+
+/** Small pill for the two preview choices. */
+@Composable
+private fun PreviewChip(label: String, onClickLabel: String, onClick: () -> Unit) {
+    Box(
+        modifier = Modifier
+            .clip(RoundedCornerShape(50))
+            .background(Palette.roseFaint())
+            .clickable(onClickLabel = onClickLabel, onClick = onClick)
+            .padding(horizontal = Spacing.md, vertical = 6.dp),
+        contentAlignment = Alignment.Center
+    ) {
+        Text(
+            text = label,
+            style = MaterialTheme.typography.labelMedium,
+            color = Palette.roseInk(),
+            fontWeight = FontWeight.Medium
         )
     }
 }

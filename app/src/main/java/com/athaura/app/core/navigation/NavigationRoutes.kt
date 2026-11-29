@@ -7,6 +7,7 @@ sealed class Screen(val route: String) {
     object Insights : Screen("insights")
     object Profile : Screen("profile")
     object Education : Screen("education")
+    object Plus : Screen("plus")
     object Article : Screen("article/{articleId}") {
         fun route(articleId: String) = "article/$articleId"
     }

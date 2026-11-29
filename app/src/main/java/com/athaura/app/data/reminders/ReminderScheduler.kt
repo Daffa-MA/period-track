@@ -27,8 +27,11 @@ import java.time.LocalDateTime
 import java.util.concurrent.TimeUnit
 
 private const val CHANNEL_ID = "athaura_reminders"
-private const val DAILY_WORK = "athaura_daily_log_reminder"
-private const val PERIOD_WORK = "athaura_period_reminder"
+
+/** Read by MainActivity to land on the Log screen when a reminder is tapped. */
+const val EXTRA_OPEN_LOG = "com.athaura.app.extra.OPEN_LOG"
+internal const val DAILY_WORK = "athaura_daily_log_reminder"
+internal const val PERIOD_WORK = "athaura_period_reminder"
 
 /**
  * Scheduling entry point. Every call is idempotent: enabling, disabling and changing the time
@@ -36,9 +39,14 @@ private const val PERIOD_WORK = "athaura_period_reminder"
  */
 object ReminderScheduler {
 
-    fun apply(context: Context, settings: ReminderSettings) {
+    fun apply(
+        context: Context,
+        settings: ReminderSettings,
+        // A seam for tests: the permission itself cannot be revoked inside a running process
+        // without the system killing it, but this branch still needs coverage.
+        permissionsOk: Boolean = canNotify(context)
+    ) {
         val manager = WorkManager.getInstance(context.applicationContext)
-        val permissionsOk = canNotify(context)
 
         if (!settings.dailyLogEnabled || !permissionsOk) {
             manager.cancelUniqueWork(DAILY_WORK)
@@ -89,22 +97,32 @@ object ReminderScheduler {
 }
 
 /** Sends one sample notification so the user can confirm the channel and permission work. */
-internal fun sendTestNotification(context: Context, discreet: Boolean) {
-    if (discreet) {
-        ReminderNotifications.show(
-            context,
-            id = 1003,
-            title = "Athaura",
-            body = "A reminder is waiting for you."
+/** Which reminder to sample: the daily nudge, or the one before the predicted period. */
+enum class TestNotificationKind { DailyLog, Period }
+
+internal fun sendTestNotification(
+    context: Context,
+    discreet: Boolean,
+    kind: TestNotificationKind = TestNotificationKind.DailyLog
+) {
+    // The sample is the real copy, so "preview" shows what the real reminder will say.
+    val profile = com.athaura.app.data.local.LocalProfileStore.profile.value
+    val copy = when (kind) {
+        TestNotificationKind.DailyLog -> ReminderCopy.dailyLog(
+            state = com.athaura.app.domain.usecase.CycleStateCalculator.calculate(
+                com.athaura.app.data.local.CycleDataProvider.get()
+            ),
+            discreet = discreet
         )
-    } else {
-        ReminderNotifications.show(
-            context,
-            id = 1003,
-            title = "This is how reminders look",
-            body = "You can turn them off again at any time in Settings."
+        TestNotificationKind.Period -> ReminderCopy.periodReminder(
+            // Preview the notice as it will actually arrive: on the heads-up day, which is
+            // "daysBefore" ahead — not the real distance, which the reminder never says.
+            daysBefore = ReminderStore.settings.value.periodDaysBefore,
+            cycleLength = profile.cycleLength,
+            discreet = discreet
         )
     }
+    ReminderNotifications.show(context, id = 1003, title = copy.title, body = copy.body)
 }
 
 internal object ReminderNotifications {
@@ -130,6 +148,8 @@ internal object ReminderNotifications {
         if (!ReminderScheduler.canNotify(context)) return
         val intent = Intent(context, MainActivity::class.java).apply {
             flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP
+            // A reminder exists to get today logged, so it opens the Log screen, not the home tab.
+            putExtra(EXTRA_OPEN_LOG, true)
         }
         val pending = PendingIntent.getActivity(
             context,
@@ -138,16 +158,20 @@ internal object ReminderNotifications {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         val notification = NotificationCompat.Builder(context, channel(context))
-            .setSmallIcon(R.drawable.ic_droplet)
+            // Filled silhouette: the outline droplet vanishes once Android masks the alpha channel.
+            .setSmallIcon(R.drawable.ic_notification_droplet)
+            .setColor(0xFF9A3D54.toInt())
             .setContentTitle(title)
             .setContentText(body)
             .setStyle(NotificationCompat.BigTextStyle().bigText(body))
             .setContentIntent(pending)
             .setAutoCancel(true)
             .build()
-        runCatching {
-            NotificationManagerCompat.from(context).notify(id, notification)
-        }
+        // Guarded by the canNotify check at the top of this function; lint cannot follow the
+        // early return, so the call is annotated rather than double-checked.
+        @android.annotation.SuppressLint("MissingPermission")
+        fun post() = NotificationManagerCompat.from(context).notify(id, notification)
+        runCatching { post() }
     }
 }
 
@@ -165,21 +189,14 @@ class DailyLogReminderWorker(
             return Result.success()
         }
 
-        if (settings.discreet) {
-            ReminderNotifications.show(
-                context,
-                id = 1001,
-                title = "Athaura",
-                body = "A reminder is waiting for you."
-            )
-        } else {
-            ReminderNotifications.show(
-                context,
-                id = 1001,
-                title = "How are you feeling today?",
-                body = "Logging takes a few seconds and keeps your pattern accurate."
-            )
-        }
+        Persistence.hydrateActiveAccount(context)
+        val copy = ReminderCopy.dailyLog(
+            state = com.athaura.app.domain.usecase.CycleStateCalculator.calculate(
+                com.athaura.app.data.local.CycleDataProvider.get()
+            ),
+            discreet = settings.discreet
+        )
+        ReminderNotifications.show(context, id = 1001, title = copy.title, body = copy.body)
         return Result.success()
     }
 
@@ -203,6 +220,8 @@ class PeriodReminderWorker(
         val settings = ReminderStore.settings.value
         if (!settings.periodEnabled) return Result.success()
 
+        // A worker can be the first thing to run after a reboot, so load the profile itself.
+        Persistence.hydrateActiveAccount(context)
         val baseline = LocalProfileStore.profile.value
         val today = LocalDate.now()
         val predicted = ReminderSchedule.periodReminderDate(
@@ -215,23 +234,19 @@ class PeriodReminderWorker(
         if (!ReminderSchedule.shouldNotifyPeriod(today, predicted, settings.periodDaysBefore)) {
             return Result.success()
         }
-
-        if (settings.discreet) {
-            ReminderNotifications.show(
-                context,
-                id = 1002,
-                title = "Athaura",
-                body = "A reminder is waiting for you."
-            )
-        } else {
-            val days = settings.periodDaysBefore
-            ReminderNotifications.show(
-                context,
-                id = 1002,
-                title = "Your period is expected in $days ${if (days == 1) "day" else "days"}",
-                body = "This is an estimate from your own cycle length, not a certainty."
-            )
+        if (ReminderPrefs.periodSentFor(context) == predicted.toString()) {
+            return Result.success()
         }
+
+        // On the predicted day itself the heads-up has already passed, so say "today" instead.
+        val daysAhead = java.time.temporal.ChronoUnit.DAYS.between(today, predicted).toInt()
+        val copy = ReminderCopy.periodReminder(
+            daysBefore = daysAhead.coerceAtLeast(0),
+            cycleLength = baseline.cycleLength,
+            discreet = settings.discreet
+        )
+        ReminderNotifications.show(context, id = 1002, title = copy.title, body = copy.body)
+        ReminderPrefs.markPeriodSent(context, predicted.toString())
         return Result.success()
     }
 }

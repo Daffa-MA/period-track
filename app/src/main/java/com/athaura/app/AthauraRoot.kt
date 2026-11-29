@@ -15,7 +15,7 @@ import com.athaura.app.feature.onboarding.OnboardingFlow
  * setup, otherwise the tracker. Keeping the order here means no screen has to guess.
  */
 @Composable
-fun AthauraRoot() {
+fun AthauraRoot(openLogOnStart: androidx.compose.runtime.MutableState<Boolean>? = null) {
     val session by LocalAuthRepository.session.collectAsState()
     val profile by LocalProfileStore.profile.collectAsState()
     val skippedOnboarding by OnboardingState.skipped.collectAsState()
@@ -23,6 +23,9 @@ fun AthauraRoot() {
     when {
         session == null -> AuthFlow()
         profile.lastPeriodStart == null && !skippedOnboarding -> OnboardingFlow()
-        else -> AthauraNavigation()
+        else -> AthauraNavigation(
+            openLogOnStart = openLogOnStart?.value == true,
+            onLogOpened = { openLogOnStart?.value = false }
+        )
     }
 }
